@@ -7,6 +7,11 @@ window.STORY_SV={
 title:'Gud med oss',
 dataL:{'Tabernacle':'Tabernaklet','Solomon’s':'Salomos','Herod’s':'Herodes','Ezekiel’s':'Hesekiels'},
 html:[
+ ['#about h3','Om sidan'],
+ ['#about .ab1','Välkommen till ”Gud med oss”. Syftet med den här sidan är att göra människor nyfikna på Jesus och på Bibelns berättelser, och att de själva ska öppna Bibeln.'],
+ ['#about .ab2','Sidan är gjord av Henrik Nilsson (<a href="https://www.facebook.com/henrik76nilsson" target="_blank" rel="noopener">Facebook</a>) med hjälp av en AI-agent. Jag har bett agenten att sammanfatta delar av Bibeln och beskriva hur de pekar på Jesus. Jag har också bett agenten att visualisera tabernaklet och templen, och det i dem som pekar på Jesus.'],
+ ['#about .ab3','Det agenten gör är att sammanfatta befintlig kunskap från internet och Bibeln. Jag uppmuntrar dig att själv kontrollera att informationen på sidan stämmer genom att läsa i Bibeln.'],
+ ['#about .sign','Var välsignad!<br>Henrik'],
  ['h1','Gud med oss'],
  ['.sub','”man skall giva honom namnet Emmanuel» (det betyder Gud med oss)” (Matt 1:23).'],
  ['.lead','Hela Bibeln berättar en enda historia: om Gud som kommer för att bo mitt ibland sitt folk och gör dem till sina barn. Följ den från lustgården i Eden till det nya Jerusalem, och gå genom tabernaklet och templen där han bodde.'],
