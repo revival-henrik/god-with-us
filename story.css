@@ -1,0 +1,87 @@
+/* Shared look for the map-and-stations pages (life of Jesus, last week): cedar ground, linen text, gold, scarlet and the Father's blue */
+:root{color-scheme:dark;--bg:#1e150d;--panel:#2b1e13;--ink:#f3e7c9;--mute:#cdb98f;--gold:#d8b25a;--crim:#b52a40;--blue:#5f86d6;--purple:#5b2a7a;--line:rgba(216,178,90,.32)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;color:#f8ecd0;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:var(--ink);background:rgba(255,240,200,.08);border:1px solid rgba(216,178,90,.45);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:rgba(255,240,200,.16)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.rule{height:3px;border:0;margin:0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--crim),transparent)}
+
+/* header */
+#bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap}
+#bar button{min-height:40px;font-size:15px}
+#christ[aria-pressed=true]{background:#9b1c30;border-color:#c9475a}
+header{background:radial-gradient(ellipse at 50% 0%,#3a2716,var(--bg) 70%)}
+header h1{font-weight:700;font-size:clamp(40px,6.5vw,56px);margin:14px 0 8px}
+.sub{font-style:italic;color:var(--gold);font-size:19px;margin:0 0 18px;max-width:62ch}
+.intro{max-width:72ch;margin:0 0 22px}
+.intro p{margin:0 0 12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 26px}
+.road{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.road h2{font-size:27px;margin:0 0 4px;font-weight:600}
+.road p{margin:0 0 8px}.road p:last-child{margin:0}
+.road.a{border-top:4px solid var(--blue)}.road.b{border-top:4px solid var(--gold)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* map column */
+#journey{padding:28px 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.left{position:sticky;top:12px}
+.map{background:#c3a26f;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map .pl{cursor:pointer}
+.map text{font-family:'EB Garamond',Georgia,serif}
+.cap{font-size:14px;color:var(--mute);margin:8px 2px 14px}
+.strip{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.grp{display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.grp .gl{font-size:13.5px;color:var(--mute);line-height:1.15;border-bottom:2px solid var(--gold);padding-bottom:4px;min-height:2.4em}
+.grp .ds{display:flex}
+.cell{flex:1;height:30px;display:grid;place-items:center;border:0;padding:0;min-height:0;background:none;border-radius:4px}
+.cell:hover{background:rgba(255,240,200,.08)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.cell.seen .dot{background:var(--gold)}
+.cell.cur .dot{width:17px;height:17px;background:var(--crim);border-color:#f3e7c9;box-shadow:0 0 0 3px rgba(255,240,200,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips button{min-height:36px;font-size:14px;padding:0 10px}
+.chips button[aria-current=true]{background:#9b1c30;border-color:#c9475a}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static}.map svg{max-height:none}}
+
+/* station */
+.right .top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.right .num{font-size:15px;color:var(--mute)}
+.nav{display:flex;gap:8px}
+.right h2{font-size:clamp(32px,4vw,44px);font-weight:700;margin:8px 0 4px}
+.refs{color:var(--gold);font-style:italic;margin:0 0 14px;font-size:16px}
+.when{display:inline-block;font-size:14.5px;color:var(--bg);background:var(--gold);border-radius:20px;padding:1px 11px;margin:0 0 10px}
+.right p{margin:0 0 12px}
+.part{margin:16px 0 0;padding:12px 16px 4px;border-radius:0 10px 10px 0;border-left:3px solid}
+.part h3{font-size:22px;font-weight:600;margin:0 0 6px}
+.part.f{border-color:var(--blue);background:rgba(95,134,214,.13)}
+.part.c{border-color:var(--crim);background:rgba(181,42,64,.13)}
+.part.c .tag{display:block;font-size:13.5px;color:var(--gold);font-style:italic}
+.part.c p{font-size:16.5px}
+body.noc .part.c{display:none}
+.gos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.gos button{background:#9b1c30;border-color:#c9475a}
+.foot{display:flex;justify-content:space-between;gap:8px;margin:20px 0 8px;flex-wrap:wrap}
+
+/* closing */
+.end{padding:30px 0 10px}
+.end h2{font-size:clamp(32px,4.5vw,44px);font-weight:700;margin:0 0 6px}
+.end .lead{max-width:70ch;color:var(--mute);margin:0 0 18px}
+.vs{display:grid;border-top:2px solid var(--gold)}
+.vs .row{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.vs .row.h{font:600 21px/1.2 'Cormorant Garamond',serif;padding:10px 0;color:var(--gold)}
+.vs .k{color:var(--gold);font-weight:500}
+.vs small{display:block;color:var(--mute);font-style:italic;font-size:14.5px}
+.close{max-width:72ch;margin:26px 0 10px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.close p{margin:0 0 10px}.close p:last-child{margin:0}
+.about{font-size:15px;color:var(--mute);max-width:80ch;margin:20px 0 40px}
+@media(max-width:700px){.vs .row{grid-template-columns:minmax(0,1fr);gap:4px}.vs .row.h{display:none}.vs .row span:nth-child(2)::before{content:attr(data-a) ": ";color:var(--gold)}.vs .row span:nth-child(3)::before{content:attr(data-b) ": ";color:var(--gold)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.barR{display:flex;gap:8px;flex-wrap:wrap}
+#lang{min-height:40px;font-size:15px}

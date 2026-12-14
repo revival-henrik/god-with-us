@@ -1,0 +1,70 @@
+/* Shared look for the walkthrough pages: cedar-brown panels, linen text, gold rules, the veil's blue, purple and scarlet */
+:root{color-scheme:dark;--panel:rgba(36,23,13,.88);--ink:#f3e7c9;--mute:#cdb98f;--gold:#d8b25a;--crim:#9b1c30;--blue:#27448f;--purple:#5b2a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a120b;color:var(--ink);font:16px/1.55 'EB Garamond',Georgia,serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+body.locked #c{cursor:none}
+.panel{background:var(--panel);border:1px solid rgba(216,178,90,.38);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ui{display:none}body.started .ui{display:block}body.started #tour.ui{display:flex}body.started #tools.ui{display:flex}
+#top{position:fixed;left:16px;top:14px;padding:7px 14px;max-width:calc(100vw - 200px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top b{font:700 20px/1.2 'Cormorant Garamond',serif;color:#f8ecd0}
+#loc{color:var(--mute);font-size:15px;margin-left:8px}
+#swap{min-height:32px;padding:0 10px;font-size:14px;margin-left:10px;vertical-align:2px}
+#mapw{position:fixed;right:16px;top:14px;padding:8px}
+#map{display:block;width:200px}
+#mapw small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+#tools{position:fixed;right:16px;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)}
+#tools button{min-height:40px;font-size:15px;padding:0 12px;background:var(--panel)}#tools button:hover{background:#4a3523}
+#tools button[aria-pressed=true]{background:var(--crim);border-color:#c9475a}
+#card{position:fixed;left:16px;bottom:16px;width:min(430px,calc(100vw - 32px));max-height:min(54vh,480px);overflow:auto;padding:16px 20px 14px;transition:opacity .35s,transform .35s}
+#card.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+#card .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+#card h2{font:600 30px/1.05 'Cormorant Garamond',serif;margin:2px 0 4px;color:#f8ecd0;text-wrap:balance}
+.refs{color:var(--gold);font-style:italic;margin:0 0 10px;font-size:15px}
+#card p{margin:0 0 10px}
+#card .note{font-size:14px;color:var(--mute);border-top:1px solid rgba(216,178,90,.3);padding-top:8px}
+#card.collapsed .body{display:none}#card.collapsed .refs{margin:0}
+#tog{min-height:36px;padding:0 10px;font-size:14px;flex:none}
+#tour{position:fixed;right:16px;bottom:16px;gap:6px;padding:6px;align-items:center}
+#seq{position:fixed;right:16px;bottom:16px;gap:6px;padding:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px);display:none}
+body.started.sequence #seq{display:flex}body.sequence #tour.ui{display:none}
+#seq select{max-width:250px}#splay{min-width:48px}
+#follow[aria-pressed=false]{color:var(--mute)}
+button,select{font:inherit;color:var(--ink);background:rgba(255,240,200,.08);border:1px solid rgba(216,178,90,.45);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover,select:hover{background:rgba(255,240,200,.16)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+select{max-width:230px;font-size:16px}option{background:#2a1b10;color:var(--ink)}
+.primary{background:var(--crim);border-color:#c9475a}.primary:hover{background:#b4243b}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,240,200,.85);box-shadow:0 0 3px #000;display:none;pointer-events:none}
+body.locked #cross{display:block}
+#joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;background:rgba(36,23,13,.5);border:1px solid rgba(216,178,90,.55);display:none;touch-action:none}
+body.touch.started #joy{display:block}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(216,178,90,.8);pointer-events:none}
+.veil{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,rgba(26,16,9,.55),rgba(20,12,6,.9));overflow:auto}
+.veil[hidden]{display:none}
+.box{max-width:650px;width:100%;padding:28px clamp(20px,4vw,40px)}
+.box h1{font:700 clamp(40px,7vw,56px)/1.02 'Cormorant Garamond',serif;margin:0 0 6px;color:#f8ecd0;text-wrap:balance}
+.box .sub{font-style:italic;color:var(--gold);font-size:18px;margin:0 0 16px}
+.box p{margin:0 0 12px}
+.rule{height:3px;border:0;margin:16px 0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--crim),transparent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.keys{font-size:15px;color:var(--mute)}
+kbd{font:500 14px 'EB Garamond',serif;border:1px solid rgba(216,178,90,.5);border-radius:4px;padding:0 5px;color:var(--ink)}
+#help ul{padding-left:20px;margin:0 0 12px}
+@media(max-width:1060px){body.sequence #card{bottom:84px}}
+@media(max-width:600px){
+  #map{width:132px}#mapw small{display:none}
+  #top{max-width:calc(100vw - 186px);padding:6px 10px}#top b{font-size:17px}#loc{display:block;margin:0;font-size:14px}
+  #swap{display:block;margin:4px 0 2px}
+  #tools{left:12px;right:12px}#tools button{min-height:38px;font-size:14px;padding:0 9px}
+  #card{bottom:76px;max-height:40vh;padding:12px 14px}#card h2{font-size:24px}
+  body.sequence #card{bottom:128px}
+  #tour,#seq{left:12px;right:12px;bottom:12px}#tour select,#seq select{flex:1;max-width:none}
+  body.touch #joy{bottom:auto;top:50%;left:18px;width:110px;height:110px}
+}
+@media(max-height:520px){#card{max-height:44vh}#joy{width:100px;height:100px}}
+@media(prefers-reduced-motion:reduce){#card{transition:none}}
+.christ{margin-top:12px;padding:12px 14px;border-left:3px solid var(--crim);background:rgba(155,28,48,.16);border-radius:0 8px 8px 0}
+.christ h3{font:600 21px/1.1 'Cormorant Garamond',serif;margin:0 0 8px;color:#f8ecd0}
+.christ p{margin:0 0 9px!important;font-size:15.5px}.christ p:last-child{margin:0!important}
+.christ .tag{display:block;font-size:13px;color:var(--gold);font-style:italic}

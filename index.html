@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>God With Us</title>
+<meta name="claude:search" content="God With Us: an illustrated guide to the whole Bible story as God coming to live among His people and making them His children. Seven map-and-stations pages run from Genesis and the wilderness through the life, last week and resurrection of Jesus and the book of Acts to Revelation, and 3D walkthroughs show the tabernacle and the temples of Solomon, Herod and Ezekiel. Each part can show how Christians read it as pointing to Christ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: reverent and unhurried, the opening page of a guidebook to four holy places
+   IDEA: a frontispiece of four plates, one for each house
+   PICTURE: two drawn elevations — the tent in its linen court, the stone house behind its bronze pillars
+   COLOUR and TYPE: cedar-brown ground, linen-white text, gold rules, the veil's blue, purple and scarlet; Cormorant Garamond + EB Garamond
+   LAYOUT: title, two plates side by side (stacked on phones), then a comparison table */
+:root{color-scheme:dark;--bg:#1e150d;--panel:#2b1e13;--ink:#f3e7c9;--mute:#cdb98f;--gold:#d8b25a;--crim:#9b1c30;--blue:#27448f;--purple:#5b2a7a;--line:rgba(216,178,90,.32)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 'EB Garamond',Georgia,serif}
+#site{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#1a120b}
+#site[hidden]{display:none}
+#choose{position:fixed;inset:0;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#3a2716,var(--bg) 70%)}
+#choose[hidden]{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,56px) max(4vw,16px) 48px}
+h1{font:700 clamp(40px,6.5vw,56px)/1.04 'Cormorant Garamond',serif;margin:0 0 8px;color:#f8ecd0;text-wrap:balance}
+.sub{font-style:italic;color:var(--gold);font-size:18px;margin:0 0 6px;max-width:62ch}
+.lead{font-size:18px;margin:10px 0 0;max-width:68ch}
+.topbar{display:flex;justify-content:flex-end;margin:-8px 0 4px}
+#lang{font:inherit;font-size:15px;color:var(--ink);background:rgba(255,240,200,.08);border:1px solid rgba(216,178,90,.45);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+#lang:hover{background:rgba(255,240,200,.16)}#lang:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rule{height:3px;border:0;margin:22px 0 26px;background:linear-gradient(90deg,var(--blue),var(--purple),var(--crim),transparent)}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.plate{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.plate svg{display:block;width:100%;height:auto;aspect-ratio:400/230;background:#c9b48e}
+.plate .txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.plate h2{font:600 32px/1.05 'Cormorant Garamond',serif;margin:0;color:#f8ecd0}
+.refs{color:var(--gold);font-style:italic;font-size:15px;margin:0}
+.plate p{margin:4px 0 12px}
+.go{margin-top:auto;align-self:flex-start;font:inherit;font-size:17px;color:#fff;background:var(--crim);border:1px solid #c9475a;border-radius:8px;min-height:46px;padding:0 20px;cursor:pointer}
+.go:hover{background:#b4243b}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h3{font:600 28px/1.1 'Cormorant Garamond',serif;margin:40px 0 4px;color:#f8ecd0}
+.note{color:var(--mute);font-size:15px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 20px/1.2 'Cormorant Garamond',serif;color:var(--gold);border-bottom:2px solid var(--gold)}
+tbody th{font-weight:500;color:var(--mute);width:14%}
+td small{display:block;color:var(--mute);font-size:14px;font-style:italic}
+.plate.wide{grid-column:1/-1;flex-direction:row}.plate.wide svg{width:52%;flex:none}.plate.wide .txt{justify-content:center}
+@media(max-width:700px){.plates{grid-template-columns:minmax(0,1fr)}.plate.wide{flex-direction:column}.plate.wide svg{width:100%}}
+@media(max-width:600px){table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}tbody th,tbody td{border:0;padding:3px 0;width:auto}tbody th{color:var(--gold);font-weight:600}td::before{content:attr(data-l);display:block;color:var(--mute);font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.plate{transition:transform .25s,border-color .25s}.plate:hover{transform:translateY(-3px);border-color:rgba(216,178,90,.6)}}
+</style>
+</head>
+<body>
+<iframe id="site" title="3D walkthrough" hidden allow="fullscreen"></iframe>
+
+<div id="choose">
+  <div class="wrap">
+    <div class="topbar"><button id="lang" type="button"></button></div>
+    <h1>God With Us</h1>
+    <p class="sub">“They shall call his name Emmanuel, which being interpreted is, God with us” (Matthew 1:23).</p>
+    <p class="lead">The whole Bible tells one story: God coming to live among His people, and making them His children. Follow it from the garden in Eden to the new Jerusalem, and walk through the tabernacle and the temples where He dwelt.</p>
+    <hr class="rule">
+    <h3 style="margin-top:0">The story of the Bible</h3>
+    <p class="note">From the garden in Genesis to the city in Revelation, in seven parts. Each part follows God the Father bringing His children home, and how Christians read it as pointing to Christ.</p>
+    <div class="plates">
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of a tent under a night sky full of stars, with a figure looking up">
+          <defs><linearGradient id="s8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1430"/><stop offset=".7" stop-color="#2a2a52"/><stop offset="1" stop-color="#5a4a5c"/></linearGradient></defs>
+          <rect width="400" height="230" fill="url(#s8)"/>
+          <g fill="#fff6dc"><circle cx="30" cy="20" r="1.4"/><circle cx="62" cy="48" r="1"/><circle cx="90" cy="16" r="1.8"/><circle cx="120" cy="60" r="1.1"/><circle cx="148" cy="30" r="1.4"/><circle cx="176" cy="12" r="1"/><circle cx="200" cy="44" r="2"/><circle cx="226" cy="22" r="1.2"/><circle cx="252" cy="58" r="1.5"/><circle cx="276" cy="18" r="1"/><circle cx="300" cy="40" r="1.7"/><circle cx="330" cy="14" r="1.2"/><circle cx="356" cy="52" r="1"/><circle cx="384" cy="26" r="1.5"/><circle cx="44" cy="86" r="1"/><circle cx="100" cy="96" r="1.3"/><circle cx="160" cy="84" r="1"/><circle cx="214" cy="92" r="1.2"/><circle cx="270" cy="88" r="1"/><circle cx="330" cy="94" r="1.4"/><circle cx="372" cy="80" r="1"/><circle cx="18" cy="120" r=".9"/><circle cx="240" cy="120" r=".9"/><circle cx="130" cy="124" r=".9"/></g>
+          <path d="M0 170 C60 150 130 160 200 152 C270 144 330 156 400 148 L400 230 L0 230Z" fill="#3a2a22"/>
+          <path d="M220 182 L262 128 L304 182Z" fill="#6a4a32"/><path d="M262 128 L262 182" stroke="#2b1e13" stroke-width="2"/><path d="M250 182 L262 150 L274 182Z" fill="#ffc56a" opacity=".85"/>
+          <g fill="#1a120b"><circle cx="150" cy="150" r="6"/><path d="M144 157 L156 157 L160 190 L140 190Z"/><path d="M148 158 L136 140" stroke="#1a120b" stroke-width="3"/></g>
+          <path d="M0 200 C120 190 260 196 400 186 L400 230 L0 230Z" fill="#2b1e13"/>
+        </svg>
+        <div class="txt">
+          <h2>In the Beginning</h2>
+          <p class="refs">Genesis 1 – Exodus 12</p>
+          <p>From creation, the fall, the flood and Babel to Abraham, Isaac, Jacob and Joseph, and Moses at the burning bush, on a map of the ancient Near East. Follow God the Father calling a family back to Himself, until He says of slaves in Egypt, “Israel is my son”.</p>
+          <button class="go" type="button" data-site="genesis">Begin at the beginning</button>
+        </div>
+      </article>
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of Israel's camp in the desert at dusk, with the pillar of fire rising beside the mountain">
+          <defs>
+            <linearGradient id="s5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a52"/><stop offset=".55" stop-color="#8a4a5a"/><stop offset=".85" stop-color="#e2a865"/></linearGradient>
+            <linearGradient id="d5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a55"/><stop offset="1" stop-color="#7a5634"/></linearGradient>
+            <linearGradient id="f5" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff7a24"/><stop offset="1" stop-color="#ff7a24" stop-opacity="0"/></linearGradient>
+            <radialGradient id="g5" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#s5)"/>
+          <g fill="#fff6dc"><circle cx="40" cy="22" r="1"/><circle cx="92" cy="40" r="1.2"/><circle cx="150" cy="14" r="1"/><circle cx="330" cy="26" r="1.2"/><circle cx="372" cy="52" r="1"/><circle cx="250" cy="30" r=".9"/></g>
+          <path d="M180 150 L250 62 L282 96 L300 80 L360 150Z" fill="#5a3a2c"/>
+          <path d="M250 62 L262 92 L246 84Z M300 80 L308 98 L296 94Z" fill="#7a5040"/>
+          <circle cx="130" cy="110" r="70" fill="url(#g5)"/>
+          <path d="M116 150 C112 110 122 70 114 0 L146 0 C140 70 150 110 144 150Z" fill="url(#f5)" opacity=".9"/>
+          <path d="M0 150 C80 140 160 156 240 146 C300 140 350 150 400 144 L400 230 L0 230Z" fill="url(#d5)"/>
+          <rect x="108" y="146" width="44" height="14" fill="#2c2723"/><rect x="106" y="143" width="48" height="4" fill="#8a2a20"/>
+          <g fill="#3a2a1f"><path d="M20 176 l14 -13 l14 13z"/><path d="M52 168 l12 -11 l12 11z"/><path d="M180 170 l13 -12 l13 12z"/><path d="M214 178 l15 -14 l15 14z"/><path d="M70 196 l16 -15 l16 15z"/><path d="M150 200 l16 -15 l16 15z"/><path d="M250 196 l15 -14 l15 14z"/><path d="M10 212 l17 -16 l17 16z"/><path d="M300 172 l12 -11 l12 11z"/><path d="M330 206 l16 -15 l16 15z"/><path d="M370 180 l12 -11 l12 11z"/></g>
+          <g fill="#ffc56a" opacity=".85"><circle cx="44" cy="184" r="2.4"/><circle cx="200" cy="184" r="2.4"/><circle cx="100" cy="206" r="2.4"/><circle cx="282" cy="206" r="2.4"/><circle cx="318" cy="184" r="2.4"/><circle cx="370" cy="216" r="2.4"/></g>
+          <path d="M400 222 C330 214 300 196 236 192 C190 189 170 176 150 164" fill="none" stroke="#e6c98f" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/>
+        </svg>
+        <div class="txt">
+          <h2>The Wilderness Journey</h2>
+          <p class="refs">Exodus 12–40 · Numbers 13–14 · Joshua 5</p>
+          <p>From the Passover night to Sinai, where the tabernacle was raised, and on to the Jordan. Follow the route station by station through two exoduses: Israel brought out of Egypt in a night, and Egypt brought out of Israel over forty years, as slaves learn to trust God as their Father.</p>
+          <button class="go" type="button" data-site="wilderness">Follow the journey</button>
+        </div>
+      </article>
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of a walled city on a hill with the temple at its top, and a shepherd with sheep below">
+          <defs><linearGradient id="s9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9ad0"/><stop offset=".8" stop-color="#f0dcb2"/></linearGradient></defs>
+          <rect width="400" height="230" fill="url(#s9)"/>
+          <path d="M60 170 C110 90 290 90 340 170Z" fill="#b39468"/>
+          <path d="M110 140 L110 118 L290 118 L290 140Z" fill="#d9c8a2"/>
+          <g fill="#c9b48e"><rect x="110" y="112" width="8" height="8"/><rect x="128" y="112" width="8" height="8"/><rect x="146" y="112" width="8" height="8"/><rect x="246" y="112" width="8" height="8"/><rect x="264" y="112" width="8" height="8"/><rect x="282" y="112" width="8" height="8"/><rect x="104" y="104" width="18" height="36"/><rect x="278" y="104" width="18" height="36"/></g>
+          <rect x="176" y="60" width="48" height="58" fill="#efe6d2"/><rect x="170" y="56" width="60" height="6" fill="#e2d6bc"/><rect x="192" y="84" width="16" height="34" fill="#d8b25a"/>
+          <rect x="182" y="70" width="5" height="48" fill="#9a6a3c"/><rect x="213" y="70" width="5" height="48" fill="#9a6a3c"/>
+          <path d="M0 180 C100 168 300 172 400 164 L400 230 L0 230Z" fill="#8a9a55"/>
+          <g fill="#f4efe2"><ellipse cx="80" cy="200" rx="12" ry="7"/><ellipse cx="104" cy="208" rx="11" ry="6"/><ellipse cx="62" cy="214" rx="10" ry="6"/><ellipse cx="126" cy="198" rx="10" ry="6"/></g>
+          <g fill="#2b1e13"><circle cx="160" cy="176" r="5"/><path d="M155 182 L165 182 L168 212 L152 212Z"/></g>
+          <path d="M172 214 L172 172 C172 166 178 164 180 170" fill="none" stroke="#2b1e13" stroke-width="2.5"/>
+        </svg>
+        <div class="txt">
+          <h2>Into the Land</h2>
+          <p class="refs">Joshua – Malachi, and the years before Jesus</p>
+          <p>Jericho, the judges, Ruth, Samuel, David and the promise “he shall be my son”, Solomon’s temple, the divided kingdom, Elijah, the exiles to Assyria and Babylon, the return and the long wait for “the fulness of the time”.</p>
+          <button class="go" type="button" data-site="kings">Follow the kingdom</button>
+        </div>
+      </article>
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of a fishing boat on the Sea of Galilee at dawn, with hills around the lake">
+          <defs>
+            <linearGradient id="s6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fc9"/><stop offset=".7" stop-color="#f2d6a4"/></linearGradient>
+            <linearGradient id="w6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa9c9"/><stop offset="1" stop-color="#2f5a80"/></linearGradient>
+            <radialGradient id="u6" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#s6)"/>
+          <circle cx="290" cy="118" r="60" fill="url(#u6)"/><circle cx="290" cy="118" r="14" fill="#fff6d8"/>
+          <path d="M0 120 C60 96 110 104 160 112 C220 100 260 88 320 104 C360 96 380 100 400 106 L400 132 L0 132Z" fill="#8a7a5a"/>
+          <path d="M0 126 C80 116 160 124 240 118 C300 114 360 122 400 118 L400 134 L0 134Z" fill="#6f6a48"/>
+          <rect y="132" width="400" height="98" fill="url(#w6)"/>
+          <g stroke="#fff3c4" stroke-width="2" opacity=".7"><path d="M270 140h40M262 150h56M276 160h28"/></g>
+          <g stroke="#cfe3ef" stroke-width="1.5" opacity=".5"><path d="M30 170h40M90 196h50M300 200h60M200 216h40"/></g>
+          <path d="M118 176 L230 176 L214 194 L132 194Z" fill="#5a3a22"/><rect x="118" y="174" width="112" height="4" fill="#7a5034"/>
+          <rect x="171" y="104" width="3" height="72" fill="#4a2f1c"/>
+          <path d="M174 108 L174 168 L214 164Z" fill="#efe2c4"/>
+          <g fill="#2b1e13"><circle cx="140" cy="166" r="4"/><rect x="136" y="169" width="8" height="8"/><circle cx="200" cy="166" r="4"/><rect x="196" y="169" width="8" height="8"/></g>
+          <path d="M150 178 C150 196 148 210 160 222" fill="none" stroke="#e6d9b8" stroke-width="1" opacity=".6"/>
+        </svg>
+        <div class="txt">
+          <h2>The Life of Jesus</h2>
+          <p class="refs">Matthew · Mark · Luke · John</p>
+          <p>From Bethlehem to the road up to Jerusalem, on a map of Galilee and Judea: the baptism, the wilderness, Cana, the well at Sychar, the Sermon on the Mount, the bread of life, the transfiguration. Each station shows the Son with His Father, and how He fulfils the tabernacle, the temple and the exodus.</p>
+          <button class="go" type="button" data-site="jesus">Follow His life</button>
+        </div>
+      </article>
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of Jerusalem at dawn, with three crosses on a hill and an open tomb with its stone rolled away">
+          <defs>
+            <linearGradient id="s7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a7a"/><stop offset=".55" stop-color="#c9788a"/><stop offset=".9" stop-color="#f6d28c"/></linearGradient>
+            <radialGradient id="t7" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c0"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#s7)"/>
+          <rect x="150" y="96" width="180" height="40" fill="#b9a07a"/>
+          <g fill="#a88e68"><rect x="150" y="90" width="8" height="8"/><rect x="166" y="90" width="8" height="8"/><rect x="182" y="90" width="8" height="8"/><rect x="290" y="90" width="8" height="8"/><rect x="306" y="90" width="8" height="8"/><rect x="322" y="90" width="8" height="8"/></g>
+          <rect x="218" y="58" width="46" height="40" fill="#e9dfc8"/><rect x="208" y="48" width="66" height="30" fill="#e8c56a"/><rect x="234" y="60" width="14" height="18" fill="#8a5a1c"/>
+          <path d="M0 150 C40 104 90 96 130 140 L130 230 L0 230Z" fill="#6a4b33"/>
+          <g fill="#2b1e13"><rect x="62" y="62" width="5" height="44"/><rect x="50" y="72" width="29" height="4"/><rect x="30" y="82" width="4" height="34"/><rect x="21" y="90" width="22" height="3"/><rect x="96" y="84" width="4" height="34"/><rect x="87" y="92" width="22" height="3"/></g>
+          <path d="M0 178 C120 160 240 166 400 150 L400 230 L0 230Z" fill="#8a6a48"/>
+          <path d="M270 230 L270 170 C270 150 300 140 330 140 C366 140 400 150 400 170 L400 230Z" fill="#a08566"/>
+          <circle cx="318" cy="190" r="40" fill="url(#t7)"/>
+          <path d="M300 230 L300 190 C300 176 310 168 320 168 C330 168 340 176 340 190 L340 230Z" fill="#2b1e13"/>
+          <circle cx="258" cy="200" r="28" fill="#7a6248"/><circle cx="258" cy="200" r="20" fill="none" stroke="#5e4a35" stroke-width="2"/>
+          <g fill="#5e7a3a"><circle cx="372" cy="200" r="10"/><circle cx="386" cy="192" r="9"/><circle cx="150" cy="190" r="9"/></g>
+        </svg>
+        <div class="txt">
+          <h2>The Last Week</h2>
+          <p class="refs">Matthew 21–28 · Mark 11–16 · Luke 19–24 · John 12–20</p>
+          <p>Day by day on a plan of Jerusalem at Passover: Bethany, Palm Sunday, the temple, the upper room, Gethsemane, the trials, Golgotha and the empty tomb. See where the Passover lamb, the veil and the mercy seat meet the cross and the resurrection.</p>
+          <button class="go" type="button" data-site="passion">Walk through the week</button>
+        </div>
+      </article>
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of a Roman sailing ship on the open sea with a coastline behind">
+          <defs><linearGradient id="s10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fc9"/><stop offset=".6" stop-color="#e9dcc2"/></linearGradient><linearGradient id="w10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f74a0"/><stop offset="1" stop-color="#1f3f60"/></linearGradient></defs>
+          <rect width="400" height="230" fill="url(#s10)"/>
+          <path d="M0 124 C50 112 90 118 130 112 C150 108 170 116 190 120 L190 130 L0 130Z" fill="#9a8a62"/>
+          <rect x="34" y="98" width="10" height="24" fill="#e6dcc6"/><path d="M32 98 L39 86 L46 98Z" fill="#c9b48e"/>
+          <rect y="128" width="400" height="102" fill="url(#w10)"/>
+          <g stroke="#cfe3ef" stroke-width="1.5" opacity=".5"><path d="M20 160h40M80 188h50M300 196h60M250 214h40M330 150h40"/></g>
+          <path d="M170 176 L320 176 L300 198 L188 198Z" fill="#5a3a22"/><path d="M300 176 C320 172 330 160 328 150" fill="none" stroke="#5a3a22" stroke-width="5"/><rect x="166" y="172" width="154" height="5" fill="#7a5034"/>
+          <rect x="242" y="68" width="4" height="108" fill="#4a2f1c"/><rect x="214" y="76" width="60" height="3" fill="#4a2f1c"/>
+          <path d="M216 79 L272 79 C276 110 276 140 270 166 L218 166 C212 140 212 110 216 79Z" fill="#efe2c4"/><path d="M244 79 L244 166" stroke="#c9b48e" stroke-width="1"/>
+          <path d="M196 150 L196 172 M196 150 L210 160" stroke="#4a2f1c" stroke-width="2.5" fill="none"/><path d="M196 152 L212 162 L196 166Z" fill="#efe2c4"/>
+          <path d="M170 200 C180 208 200 206 210 214" fill="none" stroke="#e6d9b8" stroke-width="1" opacity=".6"/>
+        </svg>
+        <div class="txt">
+          <h2>To the Ends of the Earth</h2>
+          <p class="refs">Acts · the letters · Hebrews</p>
+          <p>From the ascension and Pentecost through Paul’s journeys to Rome and the fall of the temple in AD 70, on a map of the Mediterranean. The Spirit of adoption makes slaves into sons and daughters, and God’s temple becomes a people.</p>
+          <button class="go" type="button" data-site="acts">Follow the apostles</button>
+        </div>
+      </article>
+      <article class="plate wide">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of the new Jerusalem, a shining city with twelve gates, a river flowing out of it between trees">
+          <defs><radialGradient id="s11" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#f2d58a"/><stop offset="1" stop-color="#7a5a8a"/></radialGradient><linearGradient id="c11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#e8c46a"/></linearGradient></defs>
+          <rect width="400" height="230" fill="url(#s11)"/>
+          <path d="M0 160 C100 150 300 150 400 160 L400 230 L0 230Z" fill="#c9b07a"/>
+          <rect x="130" y="50" width="140" height="112" fill="url(#c11)" stroke="#d8b25a" stroke-width="2"/>
+          <g fill="#f7e9b8" stroke="#c99a35" stroke-width="1"><path d="M146 162 v-20 a8 8 0 0 1 16 0 v20z"/><path d="M192 162 v-22 a8 8 0 0 1 16 0 v22z"/><path d="M238 162 v-20 a8 8 0 0 1 16 0 v20z"/></g>
+          <g fill="#9ad0e6"><rect x="150" y="70" width="8" height="10"/><rect x="176" y="70" width="8" height="10"/><rect x="216" y="70" width="8" height="10"/><rect x="242" y="70" width="8" height="10"/><rect x="150" y="100" width="8" height="10"/><rect x="242" y="100" width="8" height="10"/></g>
+          <g fill="#e46a7e"><circle cx="133" cy="53" r="3"/><circle cx="267" cy="53" r="3"/></g><g fill="#5f86d6"><circle cx="133" cy="159" r="3"/><circle cx="267" cy="159" r="3"/></g>
+          <path d="M193 162 C190 180 176 200 150 230 L250 230 C226 200 210 180 207 162Z" fill="#7cc4e0"/>
+          <path d="M200 170 C198 186 188 204 172 230" stroke="#e8f6fb" stroke-width="2" fill="none" opacity=".8"/>
+          <g fill="#4e7a2e"><circle cx="160" cy="196" r="10"/><circle cx="136" cy="214" r="12"/><circle cx="242" cy="196" r="10"/><circle cx="266" cy="214" r="12"/></g>
+          <g fill="#c8462e"><circle cx="158" cy="193" r="2"/><circle cx="139" cy="210" r="2.2"/><circle cx="244" cy="193" r="2"/><circle cx="263" cy="210" r="2.2"/></g>
+        </svg>
+        <div class="txt">
+          <h2>Revelation</h2>
+          <p class="refs">Revelation 1–22</p>
+          <p>John on Patmos, the risen Christ among the lampstands, the letters to the seven churches of Asia, the throne and the Lamb, the fall of Babylon, and the new Jerusalem — a city with no temple, where God lives with His children and they see His face.</p>
+          <button class="go" type="button" data-site="revelation">Read the last chapters</button>
+        </div>
+      </article>
+</div>
+
+    <h3>Where God dwelt</h3>
+    <p class="note">Walk through the tabernacle and three temples in 3D, built to the measurements in Exodus, Kings, Chronicles, Ezekiel and the Mishnah. “Let them make me a sanctuary; that I may dwell among them” (Exodus 25:8).</p>
+    <div class="plates">
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of the tabernacle in its court, with the pillar of cloud above it">
+          <defs>
+            <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fc9"/><stop offset=".75" stop-color="#e9dcc2"/></linearGradient>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bb88"/><stop offset="1" stop-color="#b8925c"/></linearGradient>
+            <radialGradient id="c1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3efe6" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#s1)"/>
+          <path d="M0 150 L60 92 L110 128 L170 70 L235 138 L290 98 L350 132 L400 110 L400 160 L0 160Z" fill="#9a6a4c"/>
+          <path d="M0 150 L60 92 L80 110 L60 104Z M170 70 L190 92 L172 84Z" fill="#b58664"/>
+          <rect y="150" width="400" height="80" fill="url(#g1)"/>
+          <g opacity=".95"><circle cx="205" cy="30" r="26" fill="url(#c1)"/><circle cx="196" cy="58" r="24" fill="url(#c1)"/><circle cx="210" cy="82" r="22" fill="url(#c1)"/><circle cx="200" cy="104" r="20" fill="url(#c1)"/></g>
+          <rect x="150" y="108" width="110" height="46" fill="#2c2723"/>
+          <rect x="146" y="104" width="118" height="7" fill="#8a2a20"/>
+          <rect x="148" y="101" width="114" height="4" fill="#4b463f"/>
+          <rect x="246" y="111" width="14" height="43" fill="#d8b25a"/>
+          <g fill="#7d2b2b"><rect x="247" y="113" width="3" height="40" fill="#22408e"/><rect x="251" y="113" width="3" height="40" fill="#5b2a7a"/><rect x="255" y="113" width="3" height="40" fill="#a3192d"/></g>
+          <rect x="40" y="150" width="320" height="34" fill="#f2ede1"/>
+          <rect x="40" y="150" width="320" height="34" fill="none" stroke="#c9bfa6"/>
+          <g fill="#22408e"><rect x="168" y="152" width="9" height="32"/><rect x="195" y="152" width="9" height="32" fill="#5b2a7a"/><rect x="222" y="152" width="9" height="32" fill="#a3192d"/></g>
+          <g fill="#5b2a7a"><rect x="177" y="152" width="9" height="32" fill="#a3192d"/><rect x="204" y="152" width="9" height="32" fill="#22408e"/><rect x="213" y="152" width="9" height="32"/></g>
+          <g fill="#8a5527"><rect x="38" y="146" width="4" height="40"/><rect x="78" y="146" width="4" height="40"/><rect x="118" y="146" width="4" height="40"/><rect x="164" y="146" width="4" height="40"/><rect x="232" y="146" width="4" height="40"/><rect x="278" y="146" width="4" height="40"/><rect x="318" y="146" width="4" height="40"/><rect x="358" y="146" width="4" height="40"/></g>
+          <g fill="#d6dbe2"><rect x="37" y="144" width="6" height="3"/><rect x="77" y="144" width="6" height="3"/><rect x="117" y="144" width="6" height="3"/><rect x="163" y="144" width="6" height="3"/><rect x="231" y="144" width="6" height="3"/><rect x="277" y="144" width="6" height="3"/><rect x="317" y="144" width="6" height="3"/><rect x="357" y="144" width="6" height="3"/></g>
+          <g fill="#3a3029"><path d="M12 205 l14 -12 l14 12z"/><path d="M360 210 l16 -14 l16 14z"/><path d="M300 222 l14 -12 l14 12z"/><path d="M70 224 l13 -11 l13 11z"/></g>
+        </svg>
+        <div class="txt">
+          <h2>The Tabernacle</h2>
+          <p class="refs">Exodus 25–30, 35–40</p>
+          <p>The tent of meeting in the wilderness: the linen court, the bronze altar and laver, the gilded frames under four coverings, the ark beyond the veil. Watch Moses raise it piece by piece, and see the pillar of fire by night.</p>
+          <button class="go" type="button" data-site="tabernacle">Enter the tabernacle</button>
+        </div>
+      </article>
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of Solomon's temple with the bronze pillars Jachin and Boaz before its porch">
+          <defs>
+            <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f82c4"/><stop offset=".8" stop-color="#e6dac3"/></linearGradient>
+            <linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe6d2"/><stop offset="1" stop-color="#cdbf9f"/></linearGradient>
+            <linearGradient id="br" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4422"/><stop offset=".5" stop-color="#c08a4c"/><stop offset="1" stop-color="#6b4422"/></linearGradient>
+            <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d27a"/><stop offset="1" stop-color="#b98526"/></linearGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#s2)"/>
+          <path d="M0 160 C80 130 140 150 200 138 C270 126 330 146 400 132 L400 170 L0 170Z" fill="#b8a27c"/>
+          <rect y="168" width="400" height="62" fill="#d8ccb0"/>
+          <rect x="70" y="96" width="70" height="72" fill="url(#st)"/>
+          <rect x="260" y="96" width="70" height="72" fill="url(#st)"/>
+          <rect x="130" y="44" width="140" height="124" fill="url(#st)"/>
+          <rect x="126" y="40" width="148" height="7" fill="#e9dfc8"/>
+          <g fill="#2b1e13"><rect x="140" y="62" width="4" height="16"/><rect x="256" y="62" width="4" height="16"/></g>
+          <rect x="168" y="72" width="64" height="96" fill="url(#au)"/>
+          <rect x="186" y="110" width="28" height="58" fill="#f6dc8e"/>
+          <g fill="#2b1e13" opacity=".25"><rect x="166" y="70" width="68" height="3"/></g>
+          <rect x="152" y="70" width="14" height="98" fill="url(#br)"/>
+          <rect x="234" y="70" width="14" height="98" fill="url(#br)"/>
+          <ellipse cx="159" cy="66" rx="14" ry="9" fill="#a8743f"/><ellipse cx="241" cy="66" rx="14" ry="9" fill="#a8743f"/>
+          <g fill="#7a3f22"><circle cx="148" cy="70" r="2"/><circle cx="154" cy="72" r="2"/><circle cx="160" cy="72" r="2"/><circle cx="166" cy="70" r="2"/><circle cx="230" cy="70" r="2"/><circle cx="236" cy="72" r="2"/><circle cx="242" cy="72" r="2"/><circle cx="248" cy="70" r="2"/></g>
+          <path d="M120 200 L280 200 L270 176 L130 176Z" fill="#8a5527"/>
+          <rect x="140" y="168" width="120" height="9" fill="#6b4422"/>
+          <g fill="#ffb347" opacity=".9"><path d="M180 168 q8 -20 14 0z"/><path d="M196 168 q6 -26 12 0z"/><path d="M210 168 q7 -18 12 0z"/></g>
+          <rect x="0" y="206" width="400" height="10" fill="#c9bd9e"/><rect x="0" y="203" width="400" height="4" fill="#7a4a2a"/>
+        </svg>
+        <div class="txt">
+          <h2>Solomon’s Temple</h2>
+          <p class="refs">1 Kings 6–8 · 2 Chronicles 3–7</p>
+          <p>The house of cedar and gold in Jerusalem: the bronze altar and the molten Sea, Jachin and Boaz, the ten lampstands, and the great cherubim over the ark. Watch the dedication day, from the procession to the fire from heaven.</p>
+          <button class="go" type="button" data-site="temple">Enter the temple</button>
+        </div>
+      </article>
+          <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of Herod's temple, gold-fronted, on its walled platform with colonnades">
+          <defs>
+            <linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7fc4"/><stop offset=".8" stop-color="#e9dfc8"/></linearGradient>
+            <linearGradient id="hw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4efe4"/><stop offset="1" stop-color="#d6ccb6"/></linearGradient>
+            <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc86"/><stop offset="1" stop-color="#c08a2a"/></linearGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#s3)"/>
+          <path d="M0 150 C90 120 170 140 240 128 C300 118 350 130 400 122 L400 160 L0 160Z" fill="#a8996e"/>
+          <rect x="20" y="150" width="360" height="80" fill="#cbbd9c"/>
+          <g fill="#b8a888" opacity=".9"><rect x="20" y="160" width="360" height="2"/><rect x="20" y="176" width="360" height="2"/><rect x="20" y="192" width="360" height="2"/><rect x="20" y="208" width="360" height="2"/></g>
+          <g stroke="#b3a383" stroke-width="1"><path d="M60 150v80M110 150v80M160 150v80M210 150v80M260 150v80M310 150v80M355 150v80"/></g>
+          <rect x="20" y="132" width="360" height="18" fill="#efe8da"/><rect x="20" y="128" width="360" height="5" fill="#d7cbb2"/>
+          <g fill="#ffffff"><rect x="28" y="133" width="4" height="17"/><rect x="44" y="133" width="4" height="17"/><rect x="60" y="133" width="4" height="17"/><rect x="76" y="133" width="4" height="17"/><rect x="92" y="133" width="4" height="17"/><rect x="300" y="133" width="4" height="17"/><rect x="316" y="133" width="4" height="17"/><rect x="332" y="133" width="4" height="17"/><rect x="348" y="133" width="4" height="17"/><rect x="364" y="133" width="4" height="17"/></g>
+          <rect x="120" y="108" width="160" height="24" fill="#e6dcc6"/>
+          <rect x="168" y="40" width="64" height="92" fill="url(#hw)"/>
+          <rect x="150" y="22" width="100" height="70" fill="url(#hg)"/>
+          <rect x="188" y="46" width="24" height="46" fill="#8a5a1c"/>
+          <rect x="193" y="60" width="14" height="32" fill="#f2cf6e"/>
+          <g fill="#f6dc86"><path d="M150 22l3 -5 3 5zM162 22l3 -5 3 5zM174 22l3 -5 3 5zM186 22l3 -5 3 5zM198 22l3 -5 3 5zM210 22l3 -5 3 5zM222 22l3 -5 3 5zM234 22l3 -5 3 5zM244 22l3 -5 3 5z"/></g>
+          <rect x="176" y="92" width="48" height="16" fill="#efe8da"/>
+        </svg>
+        <div class="txt">
+          <h2>Herod’s Temple</h2>
+          <p class="refs">Mishnah Middot · Josephus · the Gospels and Acts</p>
+          <p>The temple Jesus knew: the Court of the Gentiles under its colonnades, the warning barrier, the Court of the Women, the fifteen steps, and the gold-fronted house with two curtains before an empty holy of holies. Fill the courts with Passover pilgrims.</p>
+          <button class="go" type="button" data-site="herod">Enter Herod’s temple</button>
+        </div>
+      </article>
+      <article class="plate">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Drawing of Ezekiel's temple on a high mountain, with a river flowing out of its east gate between trees">
+          <defs>
+            <linearGradient id="s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8fbf"/><stop offset=".7" stop-color="#efe2c4"/></linearGradient>
+            <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#s4)"/>
+          <circle cx="330" cy="40" r="46" fill="url(#gl)"/>
+          <path d="M0 140 L120 92 L280 92 L400 140 L400 230 L0 230Z" fill="#b89a6c"/>
+          <path d="M110 120 L290 120 L310 150 L90 150Z" fill="#e3d6ba"/>
+          <rect x="90" y="140" width="220" height="12" fill="#d6c7a6"/>
+          <rect x="178" y="126" width="44" height="26" fill="#cfc0a0"/><rect x="194" y="136" width="12" height="16" fill="#5a4630"/>
+          <rect x="183" y="104" width="34" height="18" fill="#cfc0a0"/>
+          <rect x="190" y="88" width="20" height="20" fill="#bfae8c"/>
+          <g fill="#cfc0a0"><rect x="110" y="132" width="16" height="9"/><rect x="134" y="132" width="16" height="9"/><rect x="250" y="132" width="16" height="9"/><rect x="274" y="132" width="16" height="9"/></g>
+          <path d="M196 152 C190 170 170 190 130 230 L200 230 C214 200 206 172 202 152Z" fill="#5aa0c0"/>
+          <path d="M198 160 C194 178 180 196 150 230" stroke="#bfe3f0" stroke-width="2" fill="none" opacity=".7"/>
+          <g fill="#4e7a2e"><circle cx="160" cy="186" r="8"/><circle cx="140" cy="204" r="10"/><circle cx="114" cy="222" r="12"/><circle cx="212" cy="184" r="8"/><circle cx="222" cy="204" r="10"/><circle cx="232" cy="222" r="12"/></g>
+          <g fill="#c8462e"><circle cx="157" cy="184" r="2"/><circle cx="143" cy="201" r="2"/><circle cx="117" cy="218" r="2.4"/><circle cx="215" cy="182" r="2"/><circle cx="219" cy="201" r="2"/><circle cx="236" cy="219" r="2.4"/></g>
+        </svg>
+        <div class="txt">
+          <h2>Ezekiel’s Temple</h2>
+          <p class="refs">Ezekiel 40–48</p>
+          <p>The temple of Ezekiel’s vision, measured gate by gate with a six-cubit reed: the outer and inner courts, the stepped altar, the house carved with two-faced cherubim. Follow the vision as the glory returns, the east gate is shut and a river flows from the threshold.</p>
+          <button class="go" type="button" data-site="ezekiel">Enter Ezekiel’s temple</button>
+        </div>
+      </article>
+</div>
+    <h3>Side by side</h3>
+    <p class="note">Each house followed the pattern of the one before it: a court, an altar, a holy place and a most holy place. Measurements are in cubits (Ezekiel’s are a handbreadth longer).</p>
+    <table>
+      <thead><tr><th></th><th>The Tabernacle</th><th>Solomon’s Temple</th><th>Herod’s Temple</th><th>Ezekiel’s Temple</th></tr></thead>
+      <tbody>
+        <tr><th>Built by</th><td data-l="Tabernacle">Moses, with Bezalel and Oholiab<small>Exodus 35:30–36:1</small></td><td data-l="Solomon’s">Solomon, with craftsmen from Tyre<small>1 Kings 5–7</small></td><td data-l="Herod’s">Herod the Great, rebuilding the second temple<small>Josephus, Antiquities 15.380–425</small></td><td data-l="Ezekiel’s">Never built: seen in a vision<small>Ezekiel 40:1–4</small></td></tr>
+        <tr><th>When</th><td data-l="Tabernacle">In the wilderness, the second year after the Exodus<small>Exodus 40:17</small></td><td data-l="Solomon’s">Seven years’ work, finished in Solomon’s eleventh year<small>1 Kings 6:37–38</small></td><td data-l="Herod’s">Begun about 20 BC; destroyed AD 70<small>John 2:20</small></td><td data-l="Ezekiel’s">The 25th year of the exile, about 573 BC<small>Ezekiel 40:1</small></td></tr>
+        <tr><th>Holy place</th><td data-l="Tabernacle">20 × 10 × 10<small>usual reading of Exodus 26</small></td><td data-l="Solomon’s">40 × 20 × 30<small>1 Kings 6:2, 17</small></td><td data-l="Herod’s">40 × 20 × 40<small>Middot 4:6–7</small></td><td data-l="Ezekiel’s">40 × 20<small>Ezekiel 41:2</small></td></tr>
+        <tr><th>Most holy place</th><td data-l="Tabernacle">A cube of 10</td><td data-l="Solomon’s">A cube of 20<small>1 Kings 6:20</small></td><td data-l="Herod’s">20 square, and empty<small>Josephus, War 5.219</small></td><td data-l="Ezekiel’s">20 square<small>Ezekiel 41:4</small></td></tr>
+        <tr><th>Cherubim</th><td data-l="Tabernacle">Two of beaten gold on the mercy seat<small>Exodus 25:18–20</small></td><td data-l="Solomon’s">Also two of olive wood, ten cubits high<small>1 Kings 6:23–28</small></td><td data-l="Herod’s">None: the ark was gone</td><td data-l="Ezekiel’s">Carved on the walls, each with two faces<small>Ezekiel 41:18–20</small></td></tr>
+        <tr><th>Lampstands</th><td data-l="Tabernacle">One, with seven lamps<small>Exodus 25:31–37</small></td><td data-l="Solomon’s">Ten<small>1 Kings 7:49</small></td><td data-l="Herod’s">One, shown on the Arch of Titus</td><td data-l="Ezekiel’s">None mentioned</td></tr>
+        <tr><th>Table</th><td data-l="Tabernacle">One table of showbread<small>Exodus 25:23–30</small></td><td data-l="Solomon’s">Ten in Chronicles; one in Kings<small>2 Chronicles 4:8; 1 Kings 7:48</small></td><td data-l="Herod’s">One table of showbread</td><td data-l="Ezekiel’s">An altar-table of wood<small>Ezekiel 41:22</small></td></tr>
+        <tr><th>Altar of burnt offering</th><td data-l="Tabernacle">5 × 5 × 3<small>Exodus 27:1</small></td><td data-l="Solomon’s">20 × 20 × 10<small>2 Chronicles 4:1</small></td><td data-l="Herod’s">32 square at the base, with a ramp<small>Middot 3:1</small></td><td data-l="Ezekiel’s">Stepped, a 12-cubit hearth, steps to the east<small>Ezekiel 43:13–17</small></td></tr>
+        <tr><th>Water</th><td data-l="Tabernacle">One bronze laver<small>Exodus 30:17–21</small></td><td data-l="Solomon’s">The molten Sea and ten basins<small>1 Kings 7:23–39</small></td><td data-l="Herod’s">A laver with twelve spigots<small>Mishnah Yoma 3:10</small></td><td data-l="Ezekiel’s">A river flowing from the threshold<small>Ezekiel 47:1–12</small></td></tr>
+        <tr><th>The glory</th><td data-l="Tabernacle">The cloud covered the tent and the glory filled it<small>Exodus 40:34–35</small></td><td data-l="Solomon’s">The cloud filled the house<small>1 Kings 8:10–11</small></td><td data-l="Herod’s">No cloud of glory is recorded</td><td data-l="Ezekiel’s">The glory returns from the east and fills the house<small>Ezekiel 43:1–5</small></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Pointing to Christ</h3>
+    <p class="note">Christians have long read these houses as pictures of Jesus. The New Testament itself calls the tabernacle “the example and shadow of heavenly things” (Hebrews 8:5) and the law “a shadow of good things to come” (Hebrews 10:1). It says the Word “dwelt” — literally “tabernacled” — among us (John 1:14), that Jesus spoke of “the temple of his body” (John 2:21), and that the veil was “his flesh” (Hebrews 10:20). In the new Jerusalem there is no temple, “for the Lord God Almighty and the Lamb are the temple of it” (Revelation 21:22).</p>
+    <p class="note">Inside each walkthrough, the <b>Pointing to Christ</b> button adds these readings to the cards — the scarlet “worm” of the curtains and Psalm 22, the mercy seat, the torn veil, the river of living water. Each one is marked either as a link the New Testament makes, or as a traditional Christian reading. Jewish tradition reads these texts differently.</p>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="index.sv.js"></script>
+<script>
+{
+const site=document.getElementById('site'),choose=document.getElementById('choose');
+const files={temple:'temple.html',tabernacle:'tabernacle.html',herod:'herod.html',ezekiel:'ezekiel.html',wilderness:'wilderness.html',jesus:'jesus.html',passion:'passion.html',genesis:'genesis.html',kings:'kings.html',acts:'acts.html',revelation:'revelation.html'};
+let current='',loadedLang='';const THREE_D=['temple','tabernacle','herod','ezekiel'];
+const I=window.I18N,SV=window.STORY_SV,enTitle=document.title;
+function render(){
+  I.apply((SV.html||[]).map(([q,h])=>[q,I.links(h)]));
+  document.querySelectorAll('td[data-l]').forEach(td=>{if(!td.dataset.en)td.dataset.en=td.dataset.l;td.dataset.l=I.lang==='sv'?(SV.dataL[td.dataset.en]||td.dataset.en):td.dataset.en;});
+  document.title=I.lang==='sv'?SV.title:enTitle;
+}
+I.button(document.getElementById('lang'));I.on(render);render();
+function show(name){
+  if(files[name]){
+    if(current!==name||loadedLang!==I.lang){const f=files[name];site.src=(I.lang==='sv'&&THREE_D.includes(name)?f.replace('.html','.sv.html'):f)+'?lang='+I.lang;current=name;loadedLang=I.lang;}
+    choose.hidden=true;site.hidden=false;
+    site.addEventListener('load',()=>{try{site.focus();}catch(e){}},{once:true});
+  }else{choose.hidden=false;site.hidden=true;choose.scrollTop=0;}
+}
+function go(name){if(location.hash!=='#'+name)location.hash=name;else show(name);}
+document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',()=>go(b.dataset.site)));
+addEventListener('message',e=>{if(e.source!==site.contentWindow||!e.data)return;if(e.data.lang==='sv'||e.data.lang==='en'){loadedLang=e.data.lang;I.set(e.data.lang,true);return;}if(typeof e.data.site!=='string')return;const n=e.data.site;go(files[n]?n:'home');});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

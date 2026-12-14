@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In the Beginning</title>
+<meta name="claude:search" content="An illustrated overview of the Old Testament from Genesis to the exodus: creation, the fall, the flood, Babel, Abraham, Isaac, Jacob, Joseph and Moses, up to the Passover in Egypt. A map of the ancient Near East and a station-by-station reading follow God the Father calling a family back to Himself, the first steps toward His house among them, and how Christians read each story as pointing to Christ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div id="bar">
+      <button id="home" type="button">⇄ All sites</button>
+      <button id="christ" type="button" aria-pressed="true">Pointing to Christ</button>
+    </div>
+    <h1>In the Beginning</h1>
+    <p class="sub">From the garden of Eden to the night of the Passover: Genesis 1 to Exodus 12.</p>
+    <div class="intro">
+      <p>Sixteen stations from creation to the eve of the exodus, on a map of the ancient Near East. The story runs from a garden where God walked with His son Adam, through a family God called out of the nations, to a people enslaved in Egypt whom God claims as “my son, even my firstborn”.</p>
+    </div>
+    <div class="two">
+      <section class="road a">
+        <h2>The Father’s family</h2>
+        <p>Luke calls Adam “the son of God” (Luke 3:38). Adam was lost through distrust and fear. Then God began calling a family back: Abraham, Isaac, Jacob and Joseph. By the time of Moses they were slaves, and God sent word to Pharaoh: “Israel is my son, even my firstborn … Let my son go” (Exodus 4:22–23).</p>
+      </section>
+      <section class="road b">
+        <h2>God’s house</h2>
+        <p>Eden was the first place where God walked with people (Genesis 3:8). Jacob woke at Bethel and said, “this is none other but the house of God” (Genesis 28:17). Abraham offered Isaac on Moriah, where the temple would one day stand (2 Chronicles 3:1). These first steps lead on to the tabernacle in the wilderness.</p>
+      </section>
+    </div>
+  </div>
+  <hr class="rule">
+</header>
+
+<section id="journey">
+  <div class="wrap grid">
+    <div class="left">
+      <div class="map">
+        <svg id="map" viewBox="0 0 640 420" role="img" aria-label="Map of the ancient Near East from Egypt to Mesopotamia, with Canaan enlarged">
+          <defs>
+            <pattern id="dunes" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 9 q6 -5 12 0 t12 0" fill="none" stroke="#a8875a" stroke-width="1" opacity=".4"/></pattern>
+            <clipPath id="ins"><rect x="396" y="290" width="240" height="126" rx="8"/></clipPath>
+          </defs>
+          <rect width="640" height="420" fill="#c9a874"/>
+          <rect width="640" height="420" fill="url(#dunes)"/>
+          <g id="base"></g>
+          <g fill="#7a5640"><path d="M458 22l14-20 14 20z"/><path d="M476 24l10-14 10 14z"/></g>
+          <rect x="190" y="174" width="44" height="58" fill="none" stroke="#3a2716" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M234 232 L396 300" stroke="#3a2716" stroke-width="1" stroke-dasharray="4 3"/>
+          <g clip-path="url(#ins)">
+            <rect x="396" y="290" width="240" height="126" fill="#d8bf8d"/>
+            <path d="M396 290H492L490 298L470 310L454 322L443 340L422 365L405 380L396 386Z" fill="#2f5a80"/>
+            <ellipse cx="550" cy="324" rx="7" ry="6" fill="#2f5a80"/>
+            <path d="M548 290 L550 318 M550 330 C556 345 540 360 545 380" stroke="#3a6d93" stroke-width="2.5" fill="none"/>
+            <ellipse cx="545" cy="400" rx="8" ry="20" fill="#2f5a80"/>
+            <text x="626" y="310" text-anchor="end" font-size="13" font-style="italic" fill="#5b4126">Canaan, enlarged</text>
+          </g>
+          <rect x="396" y="290" width="240" height="126" rx="8" fill="none" stroke="#3a2716" stroke-width="1.5"/>
+          <path id="trail" d="" fill="none" stroke="#9b1c30" stroke-width="2" stroke-linejoin="round" opacity=".38"/>
+          <path id="leg" d="" fill="none" stroke="#9b1c30" stroke-width="4" stroke-linecap="round"/>
+          <g id="places"></g>
+        </svg>
+      </div>
+      <p class="cap">The places in Canaan are shown in the enlarged box. Where Eden lay is unknown; Genesis names the Tigris and Euphrates among its rivers (2:14). The traditional sites of Ur, Mount Sinai and others are used; dates for the patriarchs and for the exodus are debated.</p>
+      <div class="strip" id="strip" aria-label="The stations by period"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <article class="right" id="station" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:26px">
+    <h2>Seeds of the gospel</h2>
+    <p class="lead">Much of what the rest of the Bible says about Christ grows from seeds planted in these chapters.</p>
+    <div class="vs" id="vs"></div>
+    <div class="close">
+      <p>The book of Genesis ends with a coffin in Egypt and a promise: “God will surely visit you, and bring you out of this land” (Genesis 50:24). Exodus opens with that family enslaved. The next part of the story is the wilderness journey.</p>
+    </div>
+    <p class="about">Scripture quotations are from the King James Version. “In the New Testament” marks links the New Testament itself makes; “A Christian reading” marks traditional interpretations, which Christians hold with differing confidence. Jewish tradition reads these texts differently. Christians also differ on how to read the early chapters of Genesis and on the dates of Abraham and the exodus; this page follows the text as it stands.</p>
+  </div>
+</section>
+
+<script>
+{
+const NT='In the New Testament',CR='A Christian reading';
+const W='#2f5a80',R='#3a6d93';
+const geo={proj:[28,40,29,26],shapes:[
+ {fill:'#8b9a55',pts:[[30.5,31.5],[32.5,31.2],[35.5,33.5],[36.4,36.4],[39,37.4],[43,37.6],[46.2,34],[48.4,30.2],[47,30.4],[44.5,31.8],[42,33.9],[39.5,35.2],[37.2,34.8],[36,32.4],[35,30.9],[32.2,29.8],[31,28.6]]},
+ {fill:W,pts:[[27.9,36.7],[30.7,36.9],[32.5,36.1],[34.6,36.8],[36.2,36.6],[35.8,35.5],[35.5,33.9],[35.2,33.27],[34.9,32.5],[34.75,32.05],[34.45,31.5],[34.2,31.2],[33,31.1],[32.3,31.25],[31,31.6],[30,31.3],[27.9,30.9]]},
+ {fill:'#c9a874',pts:[[32.3,35.0],[33.0,35.4],[34.6,35.7],[34.0,35.0],[33.0,34.6]]},
+ {fill:W,pts:[[32.45,29.98],[32.7,29.6],[33.2,28.9],[33.8,28.2],[34.25,27.73],[34.45,28.1],[34.7,28.9],[34.95,29.5],[35.02,29.55],[34.9,28.6],[35.2,28.0],[35.8,27.2],[36.6,26.0],[37.6,24.5],[38.1,23.8],[35.6,23.8],[35.2,24.8],[34.5,26.0],[33.9,27.0],[33.5,27.6],[32.9,28.5],[32.5,29.4]]},
+ {fill:W,pts:[[47.9,30.0],[48.6,29.95],[49.5,30.0],[50.3,29.3],[50.6,28.5],[50.6,23.8],[49.5,23.8],[49.6,26.5],[48.8,27.6],[48.1,28.9],[47.8,29.4]]},
+ {open:1,stroke:R,w:3,pts:[[32.9,23.8],[32.65,25.7],[32.7,26.2],[31.2,27.2],[30.75,28.1],[31.25,30.05],[30.4,31.45]]},
+ {open:1,stroke:R,w:3,pts:[[31.25,30.05],[31.8,31.5]]},
+ {open:1,stroke:R,w:3,pts:[[39.5,39.0],[38.6,38.4],[38.3,37.0],[38.1,36.5],[39.0,35.9],[40.1,35.3],[41.0,34.4],[42.2,34.2],[43.3,33.0],[44.4,32.5],[45.5,31.6],[46.3,31.0],[47.4,30.9],[48.0,30.4],[48.5,29.95]]},
+ {open:1,stroke:R,w:3,pts:[[40.2,38.2],[42.0,37.4],[42.6,37.0],[43.1,36.3],[43.5,35.0],[44.0,34.2],[44.4,33.3],[45.5,32.5],[46.6,31.5],[47.4,30.9]]}
+],labels:[
+ {t:'EGYPT',at:[30.0,27.4],fs:20,ls:3},{t:'The Great Sea',at:[31.2,33.6],c:'#cfe0ee'},{t:'Red Sea',at:[36.2,25.4],c:'#cfe0ee'},
+ {t:'MESOPOTAMIA',at:[42.4,35.9],fs:15,ls:2},{t:'Shinar',at:[45.4,33.6]},{t:'Arabian desert',at:[40.5,30.4]},
+ {t:'Haran',at:[39.4,37.45],fs:13},{t:'Mountains of Ararat',at:[44.2,38.4],fs:13},{t:'Euphrates',at:[40.6,34.4],fs:12,c:'#2f5a80'},{t:'Tigris',at:[43.9,36.4],fs:12,c:'#2f5a80'},
+ {t:'Sinai',at:[33.9,29.5],fs:13},{t:'Midian',at:[36.0,28.0],fs:13},{t:'Nile',at:[31.7,26.6],fs:12,c:'#2f5a80'}
+]};
+const PL=[
+ {n:'Eden?',lon:44.8,lat:34.9,lx:10,ly:4},
+ {n:'Ararat',lon:44.3,lat:39.5,lx:12,ly:6},
+ {n:'Babel',lon:44.42,lat:32.54,lx:-10,ly:4,a:'end'},
+ {n:'Ur',lon:46.1,lat:30.96,lx:10,ly:4},
+ {n:'Egypt (Goshen)',lon:31.8,lat:30.6,lx:-10,ly:-8,a:'end'},
+ {n:'Horeb',lon:33.97,lat:28.54,lx:10,ly:4},
+ {n:'Shechem, Dothan',x:502,y:350,lx:-10,ly:-6,a:'end',fs:13},
+ {n:'Bethel',x:493,y:361,lx:-10,ly:6,a:'end',fs:13},
+ {n:'Moriah',x:494,y:373,lx:10,ly:6,fs:13},
+ {n:'Mamre (Hebron)',x:475,y:386,lx:-10,ly:8,a:'end',fs:13},
+ {n:'Beersheba',x:428,y:400,lx:10,ly:6,fs:13},
+ {n:'Peniel',x:557,y:358,lx:10,ly:4,fs:13}
+];
+const S=[
+{t:'Creation',p:0,w:'Genesis 1–2',f:'Genesis 1:1–2:25',
+ h:['“In the beginning God created the heaven and the earth” (1:1). Over six days He spoke light, sky, sea, land, plants, sun, moon and stars, and living creatures into being, and on the seventh day He rested.','“Let us make man in our image, after our likeness” (1:26). God planted a garden eastward in Eden, where a river parted into four, among them the Hiddekel (Tigris) and the Euphrates (2:10–14). He put the man there “to dress it and to keep it” (2:15), and made the woman from his side. “And God saw every thing that he had made, and, behold, it was very good” (1:31).'],
+ son:'Luke ends Jesus’ family line with “Adam, which was the son of God” (Luke 3:38). Humanity began not as God’s servant but as His child, made in His likeness, given a home, work, a companion and a day of rest — and God walked with them in the garden “in the cool of the day” (3:8).',
+ x:[[NT,'“All things were made by him; and without him was not any thing made that was made” (John 1:3). Christ is “the image of the invisible God, the firstborn of every creature: for by him were all things created” (Colossians 1:15–16).'],[CR,'Eden is often read as the first sanctuary: the place where God walked among His people. Its gold and onyx (2:12) reappear in the tabernacle, and the words for Adam’s work, to “dress” and “keep”, are used later for the Levites’ service at the tabernacle (Numbers 3:7–8).']]},
+{t:'The fall',p:0,w:'Genesis 3',f:'Genesis 3',
+ h:['The serpent asked, “Yea, hath God said, Ye shall not eat of every tree of the garden?” and promised, “ye shall be as gods” (3:1, 5). The woman ate, and gave to her husband, and he ate.','When God came walking in the garden, they hid. God clothed them in coats of skins and sent them out of Eden. At the east of the garden He placed cherubim and a flaming sword “to keep the way of the tree of life” (3:24).'],
+ son:'The first lie was about the Father: that He was holding back something good. Adam’s first words after it were “I was afraid … and I hid myself” (3:10). Fear and hiding are the root of every slave mindset in the Bible. Yet God came looking: “Where art thou?” (3:9), and He clothed them before He sent them out (3:21).',
+ x:[[CR,'“I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel” (3:15). Since the early church this has been called the first gospel: a son of the woman who would crush the serpent, and be wounded doing it.'],[NT,'“As by one man’s disobedience many were made sinners, so by the obedience of one shall many be made righteous” (Romans 5:19). Paul calls Christ “the last Adam” (1 Corinthians 15:45).'],[CR,'The cherubim guarding the way back to God at the east of Eden return in the tabernacle: woven into the veil and set over the mercy seat, and its door faced east (Exodus 26:31; 25:18–22).']],
+ go:[['tabernacle','See the cherubim in the tabernacle']]},
+{t:'The flood',p:1,w:'Genesis 6–9',f:'Genesis 6–9 · 1 Peter 3:20–21',
+ h:['As violence filled the earth, “it repented the LORD that he had made man on the earth, and it grieved him at his heart” (6:6). “But Noah found grace in the eyes of the LORD” (6:8).','Noah built an ark with one door, and his family and the animals went in. The flood came, and afterward the ark rested “upon the mountains of Ararat” (8:4). Noah built an altar, and God set His bow in the cloud as the sign of His covenant never again to destroy the earth by water (9:11–13).'],
+ son:'The Bible speaks of God grieved “at his heart” — not an angry master but a wounded Father. And He saves a family: Noah, his wife, his sons and their wives.',
+ x:[[NT,'Peter says eight souls “were saved by water. The like figure whereunto even baptism doth also now save us … by the resurrection of Jesus Christ” (1 Peter 3:20–21).'],[NT,'Jesus compared His coming to “the days of Noe” (Matthew 24:37–39).'],[CR,'The ark had a single door (6:16). Many have read it alongside Jesus’ words, “I am the door: by me if any man enter in, he shall be saved” (John 10:9).']]},
+{t:'The tower of Babel',p:2,w:'Genesis 11:1–9',f:'Genesis 11:1–9',
+ h:['In the plain of Shinar people said, “Go to, let us make brick, and burn them throughly … let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name” (11:3–4).','“The LORD came down to see the city and the tower” (11:5), confused their language and scattered them over the earth.'],
+ son:'People tried to reach heaven by their own work and make a name for themselves. In the very next chapter God comes to Abram and says, “I will … make thy name great” (12:2). A name earned by labour gives way to a name given by grace.',
+ x:[[CR,'At Pentecost the Spirit came and people from many nations heard “every man in his own language” (Acts 2:6). Christians have long read this as Babel undone.'],[CR,'Babel was built of brick, the same work later forced on Israel in Egypt “in morter, and in brick” (Exodus 1:14). Human pride builds with bricks; God builds a people.'],[NT,'Christ “humbled himself … Wherefore God also hath highly exalted him, and given him a name which is above every name” (Philippians 2:8–9).']]},
+{t:'Called out of Ur',p:3,w:'About 2000 BC (debated)',f:'Genesis 11:27–12:9 · Acts 7:2–4 · Hebrews 11:8',
+ h:['Terah took his son Abram and Sarai from Ur of the Chaldees toward Canaan, and they settled in Haran. Joshua later recalled that their fathers “served other gods” (Joshua 24:2).','God said to Abram, “Get thee out of thy country … unto a land that I will shew thee: And I will make of thee a great nation, and I will bless thee … and in thee shall all families of the earth be blessed” (12:1–3). At seventy-five, Abram went.'],
+ son:'Abram “went out, not knowing whither he went” (Hebrews 11:8). This is trust before sight: the very thing Israel would struggle to learn in the wilderness.',
+ x:[[NT,'“The scripture … preached before the gospel unto Abraham, saying, In thee shall all nations be blessed” (Galatians 3:8). The promised seed is Christ (Galatians 3:16).'],[NT,'“The God of glory appeared unto our father Abraham, when he was in Mesopotamia” (Acts 7:2). Stephen begins his account of Israel’s story here.'],[CR,'God calls Abram out of a land of idols. Christians see this as the first exodus, and every believer’s calling out of the old life.']]},
+{t:'Look toward heaven',p:9,w:'Genesis 15',f:'Genesis 13:18; 15',
+ h:['Abram settled by the oaks of Mamre at Hebron. There God said, “Fear not, Abram: I am thy shield, and thy exceeding great reward” (15:1). He brought him outside: “Look now toward heaven, and tell the stars … So shall thy seed be” (15:5). “And he believed in the LORD; and he counted it to him for righteousness” (15:6).','God also told him what lay ahead: “thy seed shall be a stranger in a land that is not their’s, and shall serve them; and they shall afflict them four hundred years … and afterward shall they come out with great substance” (15:13–14). A smoking furnace and a burning lamp passed between the halves of the sacrifice (15:17).'],
+ son:'God’s first words in this covenant are “Fear not” — spoken before the slavery began. The exodus was promised four centuries in advance. The Father was never surprised by Egypt.',
+ x:[[NT,'“Abraham believed God, and it was counted unto him for righteousness” (Romans 4:3). “They which are of faith, the same are the children of Abraham” (Galatians 3:7).'],[CR,'Only God passed between the pieces: He bound Himself alone to keep the covenant. The smoke and fire look ahead to the pillar of cloud and fire that led Israel out.']]},
+{t:'The slave woman and the son of promise',p:10,w:'Genesis 16; 21',f:'Genesis 16; 21:1–21 · Galatians 4:21–31',
+ h:['Sarai gave her Egyptian slave Hagar to Abram, and Hagar bore Ishmael. When Hagar fled, the angel of the LORD found her in the wilderness, and she called Him, “Thou God seest me” (16:13).','Years later, in their old age, Sarah bore Isaac, and laughed for joy (21:1–6). When Hagar and Ishmael were sent away into the wilderness of Beersheba, “God heard the voice of the lad” and showed Hagar a well (21:17–19).'],
+ son:'Paul turns this family into a picture of two ways of living: “Abraham had two sons, the one by a bondmaid, the other by a freewoman” (Galatians 4:22). One was born of human effort, the other of God’s promise. And even the slave woman in the desert was seen and heard by God.',
+ x:[[NT,'“We, brethren, as Isaac was, are the children of promise … So then, brethren, we are not children of the bondwoman, but of the free” (Galatians 4:28, 31).'],[CR,'Isaac was born when it was humanly impossible (Romans 4:19). Christians read his birth as a picture of new life that only God can give.']]},
+{t:'Moriah: God will provide',p:8,w:'Genesis 22',f:'Genesis 22:1–19 · Hebrews 11:17–19 · 2 Chronicles 3:1',
+ h:['God said, “Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering” (22:2). Isaac carried the wood up the mountain.','“My father … where is the lamb for a burnt offering? And Abraham said, My son, God will provide himself a lamb” (22:7–8). The angel stopped Abraham’s hand; a ram caught in a thicket was offered instead. Abraham named the place Jehovah-jireh: “In the mount of the LORD it shall be seen” (22:14).'],
+ son:'Twice the text says of father and son, “they went both of them together” (22:6, 8). A son who trusts his father enough to carry the wood up the hill.',
+ x:[[NT,'Abraham reasoned “that God was able to raise him up, even from the dead; from whence also he received him in a figure” (Hebrews 11:19).'],[CR,'Solomon later built the temple “at Jerusalem in mount Moriah” (2 Chronicles 3:1). On the same hills, God did not spare His own Son (Romans 8:32), who carried His cross as Isaac carried the wood (John 19:17).']],
+ go:[['temple','Walk through Solomon’s temple']]},
+{t:'Bethel: the house of God',p:7,w:'Genesis 28',f:'Genesis 28:10–22 · John 1:51',
+ h:['Jacob, fleeing from his brother Esau after deceiving their father, slept on the ground with a stone for a pillow. He dreamed of a ladder set up on the earth reaching to heaven, with angels going up and down on it, and the LORD standing above it.','God promised, “I am with thee, and will keep thee in all places whither thou goest” (28:15). Jacob woke: “Surely the LORD is in this place; and I knew it not … this is none other but the house of God, and this is the gate of heaven” (28:16–17). He named the place Bethel, “house of God”.'],
+ son:'Jacob was running from his own failures. God met him not with a rebuke but with a promise. That is how a father treats a runaway son.',
+ x:[[NT,'Jesus told Nathanael, “Hereafter ye shall see heaven open, and the angels of God ascending and descending upon the Son of man” (John 1:51). He is the ladder: the meeting place of heaven and earth.'],[CR,'Bethel is the first “house of God” in the Bible. The longing it opens leads on to the tabernacle, the temples, and the dwelling of God with His people.']]},
+{t:'Peniel: a new name',p:11,w:'Genesis 32',f:'Genesis 32:22–32 · Hosea 12:3–4',
+ h:['Returning home, afraid of meeting Esau, Jacob was alone by the Jabbok at night, “and there wrestled a man with him until the breaking of the day” (32:24). Jacob would not let go: “I will not let thee go, except thou bless me” (32:26).','“Thy name shall be called no more Jacob, but Israel: for as a prince hast thou power with God and with men, and hast prevailed” (32:28). Jacob called the place Peniel, “for I have seen God face to face” (32:30), and walked away limping.'],
+ son:'The name Jacob was linked to grasping the heel. God gave him a new identity, Israel, the name a whole nation would carry. In the wilderness God would do the same deep work with a whole people.',
+ x:[[CR,'Many early Christian writers saw the mysterious man as the Son of God appearing before His birth. Hosea says Jacob “wept, and made supplication unto him” (Hosea 12:4).']]},
+{t:'Joseph sold',p:6,w:'Genesis 37',f:'Genesis 37 · Acts 7:9',
+ h:['“Israel loved Joseph more than all his children” and gave him a coat of many colours (37:3). Joseph dreamed that his brothers would bow to him, and they hated him.','His father sent him to find his brothers near Shechem; he found them at Dothan. They said, “Behold, this dreamer cometh … let us slay him” (37:19–20). Instead they sold him to traders “for twenty pieces of silver” (37:28), and brought his father the coat dipped in a goat’s blood.'],
+ son:'The beloved son was sent by his father to his brothers, and he answered, “Here am I” (37:13). Joseph went from favoured son to slave in a single day.',
+ x:[[NT,'“The patriarchs, moved with envy, sold Joseph into Egypt: but God was with him” (Acts 7:9).'],[CR,'The beloved son, sent by his father, rejected by his brothers and sold for silver: Christians have long seen Jesus in Joseph. Jesus told a parable of a father who sent “one son, his wellbeloved”, and the tenants said, “come, let us kill him” (Mark 12:6–7).']]},
+{t:'A slave who stayed a son',p:4,w:'Genesis 39–41',f:'Genesis 39–41',
+ h:['In Egypt Joseph was a slave in Potiphar’s house, then a prisoner on a false charge. Yet “the LORD was with Joseph, and he was a prosperous man” (39:2), and in prison too “the LORD was with him” (39:23).','He interpreted Pharaoh’s dreams of seven good years and seven years of famine. Pharaoh said, “Can we find such a one as this is, a man in whom the Spirit of God is?” (41:38) and set him over all Egypt. When the famine came, Pharaoh told the people, “Go unto Joseph” (41:55).'],
+ son:'Joseph was a slave in body, but not in heart. He refused his master’s wife: “how then can I do this great wickedness, and sin against God?” (39:9). He did not grumble or look back; he trusted the God of his fathers in the pit, the house and the prison.',
+ x:[[CR,'From the prison to the right hand of the king, giving bread to a starving world: many read Joseph’s story as a picture of Christ, raised from death to the right hand of God, who says, “I am the bread of life” (John 6:35).']]},
+{t:'“God meant it unto good”',p:4,w:'Genesis 42–50',f:'Genesis 45; 46:1–7; 50:15–26',
+ h:['His brothers came to Egypt for grain. At last Joseph told them, “I am Joseph your brother, whom ye sold into Egypt. Now therefore be not grieved … for God did send me before you to preserve life” (45:4–5).','Jacob was afraid to leave Canaan, but God said, “fear not to go down into Egypt … I will go down with thee into Egypt; and I will also surely bring thee up again” (46:3–4). The family settled in Goshen. Before he died Joseph said, “Ye thought evil against me; but God meant it unto good” (50:20), and asked that his bones be carried out when God brought them out (50:24–25).'],
+ son:'Forgiveness, tears and a family reunited: “he kissed all his brethren, and wept upon them” (45:15). God went down into Egypt with them and promised to bring them up again.',
+ x:[[NT,'Stephen tells the story: “at the second time Joseph was made known to his brethren” (Acts 7:13). Christians see a picture of Jesus, rejected by His own, later recognised as their saviour.'],[CR,'Jacob blessed Judah: “The sceptre shall not depart from Judah … until Shiloh come; and unto him shall the gathering of the people be” (49:10). Christians read this as a promise of the Messiah from the tribe of Judah (Revelation 5:5).']]},
+{t:'Slaves in Egypt',p:4,w:'Exodus 1–2',f:'Exodus 1–2 · Hebrews 11:23–27',
+ h:['“There arose up a new king over Egypt, which knew not Joseph” (1:8). The Egyptians “made the children of Israel to serve with rigour: and they made their lives bitter with hard bondage, in morter, and in brick” (1:13–14). Pharaoh ordered every Hebrew baby boy thrown into the river.','One mother hid her son in a little ark of bulrushes. Pharaoh’s daughter found him and named him Moses. Grown up, he killed an Egyptian who was beating a Hebrew and fled to Midian.'],
+ son:'Generations of slavery shaped how Israel thought: about masters, about work, about God. But “God heard their groaning, and God remembered his covenant with Abraham … And God looked upon the children of Israel, and God had respect unto them” (2:24–25).',
+ x:[[NT,'Moses chose “rather to suffer affliction with the people of God”, “esteeming the reproach of Christ greater riches than the treasures in Egypt” (Hebrews 11:25–26).'],[CR,'The Hebrew word for Moses’ basket is the same word used for Noah’s ark (tebah). Again one is carried safely through the water to save a people.']]},
+{t:'The burning bush',p:5,w:'Exodus 3–4',f:'Exodus 3:1–4:23 · Acts 7:30–35',
+ h:['Keeping sheep near Horeb, Moses saw a bush that burned but was not consumed. God called to him from the bush: “Draw not nigh hither: put off thy shoes from off thy feet, for the place whereon thou standest is holy ground” (3:5).','“I have surely seen the affliction of my people which are in Egypt … for I know their sorrows; And I am come down to deliver them” (3:7–8). Asked His name, God said, “I AM THAT I AM” (3:14).'],
+ son:'Then God gave Moses the message for Pharaoh: “Israel is my son, even my firstborn: And I say unto thee, Let my son go, that he may serve me” (4:22–23). The slaves were already sons in God’s eyes. The question was whether they would believe it.',
+ x:[[NT,'“Before Abraham was, I am,” Jesus said (John 8:58).'],[NT,'Stephen tells how “there appeared to him in the wilderness of mount Sina an angel of the Lord in a flame of fire in a bush” (Acts 7:30).'],[CR,'Many early Christians read “the angel of the LORD” who speaks as God himself (3:2–6) as the Son, appearing before His birth.']]},
+{t:'“Let my son go”',p:4,w:'Exodus 5–12',f:'Exodus 5:1–12:42',
+ h:['Moses and Aaron told Pharaoh, “Let my people go”. Pharaoh answered, “Who is the LORD, that I should obey his voice?” (5:1–2), and made the people gather their own straw for the same number of bricks.','Ten plagues followed: blood, frogs, lice, flies, the death of cattle, boils, hail, locusts, darkness, and finally the death of the firstborn. “Against all the gods of Egypt I will execute judgment: I am the LORD” (12:12). On the last night, the blood of a lamb on the doorposts protected each Hebrew household.'],
+ son:'God promised, “I will redeem you with a stretched out arm … And I will take you to me for a people, and I will be to you a God” (6:6–7). “But they hearkened not unto Moses for anguish of spirit, and for cruel bondage” (6:9). The body was about to be set free; the heart was still bound. That is the story of the wilderness.',
+ x:[[NT,'“Christ our passover is sacrificed for us” (1 Corinthians 5:7).'],[NT,'The plagues return in Revelation: water to blood, hail, darkness, locusts and sores fall on a new Egypt, and the redeemed sing “the song of Moses … and the song of the Lamb” (Revelation 15:3).']],
+ go:[['wilderness','Continue into the wilderness']]}
+];
+const G=[['Beginnings',0,3],['Abraham',4,7],['Jacob',8,9],['Joseph',10,12],['Moses',13,15]];
+const V=[
+ ['The image of God','Adam made in God’s image, “the son of God”','Genesis 1:27; Luke 3:38','Christ, “the image of the invisible God”; we are to be “conformed to the image of his Son”','Colossians 1:15; Romans 8:29'],
+ ['The seed','The woman’s seed will crush the serpent','Genesis 3:15','“Thy seed, which is Christ”','Galatians 3:16'],
+ ['Covering','Coats of skins for the ashamed','Genesis 3:21','“As many of you as have been baptized into Christ have put on Christ”','Galatians 3:27'],
+ ['The ark','One door; saved through the water','Genesis 6–8','“Baptism doth also now save us”','1 Peter 3:20–21'],
+ ['The name','“Let us make us a name”','Genesis 11:4','“A name which is above every name”','Philippians 2:9'],
+ ['The blessing','“In thee shall all families of the earth be blessed”','Genesis 12:3','The blessing of Abraham comes on the nations through Christ','Galatians 3:8, 14'],
+ ['The lamb','“God will provide himself a lamb”','Genesis 22:8','“Behold the Lamb of God”','John 1:29'],
+ ['The ladder','Bethel, the gate of heaven','Genesis 28:12–17','“The angels of God ascending and descending upon the Son of man”','John 1:51'],
+ ['The beloved son','Joseph rejected by his brothers, then their saviour','Genesis 37; 45','“The stone which was set at nought of you builders”','Acts 4:11'],
+ ['God’s son','“Israel is my son, even my firstborn”','Exodus 4:22','Christ, “the firstborn among many brethren”','Romans 8:29']
+];
+window.STORY={S,PL,G,V,geo,VH:['In the beginning','In Christ'],sonTitle:'The Father and His children',xTitle:'Pointing to Christ'};
+}
+</script>
+<script src="i18n.js"></script>
+<script src="genesis.sv.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

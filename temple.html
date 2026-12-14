@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solomon's Temple Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: reverent and unhurried, a guide speaking quietly beside you
+   IDEA: an illuminated guidebook carried through the courts of the house
+   PICTURE: the temple itself, full screen, walkable
+   COLOUR and TYPE: cedar-brown panels, gold rules, the veil's crimson and blue; Cormorant Garamond + EB Garamond
+   LAYOUT: scene edge to edge; card bottom-left, plan top-right, tour bar bottom-right */
+:root{color-scheme:dark;--panel:rgba(36,23,13,.88);--ink:#f3e7c9;--mute:#cdb98f;--gold:#d8b25a;--crim:#9b1c30;--blue:#27448f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a120b;color:var(--ink);font:16px/1.55 'EB Garamond',Georgia,serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+body.locked #c{cursor:none}
+.panel{background:var(--panel);border:1px solid rgba(216,178,90,.38);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ui{display:none}body.started .ui{display:block}body.started #tour.ui{display:flex}
+#top{position:fixed;left:16px;top:14px;padding:7px 14px;max-width:calc(100vw - 200px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top b{font:700 20px/1.2 'Cormorant Garamond',serif;color:#f8ecd0}
+#loc{color:var(--mute);font-size:15px;margin-left:8px}
+#mapw{position:fixed;right:16px;top:14px;padding:8px}
+#map{display:block;width:200px;height:116px}
+#mapw small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+#card{position:fixed;left:16px;bottom:16px;width:min(430px,calc(100vw - 32px));max-height:min(54vh,480px);overflow:auto;padding:16px 20px 14px;transition:opacity .35s,transform .35s}
+#card.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+#card .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+#card h2{font:600 30px/1.05 'Cormorant Garamond',serif;margin:2px 0 4px;color:#f8ecd0;text-wrap:balance}
+.refs{color:var(--gold);font-style:italic;margin:0 0 10px;font-size:15px}
+#card p{margin:0 0 10px}
+#card .note{font-size:14px;color:var(--mute);border-top:1px solid rgba(216,178,90,.3);padding-top:8px}
+#card.collapsed .body{display:none}#card.collapsed .refs{margin:0}
+#tog{min-height:36px;padding:0 10px;font-size:14px;flex:none}
+#tour{position:fixed;right:16px;bottom:16px;gap:6px;padding:6px;align-items:center}
+button,select{font:inherit;color:var(--ink);background:rgba(255,240,200,.08);border:1px solid rgba(216,178,90,.45);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover,select:hover{background:rgba(255,240,200,.16)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+select{max-width:230px;font-size:16px}option{background:#2a1b10;color:var(--ink)}
+.primary{background:var(--crim);border-color:#c9475a}.primary:hover{background:#b4243b}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,240,200,.85);box-shadow:0 0 3px #000;display:none;pointer-events:none}
+body.locked #cross{display:block}
+#joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;background:rgba(36,23,13,.5);border:1px solid rgba(216,178,90,.55);display:none;touch-action:none}
+body.touch.started #joy{display:block}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(216,178,90,.8);pointer-events:none}
+.veil{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,rgba(26,16,9,.55),rgba(20,12,6,.9));overflow:auto}
+.veil[hidden]{display:none}
+.box{max-width:640px;width:100%;padding:28px clamp(20px,4vw,40px);text-align:left}
+.box h1{font:700 clamp(40px,7vw,56px)/1.02 'Cormorant Garamond',serif;margin:0 0 6px;color:#f8ecd0;text-wrap:balance}
+.box .sub{font-style:italic;color:var(--gold);font-size:18px;margin:0 0 16px}
+.box p{margin:0 0 12px}
+.rule{height:3px;border:0;margin:16px 0;background:linear-gradient(90deg,var(--blue),#5b2a7a,var(--crim),transparent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.keys{font-size:15px;color:var(--mute)}
+kbd{font:500 14px 'EB Garamond',serif;border:1px solid rgba(216,178,90,.5);border-radius:4px;padding:0 5px;color:var(--ink)}
+#help ul{padding-left:20px;margin:0 0 12px}
+#tools{position:fixed;right:16px;top:162px;gap:8px}body.started #tools.ui{display:flex}
+#tools button{min-height:40px;font-size:15px;padding:0 12px}
+#btnDed[aria-pressed=true]{background:var(--crim);border-color:#c9475a}
+#ded{position:fixed;right:16px;bottom:16px;gap:6px;padding:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px);display:none}
+body.started.dedication #ded{display:flex}body.dedication #tour.ui{display:none}
+#ded select{max-width:250px}#dplay{min-width:48px}
+#follow[aria-pressed=false]{color:var(--mute)}
+@media(max-width:1060px){body.dedication #card{bottom:84px}}
+#nogl{z-index:9}
+#swap{min-height:32px;padding:0 10px;font-size:14px;margin-left:10px;vertical-align:2px}
+@media(max-width:600px){
+  #swap{display:block;margin:4px 0 2px}
+  #map{width:132px;height:77px}#mapw small{display:none}
+  #top{max-width:calc(100vw - 186px);padding:6px 10px}#top b{font-size:17px}#loc{display:block;margin:0;font-size:14px}
+  #tools{top:112px}
+  #ded{left:12px;right:12px;bottom:12px}#ded select{flex:1;max-width:none}body.dedication #card{bottom:128px}
+  #card{top:auto;bottom:76px;max-height:42vh;padding:12px 14px}
+  #card h2{font-size:24px}
+  #tour{left:12px;right:12px;bottom:12px}#tour select{flex:1;max-width:none}
+  body.touch #joy{bottom:auto;top:50%;left:18px;width:110px;height:110px}
+}
+@media(max-height:520px){#card{max-height:44vh}#joy{width:100px;height:100px}}
+@media(prefers-reduced-motion:reduce){#card{transition:none}}
+.christ{margin-top:12px;padding:12px 14px;border-left:3px solid var(--crim);background:rgba(155,28,48,.16);border-radius:0 8px 8px 0}
+.christ h3{font:600 21px/1.1 'Cormorant Garamond',serif;margin:0 0 8px;color:#f8ecd0}
+.christ p{margin:0 0 9px!important;font-size:15.5px}.christ p:last-child{margin:0!important}
+.christ .tag{display:block;font-size:13px;color:var(--gold);font-style:italic}
+#tools{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)}#btnChrist[aria-pressed=true]{background:var(--crim);border-color:#c9475a}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D view of Solomon's Temple"></canvas>
+<div id="cross"></div>
+
+<div id="top" class="panel ui"><b>Solomon's Temple</b><button id="swap" type="button">⇄ All pages</button><span id="loc">Inner court</span></div>
+<div id="mapw" class="panel ui"><canvas id="map" aria-label="Plan of the temple court"></canvas><small>North ↑ · East (entrance) →</small></div>
+<div id="tools" class="ui"><button id="btnDed" type="button" aria-pressed="false">Dedication day</button><button id="btnChrist" type="button" aria-pressed="true">Pointing to Christ</button><button class="langBtn" type="button" data-href="temple.sv.html" lang="sv">Svenska</button><button id="btnHelp" type="button">Controls</button></div>
+
+<div id="card" class="panel hide ui" aria-live="polite">
+  <div class="head"><h2 id="ct"></h2><button id="tog" type="button">Less</button></div>
+  <p class="refs" id="cr"></p>
+  <div class="body" id="cb"></div>
+</div>
+
+<div id="tour" class="panel ui">
+  <button id="prev" type="button" aria-label="Previous stop">‹</button>
+  <select id="sel" aria-label="Guided tour stop"></select>
+  <button id="next" type="button" aria-label="Next stop">›</button>
+</div>
+
+<div id="ded" class="panel">
+  <button id="dprev" type="button" aria-label="Previous scene">‹</button>
+  <button id="dplay" type="button" aria-label="Pause">❚❚</button>
+  <select id="dsel" aria-label="Dedication scene"></select>
+  <button id="dnext" type="button" aria-label="Next scene">›</button>
+  <button id="follow" type="button" aria-pressed="true">Camera follows</button>
+</div>
+
+<div id="joy" aria-hidden="true"><div id="knob"></div></div>
+
+<div id="intro" class="veil">
+  <div class="box panel">
+    <h1>Solomon's Temple</h1>
+    <p class="sub">A walk through the house of the LORD in Jerusalem</p>
+    <p>Enter from the east, through the inner court, past the bronze altar and the pillars Jachin and Boaz, into the gilded holy place and on to the most holy place, where the cherubim spread their wings over the ark.</p>
+    <p>Every measurement comes from 1 Kings 6–8 and 2 Chronicles 3–4. One cubit is taken as about 45 cm. Where the texts say nothing, the model follows common reconstructions, and the cards tell you so.</p>
+    <hr class="rule">
+    <div class="row">
+      <button id="goTour" class="primary" type="button">Begin the guided tour</button>
+      <button id="goFree" type="button">Walk freely</button>
+      <button id="goHome" type="button">Back to the choice</button>
+      <button id="goDed" type="button">Watch the dedication</button>
+      <button class="langBtn" type="button" data-href="temple.sv.html" lang="sv">Svenska</button>
+    </div>
+    <p class="keys" id="introKeys"><kbd>W A S D</kbd> walk · <kbd>Shift</kbd> walk faster · click the view, then move the mouse to look · <kbd>N</kbd> / <kbd>B</kbd> next or previous stop</p>
+  </div>
+</div>
+
+<div id="help" class="veil" hidden>
+  <div class="box panel">
+    <h1 style="font-size:40px">How to walk</h1>
+    <ul>
+      <li><kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> walk forward and back, <kbd>A</kbd> <kbd>D</kbd> step sideways, <kbd>←</kbd> <kbd>→</kbd> turn.</li>
+      <li>Click the view to look with the mouse; press <kbd>Esc</kbd> to get the cursor back. You can also drag to look.</li>
+      <li>On a phone or tablet, use the round pad to walk and drag anywhere else to look.</li>
+      <li>The tour bar jumps between stops. A card appears whenever you come near something described in the text.</li>
+      <li><b>Dedication day</b> plays the events of 1 Kings 8 and 2 Chronicles 5–7 in eight scenes. Walking or looking around lets you roam freely; press “Camera follows” to let it guide you again. <kbd>P</kbd> pauses, <kbd>N</kbd> / <kbd>B</kbd> change scene.</li>
+          <li><b>Pointing to Christ</b> adds to each card how Christians read the place as a picture of Jesus. “In the New Testament” marks links the New Testament itself makes; “A Christian reading” marks traditional interpretations, which Christians hold with differing confidence. Jewish tradition reads these texts differently. The button turns the section on or off.</li>
+    </ul>
+    <hr class="rule">
+    <p><b>About this reconstruction.</b> The house faces east. Its plan — porch 10 cubits deep, holy place 40, most holy place a 20-cubit cube, all 20 wide — is given plainly in Kings. The look of the altar's tiers, the lampstands, the tables, the stands and the side-chamber walls is not, and follows the tabernacle or later reconstructions. The porch is kept at 30 cubits rather than the 120 of 2 Chronicles 3:4.</p>
+    <div class="row"><button id="closeHelp" class="primary" type="button">Back to the temple</button></div>
+  </div>
+</div>
+
+<div id="nogl" class="veil" hidden><div class="box panel"><h1 style="font-size:36px">3D isn't available here</h1><p>This walkthrough needs WebGL. Try opening it in an up-to-date desktop or mobile browser.</p><button id="noglHome" type="button">Back to the choice</button></div></div>
+<script>document.getElementById('noglHome').addEventListener('click',()=>{try{if(window.parent!==window){window.parent.postMessage({site:'home'},'*');return;}}catch(e){}location.href='index.html#home';});</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+if(typeof THREE==='undefined'){ $('#nogl').hidden=false; $('#intro').hidden=true; throw new Error('three missing'); }
+const canvas=$('#c');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true}); }catch(e){ $('#nogl').hidden=false; $('#intro').hidden=true; throw e; }
+const isTouch=matchMedia('(pointer:coarse)').matches;
+if(isTouch){document.body.classList.add('touch');$('#introKeys').textContent='Use the round pad to walk and drag anywhere to look around.';}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=0.92;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xe1d4ba,200,750);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,2000);
+camera.rotation.order='YXZ';
+
+/* ---------- textures ---------- */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function tex(w,h,draw,srgb=true){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAniso;return t;}
+function speck(g,w,h,n,cols){for(let i=0;i<n;i++){g.fillStyle=cols[i%cols.length];g.globalAlpha=rnd(.03,.12);const s=rnd(1,3);g.fillRect(rnd(0,w),rnd(0,h),s,s);}g.globalAlpha=1;}
+
+const stoneTex=tex(512,512,(g,w,h)=>{g.fillStyle='#a8987a';g.fillRect(0,0,w,h);const bh=h/4;for(let r=0;r<4;r++){const off=(r%2)*128;for(let x=-256;x<w+256;x+=256){const l=rnd(-6,6);g.fillStyle=`hsl(40,${rnd(20,28)}%,${71+l}%)`;g.fillRect(x+off+3,r*bh+3,250,bh-6);}}speck(g,w,h,9000,['#6b5a40','#ffffff']);});
+
+function carving(g,w,h,bump){
+  if(bump){g.fillStyle='#808080';g.fillRect(0,0,w,h);}
+  else{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#c8942c');gr.addColorStop(.5,'#e3bb55');gr.addColorStop(1,'#bd8a28');g.fillStyle=gr;g.fillRect(0,0,w,h);speck(g,w,h,6000,['#7a5414','#fff3c0']);}
+  const raised=fn=>{g.save();if(!bump){g.shadowColor='rgba(70,40,5,.7)';g.shadowOffsetX=3;g.shadowOffsetY=4;g.shadowBlur=5;}g.fillStyle=bump?'#ffffff':'#efcd6c';g.beginPath();fn();g.fill();g.restore();if(!bump){g.save();g.strokeStyle='rgba(110,74,16,.6)';g.lineWidth=2;g.beginPath();fn();g.stroke();g.restore();}};
+  raised(()=>{g.rect(0,64,w,8);g.rect(0,440,w,8);});
+  for(let i=0;i<8;i++)raised(()=>g.ellipse(32+i*64,32,22,15,0,0,7));
+  for(let i=0;i<8;i++){const x=32+i*64,y=480;raised(()=>{for(let k=0;k<8;k++){const a=k*Math.PI/4;g.moveTo(x,y);g.ellipse(x+Math.cos(a)*11,y+Math.sin(a)*11,10,5,a,0,7);}});}
+  for(const px of [0,512]){
+    raised(()=>g.rect(px-9,190,18,245));
+    raised(()=>{for(let i=0;i<=8;i++){const a=-Math.PI+i*Math.PI/8;const cx=px+Math.cos(a)*52,cy=186+Math.sin(a)*40+Math.abs(Math.cos(a))*18;g.moveTo(cx+Math.cos(a)*56,cy+Math.sin(a)*10);g.ellipse(cx,cy,56,10,a*0.8,0,7);}});
+  }
+  const cx=256;
+  raised(()=>{g.moveTo(246,262);g.bezierCurveTo(200,190,140,150,104,124);g.bezierCurveTo(124,200,160,262,236,304);g.closePath();g.moveTo(266,262);g.bezierCurveTo(312,190,372,150,408,124);g.bezierCurveTo(388,200,352,262,276,304);g.closePath();});
+  raised(()=>{g.moveTo(cx-16,250);g.lineTo(cx+16,250);g.lineTo(cx+36,424);g.lineTo(cx-36,424);g.closePath();});
+  raised(()=>g.arc(cx,228,20,0,7));
+  for(const [x,y] of [[150,388],[362,388]])raised(()=>{for(let k=0;k<8;k++){const a=k*Math.PI/4;g.moveTo(x,y);g.ellipse(x+Math.cos(a)*14,y+Math.sin(a)*14,13,6,a,0,7);}});
+  if(!bump){g.strokeStyle='rgba(110,74,16,.55)';g.lineWidth=2;for(let k=0;k<6;k++){g.beginPath();g.moveTo(236-k*4,280-k*14);g.lineTo(150-k*6,180-k*8);g.stroke();g.beginPath();g.moveTo(276+k*4,280-k*14);g.lineTo(362+k*6,180-k*8);g.stroke();}
+    for(const px of [0,512])for(let y=210;y<430;y+=22){g.beginPath();g.moveTo(px-9,y);g.lineTo(px+9,y+6);g.stroke();}}
+}
+const goldTex=tex(512,512,(g,w,h)=>carving(g,w,h,false));
+const goldBump=tex(512,512,(g,w,h)=>carving(g,w,h,true),false);
+const floorTex=tex(512,512,(g,w,h)=>{for(let i=0;i<8;i++){const l=rnd(-5,5);g.fillStyle=`hsl(42,${60+l}%,${50+l}%)`;g.fillRect(i*64,0,64,h);g.fillStyle='rgba(90,55,10,.6)';g.fillRect(i*64,0,2,h);g.fillRect(i*64,rnd(30,480),64,2);}speck(g,w,h,5000,['#6b470f','#fff2c0']);});
+const cofferTex=tex(256,256,(g,w,h)=>{g.fillStyle='#8a5c1c';g.fillRect(0,0,w,h);g.fillStyle='#d2a441';g.fillRect(0,0,w,28);g.fillRect(0,0,28,h);g.fillStyle='#b5852e';g.fillRect(40,40,w-52,h-52);g.fillStyle='#ecc865';g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4;g.moveTo(142,142);g.ellipse(142+Math.cos(a)*18,142+Math.sin(a)*18,17,7,a,0,7);}g.fill();});
+const cedarTex=tex(512,128,(g,w,h)=>{g.fillStyle='#7a4a2a';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){g.strokeStyle=`rgba(${rnd(40,70)|0},${rnd(20,35)|0},10,${rnd(.2,.5)})`;g.lineWidth=rnd(1,3);g.beginPath();const y=rnd(0,h);g.moveTo(0,y);g.bezierCurveTo(w*.3,y+rnd(-8,8),w*.6,y+rnd(-8,8),w,y);g.stroke();}});
+const paveTex=tex(512,512,(g,w,h)=>{g.fillStyle='#9d8f72';g.fillRect(0,0,w,h);for(let r=0;r<4;r++)for(let c=0;c<4;c++){const l=rnd(-6,6);g.fillStyle=`hsl(36,${20+l/2}%,${62+l}%)`;g.fillRect(c*128+2,r*128+2,124,124);}speck(g,w,h,12000,['#5f5038','#fffaf0']);});
+const earthTex=tex(512,512,(g,w,h)=>{g.fillStyle='#a88f68';g.fillRect(0,0,w,h);for(let i=0;i<400;i++){g.fillStyle=`rgba(${rnd(90,160)|0},${rnd(80,130)|0},${rnd(50,90)|0},.25)`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(4,30),0,7);g.fill();}speck(g,w,h,14000,['#5e4c33','#e9dcc0']);});
+const veilTex=tex(256,512,(g,w,h)=>{const cols=['#1f3c8c','#5b2a7a','#9b1c30'];for(let i=0;i<12;i++){g.fillStyle=cols[i%3];g.fillRect(i*w/12,0,w/12+1,h);}g.fillStyle='rgba(240,228,200,.18)';for(let y=0;y<h;y+=4)g.fillRect(0,y,w,1);g.fillStyle='rgba(236,210,140,.8)';for(let y=70;y<h;y+=170)for(let x=64;x<w;x+=128){g.beginPath();g.arc(x,y,9,0,7);g.fill();g.beginPath();g.moveTo(x-8,y+10);g.lineTo(x+8,y+10);g.lineTo(x+14,y+60);g.lineTo(x-14,y+60);g.fill();for(const s of [-1,1]){g.beginPath();g.moveTo(x+s*6,y+14);g.quadraticCurveTo(x+s*50,y-20,x+s*46,y-36);g.quadraticCurveTo(x+s*30,y+10,x+s*6,y+30);g.fill();}}});
+const standTex=tex(256,256,(g,w,h)=>{g.fillStyle='#8a5a2c';g.fillRect(0,0,w,h);g.fillStyle='#c48a4c';g.fillRect(14,14,w-28,h-28);g.fillStyle='#734820';g.fillRect(24,24,w-48,h-48);g.fillStyle='#d39a58';[[64,'l'],[128,'c'],[192,'o']].forEach(([x,k])=>{g.beginPath();g.ellipse(x,145,20,30,0,0,7);g.fill();g.beginPath();g.arc(x,104,k==='l'?19:13,0,7);g.fill();if(k==='c')for(const s of [-1,1]){g.beginPath();g.moveTo(x+s*6,116);g.quadraticCurveTo(x+s*34,84,x+s*30,66);g.quadraticCurveTo(x+s*18,104,x+s*4,128);g.fill();}if(k==='o'){g.fillRect(x-17,86,6,12);g.fillRect(x+11,86,6,12);}});g.strokeStyle='#d39a58';g.lineWidth=3;for(let x=40;x<w-30;x+=22){g.beginPath();g.arc(x,206,8,0,7);g.stroke();}});
+const glowTex=tex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,230,170,1)');gr.addColorStop(.3,'rgba(255,180,80,.5)');gr.addColorStop(1,'rgba(255,150,50,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const shaftTex=tex(256,32,(g,w,h)=>{const a=g.createLinearGradient(0,0,w,0);a.addColorStop(0,'rgba(255,244,214,.9)');a.addColorStop(1,'rgba(255,244,214,0)');g.fillStyle=a;g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';const b=g.createLinearGradient(0,0,0,h);b.addColorStop(0,'rgba(0,0,0,0)');b.addColorStop(.5,'rgba(0,0,0,1)');b.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=b;g.fillRect(0,0,w,h);});
+const skyTex=tex(1024,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#4a7fc4');gr.addColorStop(.38,'#9fbfe0');gr.addColorStop(.49,'#e6dac3');gr.addColorStop(.52,'#c8b48e');gr.addColorStop(1,'#8b7552');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const envTex=tex(512,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#f4e4c0');gr.addColorStop(.45,'#fff4dc');gr.addColorStop(.55,'#b89a6a');gr.addColorStop(1,'#5e4628');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#fffbe8';g.beginPath();g.arc(w*.3,h*.25,18,0,7);g.fill();});
+envTex.mapping=THREE.EquirectangularReflectionMapping;
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromEquirectangular(envTex).texture;
+
+/* ---------- materials ---------- */
+function M(o,tile){const m=new THREE.MeshStandardMaterial(o);m.userData.tile=tile||0;return m;}
+const mats={
+  stone:M({map:stoneTex,roughness:.86,metalness:0,envMapIntensity:.5},4),
+  gold:M({map:goldTex,bumpMap:goldBump,bumpScale:.035,metalness:.85,roughness:.36,envMapIntensity:.85},5),
+  pureGold:M({map:goldTex,bumpMap:goldBump,bumpScale:.035,metalness:.9,roughness:.28,color:0xfff2cc,envMapIntensity:.9},5),
+  floor:M({map:floorTex,metalness:.8,roughness:.42,envMapIntensity:.7},4),
+  coffer:M({map:cofferTex,metalness:.7,roughness:.5,envMapIntensity:.6},4),
+  cedar:M({map:cedarTex,roughness:.85,envMapIntensity:.4},4),
+  pave:M({map:paveTex,roughness:.92,envMapIntensity:.4},8),
+  earth:M({map:earthTex,roughness:1,envMapIntensity:.3},24),
+  bronze:M({color:0x8a5527,metalness:.9,roughness:.42,envMapIntensity:.7}),
+  darkBronze:M({color:0x6b4422,metalness:.8,roughness:.5}),
+  pome:M({color:0x9a5a34,metalness:.8,roughness:.4}),
+  stand:M({map:standTex,metalness:.8,roughness:.45,color:0xb08060,envMapIntensity:.7}),
+  solidGold:M({color:0xe2b64e,metalness:1,roughness:.24}),
+  wing:M({color:0xe8bd55,metalness:1,roughness:.26,side:THREE.DoubleSide}),
+  dark:new THREE.MeshBasicMaterial({color:0x1b130c}),
+  glow:new THREE.MeshBasicMaterial({color:0xfff1cc}),
+  water:M({color:0x3d6f7a,metalness:.2,roughness:.06}),
+  bread:M({color:0x9a6a36,roughness:.95,envMapIntensity:.3}),
+  olive:M({color:0x5b6a34,roughness:.95}),
+  trunk:M({color:0x5a4632,roughness:1}),
+  hill:M({color:0xa58c63,roughness:1,envMapIntensity:.3}),
+  veil:M({map:veilTex,roughness:.92,side:THREE.DoubleSide,envMapIntensity:.4}),
+};
+
+/* ---------- helpers ---------- */
+const colliders=[];
+function scaleBoxUV(geo,w,h,d,t){const uv=geo.attributes.uv;const dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let i=0;i<uv.count;i++){const f=Math.floor(i/4);uv.setXY(i,uv.getX(i)*dims[f][0]/t,uv.getY(i)*dims[f][1]/t);}uv.needsUpdate=true;}
+function block(x0,x1,y0,y1,z0,z1,mat,o={}){const w=x1-x0,h=y1-y0,d=z1-z0;const geo=new THREE.BoxGeometry(w,h,d);if(mat.userData.tile)scaleBoxUV(geo,w,h,d,mat.userData.tile);const m=new THREE.Mesh(geo,mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.castShadow=o.cast!==false;m.receiveShadow=true;(o.parent||scene).add(m);if(o.collide)colliders.push([x0,x1,z0,z1]);return m;}
+function add(geo,mat,parent,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;}
+function plane(w,d,mat,x,y,z){const geo=new THREE.PlaneGeometry(w,d);const t=mat.userData.tile;if(t){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/t,uv.getY(i)*d/t);}const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;scene.add(m);return m;}
+const flames=[];
+const glowMat=new THREE.SpriteMaterial({map:glowTex,color:0xffc56a,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true});
+const flameGeo=new THREE.ConeGeometry(.05,.2,8);
+const flameMat=new THREE.MeshBasicMaterial({color:0xffd27a});
+function flame(parent,x,y,z){const f=new THREE.Mesh(flameGeo,flameMat);f.position.set(x,y,z);parent.add(f);const s=new THREE.Sprite(glowMat);s.position.set(x,y,z);s.scale.set(.55,.55,.55);parent.add(s);flames.push({m:f,s:1,ph:Math.random()*9});}
+
+/* ---------- sky, land, court ---------- */
+const sky=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false,depthWrite:false}));scene.add(sky);
+plane(1600,1600,mats.earth,0,-0.05,60);
+plane(92,162,mats.pave,0,0,55);
+plane(14,60,mats.pave,0,0.005,165);
+[[0,-30,520,340,80,160],[-420,-24,120,180,60,260],[380,-22,60,220,55,240],[-200,-25,-380,260,60,160],[260,-26,-360,240,58,180]].forEach(([x,y,z,sx,sy,sz])=>{const h=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),mats.hill);h.scale.set(sx,sy,sz);h.position.set(x,y,z);h.receiveShadow=true;scene.add(h);});
+for(let i=0;i<46;i++){let x,z;do{x=rnd(-160,160);z=rnd(-120,280);}while(Math.abs(x)<56&&z>-36&&z<146||Math.abs(x)<12&&z>140);const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const s=rnd(.8,1.3);add(new THREE.CylinderGeometry(.35*s,.5*s,3*s,6),mats.trunk,g,0,1.5*s,0);const c=add(new THREE.SphereGeometry(2.6*s,10,8),mats.olive,g,0,4.2*s,0);c.scale.y=.75;}
+function courtWall(x0,x1,z0,z1){block(x0,x1,0,3,z0,z1,mats.stone,{collide:true});block(x0-.05,x1+.05,3,3.8,z0-.05,z1+.05,mats.cedar);}
+courtWall(-46,-44.5,-26,136);courtWall(44.5,46,-26,136);courtWall(-44.5,44.5,-26,-24.5);courtWall(-44.5,-6,134.5,136);courtWall(6,44.5,134.5,136);
+block(-7.5,-6,0,6,133.8,136.7,mats.stone,{collide:true});block(6,7.5,0,6,133.8,136.7,mats.stone,{collide:true});
+
+/* ---------- the house ---------- */
+const S=mats.stone,G=mats.gold,PG=mats.pureGold,e=.04;
+block(-19,-12,0,18,-9,60,S,{collide:true});block(12,19,0,18,-9,60,S,{collide:true});block(-12,12,0,18,-9,-2,S,{collide:true});
+for(const y of [6,12]){block(-19.3,-19,y-.25,y+.25,-9.3,60,S);block(19,19.3,y-.25,y+.25,-9.3,60,S);block(-19.3,19.3,y-.25,y+.25,-9.3,-9,S);}
+block(-19.5,-12,18,18.6,-9.5,60.5,S);block(12,19.5,18,18.6,-9.5,60.5,S);block(-19.5,19.5,18,18.6,-9.5,-2,S);
+block(-19.1,-19,0,4.6,38,41,mats.cedar,{cast:false});block(-19.3,-19,4.6,5.2,37.6,41.4,S);
+block(-12,-10,0,30,-2,72,S,{collide:true});block(10,12,0,30,-2,72,S,{collide:true});block(-10,10,0,30,-2,0,S,{collide:true});
+block(-10,-2,0,30,20,21,S,{collide:true});block(2,10,0,30,20,21,S,{collide:true});block(-2,2,8,30,20,21,S);
+block(-10,-2.5,0,30,60,62,S,{collide:true});block(2.5,10,0,30,60,62,S,{collide:true});block(-2.5,2.5,10,30,60,62,S);
+block(-10,10,20,30,0,20,S);
+block(-12.5,12.5,30,31.2,-2.5,72.5,S);block(-12.8,12.8,31.2,31.8,-2.8,72.8,S);
+block(-10,10,22,30,71,72,S);
+const Lb=(a,b,c,d,f,h,m)=>block(a,b,c,d,f,h,m,{cast:false});
+// holy place lining
+Lb(-10,-10+e,0,30,21,60,G);Lb(10-e,10,0,30,21,60,G);
+Lb(-10,-2,0,30,21,21+e,G);Lb(2,10,0,30,21,21+e,G);Lb(-2,2,8,30,21,21+e,G);
+Lb(-10,-2.5,0,30,60-e,60,G);Lb(2.5,10,0,30,60-e,60,G);Lb(-2.5,2.5,10,30,60-e,60,G);
+Lb(-10,10,30-e,30,21,60,mats.coffer);Lb(-10,10,0,.02,21,60,mats.floor);
+// most holy place lining
+Lb(-10,-10+e,0,20,0,20,PG);Lb(10-e,10,0,20,0,20,PG);Lb(-10,10,0,20,0,e,PG);
+Lb(-10,-2,0,20,20-e,20,PG);Lb(2,10,0,20,20-e,20,PG);Lb(-2,2,8,20,20-e,20,PG);
+Lb(-10,10,20-e,20,0,20,PG);Lb(-10,10,0,.02,0,20,mats.floor);
+// porch lining
+Lb(-10,-10+e,0,30,62,72,G);Lb(10-e,10,0,30,62,72,G);Lb(-10,-2.5,0,30,62,62+e,G);Lb(2.5,10,0,30,62,62+e,G);Lb(-2.5,2.5,10,30,62,62+e,G);Lb(-10,10,30-e,30,62,71,mats.coffer);
+// door posts and lintels of olive wood overlaid with gold
+Lb(-2.25,-2,0,8.25,19.9,21.1,G);Lb(2,2.25,0,8.25,19.9,21.1,G);Lb(-2.25,2.25,8,8.25,19.9,21.1,G);
+Lb(-2.75,-2.5,0,10.25,59.9,62.1,G);Lb(2.5,2.75,0,10.25,59.9,62.1,G);Lb(-2.75,2.75,10,10.25,59.9,62.1,G);
+// door leaves, standing open
+function leaf(hx,z,x0,x1,h,rot){const g=new THREE.Group();g.position.set(hx,0,z);g.rotation.y=rot;scene.add(g);block(x0,x1,0,h,-.1,.1,G,{parent:g});}
+leaf(-2,19.8,0,2,8,1.75);leaf(2,19.8,-2,0,8,-1.75);
+leaf(-2.5,59.8,0,1.25,10,1.75);leaf(-2.5,59.8,1.25,2.5,10,1.75);leaf(2.5,59.8,-2.5,0,10,-1.75);
+// narrow windows high in the holy place
+const sunDir=new THREE.Vector3(60,-95,-60).normalize();
+const shaftMat=new THREE.MeshBasicMaterial({map:shaftTex,color:0xffe9b8,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+for(const z of [25,31,37,43,49,55]){for(const s of [-1,1]){block(s<0?-12.25:12,s<0?-12:12.25,21.6,27.4,z-.8,z+.8,S);block(s<0?-12.3:12.25,s<0?-12.25:12.3,22,27,z-.45,z+.45,mats.dark,{cast:false});const xi=s<0?-10+e:10-e;block(s<0?xi:xi-.02,s<0?xi+.02:xi,22,27,z-.45,z+.45,mats.glow,{cast:false});}
+  if(z>=37){const L=24;const m=new THREE.Mesh(new THREE.BoxGeometry(L,4.6,.9),shaftMat);m.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),sunDir);m.position.set(-10,24.5,z).addScaledVector(sunDir,L/2);scene.add(m);}}
+// veil drawn aside, rod and chains of gold
+function curtain(x0,x1,z,h){const w=x1-x0;const geo=new THREE.PlaneGeometry(w,h,24,1);const p=geo.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin((p.getX(i)/w)*Math.PI*8)*.13);geo.computeVertexNormals();const m=new THREE.Mesh(geo,mats.veil);m.position.set((x0+x1)/2,h/2,z);m.receiveShadow=true;scene.add(m);}
+curtain(-4.7,-1.95,21.5,9.6);curtain(1.95,4.7,21.5,9.6);
+block(-5,5,9.65,9.8,21.42,21.58,mats.solidGold,{cast:false});
+for(let k=-10;k<10;k+=4){const c=new THREE.CatmullRomCurve3([new THREE.Vector3(k,10.8,21.75),new THREE.Vector3(k+1,10.25,21.75),new THREE.Vector3(k+2,10.05,21.75),new THREE.Vector3(k+3,10.25,21.75),new THREE.Vector3(k+4,10.8,21.75)]);scene.add(new THREE.Mesh(new THREE.TubeGeometry(c,24,.06,6,false),mats.solidGold));}
+
+/* ---------- holy place furniture ---------- */
+block(-.5,.5,0,2,23,24,mats.solidGold,{collide:true});block(-.6,.6,1.85,1.95,22.9,24.1,mats.solidGold);
+for(const [x,z] of [[-.42,23.08],[.42,23.08],[-.42,23.92],[.42,23.92]])block(x-.08,x+.08,1.95,2.2,z-.08,z+.08,mats.solidGold);
+const lampXs=[-8.2,8.2],tableXs=[-5,5],lampZs=[],tableZs=[];
+for(let i=0;i<5;i++){lampZs.push(28+i*4.5);tableZs.push(30.25+i*4.5);}
+function menorah(x,z){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.PI/2;scene.add(g);const Gd=mats.solidGold;
+  add(new THREE.CylinderGeometry(.3,.5,.25,16),Gd,g,0,.12,0);add(new THREE.CylinderGeometry(.065,.08,2.7,10),Gd,g,0,1.45,0);
+  for(const r of [.35,.7,1.05]){const a=add(new THREE.TorusGeometry(r,.045,8,28,Math.PI),Gd,g,0,2.8,0);a.rotation.z=Math.PI;}
+  for(const cx of [0,-.35,.35,-.7,.7,-1.05,1.05]){add(new THREE.CylinderGeometry(.11,.06,.14,10),Gd,g,cx,2.86,0);flame(g,cx,3.03,0);}
+  colliders.push([x-.5,x+.5,z-1.15,z+1.15]);}
+function table(x,z){const Gd=mats.solidGold;block(x-.5,x+.5,1.4,1.5,z-1,z+1,Gd,{collide:true});block(x-.53,x+.53,1.5,1.56,z-1.03,z+1.03,Gd);
+  for(const [lx,lz] of [[-.42,-.92],[.42,-.92],[-.42,.92],[.42,.92]])block(x+lx-.05,x+lx+.05,0,1.4,z+lz-.05,z+lz+.05,Gd);
+  for(const sz of [-.5,.5])for(let i=0;i<6;i++)block(x-.32,x+.32,1.56+i*.11,1.66+i*.11,z+sz-.22,z+sz+.22,mats.bread);}
+lampXs.forEach(x=>lampZs.forEach(z=>menorah(x,z)));tableXs.forEach(x=>tableZs.forEach(z=>table(x,z)));
+for(const z of [30,43])for(const x of [-6.5,6.5]){const l=new THREE.PointLight(0xffb45a,1.7,28,2);l.position.set(x,5,z);scene.add(l);}
+
+/* ---------- most holy place ---------- */
+const wingShape=new THREE.Shape();wingShape.moveTo(0,0);wingShape.bezierCurveTo(1.4,1.2,3.0,2.6,4.4,3.3);
+{let px=4.4,py=3.3;for(let k=1;k<=7;k++){const nx=4.4-k*(4.4/7),ny=3.3-k*(4.4/7);wingShape.quadraticCurveTo((px+nx)/2+.15,(py+ny)/2-.55,nx,ny);px=nx;py=ny;}wingShape.lineTo(0,0);}
+const wingGeo=new THREE.ExtrudeGeometry(wingShape,{depth:.12,bevelEnabled:false});
+function cherub(x,z,s=1,parent=scene){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);const Gd=mats.solidGold;
+  add(new THREE.CylinderGeometry(.85,1.5,6.2,24),Gd,g,0,3.1,0);const sh=add(new THREE.SphereGeometry(1,20,14),Gd,g,0,6.3,0);sh.scale.set(1.15,.7,.85);
+  add(new THREE.CylinderGeometry(.32,.38,.6,12),Gd,g,0,6.85,0);add(new THREE.SphereGeometry(.7,20,16),Gd,g,0,7.5,.05);
+  for(const fx of [-.45,.45])block(fx-.25,fx+.25,0,.3,.6,1.5,Gd,{parent:g});
+  for(const sd of [-1,1]){const w=add(wingGeo,mats.wing,g,sd*.6,6.5,-.45);w.scale.x=sd;}
+  return g;}
+cherub(-5,10);cherub(5,10);colliders.push([-6.6,-3.4,8.4,11.6],[3.4,6.6,8.4,11.6]);
+// ark
+function buildArk(){const a=new THREE.Group(),Gd=mats.solidGold;
+  for(const [fx,fz] of [[-.65,-1.15],[.65,-1.15],[-.65,1.15],[.65,1.15]])block(fx-.07,fx+.07,0,.15,fz-.07,fz+.07,Gd,{parent:a});
+  block(-.75,.75,.15,1.65,-1.25,1.25,Gd,{parent:a});block(-.8,.8,1.55,1.65,-1.3,1.3,Gd,{parent:a});block(-.78,.78,1.65,1.76,-1.28,1.28,Gd,{parent:a});
+  for(const sd of [-1,1]){const p=add(new THREE.CylinderGeometry(.06,.06,6,8),Gd,a,sd*.88,.55,0);p.rotation.x=Math.PI/2;for(const rz of [-1.05,1.05]){const r=add(new THREE.TorusGeometry(.1,.025,6,12),Gd,a,sd*.8,.55,rz);r.rotation.y=Math.PI/2;}}
+  for(const sd of [-1,1]){const g=new THREE.Group();g.position.set(0,1.76,sd*.95);g.rotation.y=sd>0?Math.PI:0;a.add(g);
+    add(new THREE.CylinderGeometry(.1,.22,.6,12),Gd,g,0,.3,0);add(new THREE.SphereGeometry(.12,12,10),Gd,g,0,.7,0);
+    for(const wx of [-1,1]){const w=add(new THREE.BoxGeometry(.55,.03,.7),mats.wing,g,wx*.25,.72,.32);w.rotation.x=-.5;w.rotation.z=wx*.25;}}
+  return a;}
+const restArk=buildArk();restArk.position.set(0,0,10);scene.add(restArk);colliders.push([-.98,.98,7,13]);
+{const l=new THREE.PointLight(0xffd27a,1.15,26,2);l.position.set(0,8,15);scene.add(l);}
+
+/* ---------- pillars Jachin and Boaz ---------- */
+const capPts=[[1.95,0],[2.35,.6],[2.7,1.6],[2.75,2.4],[2.45,3.2],[2.0,3.7],[2.2,4.2],[2.8,4.7],[3.0,5.0],[.01,5.0]].map(p=>new THREE.Vector2(p[0],p[1]));
+const netGeo=new THREE.LatheGeometry(capPts.slice(0,6),36);
+const netMat=new THREE.MeshStandardMaterial({color:0x5a381b,metalness:.8,roughness:.5,wireframe:true});
+const pomGeo=new THREE.SphereGeometry(.2,8,6);
+function pillar(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+  add(new THREE.CylinderGeometry(2.4,2.6,.8,32),mats.bronze,g,0,.4,0);add(new THREE.CylinderGeometry(1.91,1.91,18,40),mats.bronze,g,0,9.8,0);
+  add(new THREE.LatheGeometry(capPts,40),mats.bronze,g,0,18.8,0);const n=add(netGeo,netMat,g,0,18.8,0);n.scale.set(1.045,1,1.045);
+  const im=new THREE.InstancedMesh(pomGeo,mats.pome,200);const mm=new THREE.Matrix4();
+  for(let i=0;i<200;i++){const row=i<100?0:1,a=(i%100)/100*Math.PI*2+row*.03,r=row?2.62:2.5,y=18.8+(row?3.25:.5);mm.makeTranslation(Math.cos(a)*r,y,Math.sin(a)*r);im.setMatrixAt(i,mm);}
+  im.castShadow=true;g.add(im);colliders.push([x-2.6,x+2.6,z-2.6,z+2.6]);}
+pillar(-6,74.8);pillar(6,74.8);
+
+/* ---------- bronze altar ---------- */
+block(-10,10,0,2,90,110,mats.bronze,{collide:true});block(-8.5,8.5,2,6,91.5,108.5,mats.bronze);block(-7,7,6,10,93,107,mats.bronze);
+block(-7.2,7.2,9.3,9.8,92.8,107.2,mats.darkBronze);
+for(const [hx,hz] of [[-6.4,93.6],[6.4,93.6],[-6.4,106.4],[6.4,106.4]])block(hx-.6,hx+.6,10,11.2,hz-.6,hz+.6,mats.bronze);
+for(let i=0;i<7;i++){const a=i*.9;block(-3+Math.cos(a),3+Math.cos(a),10,10.5,99+Math.sin(a)*2-.3,99+Math.sin(a)*2+.3,mats.cedar);}
+const altarFlames=[];
+const fireMat=new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false});
+for(let i=0;i<12;i++){const h=rnd(1.5,3.6);const f=new THREE.Mesh(new THREE.ConeGeometry(rnd(.4,.8),h,8),fireMat);f.position.set(rnd(-3,3),10.4+h/2,rnd(97,103));scene.add(f);flames.push({m:f,s:1,ph:rnd(0,9)});altarFlames.push(f);}
+{const s=new THREE.Sprite(glowMat);s.position.set(0,12,100);s.scale.set(12,10,1);scene.add(s);}
+const fireLight=new THREE.PointLight(0xff9a40,2,45,2);fireLight.position.set(0,13,100);scene.add(fireLight);
+
+/* ---------- the molten Sea ---------- */
+function makeOx(){const g=new THREE.Group(),B=mats.bronze;add(new THREE.BoxGeometry(1.2,1.1,2.4),B,g,0,1.85,0);add(new THREE.BoxGeometry(.7,.75,.9),B,g,0,2.15,1.55);
+  for(const s of [-1,1]){const h=add(new THREE.ConeGeometry(.08,.5,6),B,g,s*.32,2.65,1.45);h.rotation.z=-s*.7;}
+  for(const [lx,lz] of [[-.4,-.9],[.4,-.9],[-.4,.9],[.4,.9]])add(new THREE.BoxGeometry(.3,1.35,.3),B,g,lx,.67,lz);return g;}
+{const sx=-25,sz=78;
+  for(let d=0;d<4;d++){const th=d*Math.PI/2,dx=Math.sin(th),dz=Math.cos(th),px=Math.cos(th),pz=-Math.sin(th);for(const o of [-1.5,0,1.5]){const ox=makeOx();ox.position.set(sx+dx*3.6+px*o,0,sz+dz*3.6+pz*o);ox.rotation.y=th;scene.add(ox);}}
+  const pts=[[.01,0],[3,0],[3.6,.4],[4.3,1.4],[4.75,2.6],[4.95,3.8],[5.0,4.5],[5.35,4.85],[5.65,5.0],[5.45,5.06],[4.85,4.72],[4.7,3.6],[4.4,2.2],[3.6,.9],[.01,.4]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const sea=add(new THREE.LatheGeometry(pts,64),mats.bronze,null,sx,2.45,sz);sea.material=mats.bronze;
+  const w=add(new THREE.CircleGeometry(4.7,48),mats.water,null,sx,2.45+4.3,sz);w.rotation.x=-Math.PI/2;
+  const kg=new THREE.SphereGeometry(.16,8,6),im=new THREE.InstancedMesh(kg,mats.bronze,120),mm=new THREE.Matrix4();
+  for(let i=0;i<120;i++){const row=i<60?0:1,a=(i%60)/60*Math.PI*2+row*.05;const r=row?5.02:4.97;mm.makeTranslation(sx+Math.cos(a)*r,2.45+(row?4.1:3.7),sz+Math.sin(a)*r);im.setMatrixAt(i,mm);}
+  scene.add(im);colliders.push([sx-5.7,sx+5.7,sz-5.7,sz+5.7]);}
+
+/* ---------- ten stands with basins ---------- */
+const bowlPts=[[.01,0],[1,.05],[1.7,.5],[2.0,1.15],[2.1,1.3],[2.0,1.32],[1.6,.65],[.01,.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+const bowlGeo=new THREE.LatheGeometry(bowlPts,40);
+function laver(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+  for(const [wx,wz] of [[-2.05,-1.3],[2.05,-1.3],[-2.05,1.3],[2.05,1.3]]){const w=add(new THREE.CylinderGeometry(.75,.75,.14,20),mats.darkBronze,g,wx,.75,wz);w.rotation.z=Math.PI/2;}
+  add(new THREE.BoxGeometry(4,2.7,4),mats.stand,g,0,2.25,0);
+  for(const [cx,cz] of [[-2,-2],[2,-2],[-2,2],[2,2]])add(new THREE.BoxGeometry(.3,2.9,.3),mats.bronze,g,cx,2.25,cz);
+  add(new THREE.CylinderGeometry(1,1.3,.5,20),mats.bronze,g,0,3.85,0);add(bowlGeo,mats.bronze,g,0,4.1,0);
+  const wt=add(new THREE.CircleGeometry(1.85,32),mats.water,g,0,5.15,0);wt.rotation.x=-Math.PI/2;
+  colliders.push([x-2.3,x+2.3,z-2.3,z+2.3]);}
+const laverZs=[18,28,38,48,58];laverZs.forEach(z=>{laver(-28,z);laver(28,z);});
+
+/* ---------- dedication day: 1 Kings 8; 2 Chronicles 5–7 ---------- */
+const dedGroup=new THREE.Group();dedGroup.visible=false;scene.add(dedGroup);
+const dedCols=[];
+const robeGeo=new THREE.CylinderGeometry(.33,.6,2.9,8);robeGeo.translate(0,1.45,0);
+const headGeo=new THREE.SphereGeometry(.3,10,8);headGeo.translate(0,3.2,0);
+const hornGeo=new THREE.CylinderGeometry(.12,.03,1.1,6);hornGeo.rotateX(1.05);hornGeo.translate(0,3.05,.55);
+const instMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9,envMapIntensity:.4});
+const C=a=>a.map(c=>new THREE.Color(c));
+const robeCols=C(['#e8dcc2','#cbb89a','#8a6a48','#5a3e2a','#33416e','#7d2b2b','#a97c3c','#d9cfb8','#6b5b3d','#46546a']);
+const headCols=C(['#ece5d3','#d8cdb4','#7a5a3a','#5b3f2a','#f2ece0','#9b7a55']);
+const linen=new THREE.Color('#f4efe2');
+const pick=a=>a[(Math.random()*a.length)|0];
+// the route of the ark, from outside the gate to the place between the cherubim
+const pathPts=[[0,146],[0,130],[-8,127],[-15,120],[-15,88],[-6,80],[0,77],[0,62],[0,34],[-2.6,29.5],[-2.6,25],[0,21.6],[0,10]];
+const segs=[];let pathLen=0;
+for(let i=1;i<pathPts.length;i++){const a=pathPts[i-1],b=pathPts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push({a,b,l,s:pathLen});pathLen+=l;}
+function pathAt(d){d=Math.max(0,Math.min(pathLen,d));let s=segs[segs.length-1];for(const q of segs)if(d<=q.s+q.l){s=q;break;}const k=Math.min(1,(d-s.s)/s.l);return{x:s.a[0]+(s.b[0]-s.a[0])*k,z:s.a[1]+(s.b[1]-s.a[1])*k,h:Math.atan2(s.b[0]-s.a[0],s.b[1]-s.a[1])};}
+function distToPath(x,z){let m=1e9;for(const s of segs){const dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1];let k=((x-s.a[0])*dx+(z-s.a[1])*dz)/(s.l*s.l);k=Math.max(0,Math.min(1,k));m=Math.min(m,Math.hypot(x-s.a[0]-dx*k,z-s.a[1]-dz*k));}return m;}
+function makePerson(robe,head){const g=new THREE.Group();
+  const rm=new THREE.MeshStandardMaterial({color:robe,roughness:.9,envMapIntensity:.4}),hm=new THREE.MeshStandardMaterial({color:head,roughness:.85,envMapIntensity:.4});
+  add(robeGeo,rm,g,0,0,0);add(headGeo,hm,g,0,0,0);
+  const arms=[];for(const s of [-1,1]){const a=new THREE.Group();a.position.set(s*.42,2.75,0);g.add(a);add(new THREE.CylinderGeometry(.09,.08,1.2,6),rm,a,0,-.6,0);arms.push(a);}
+  g.userData.arms=arms;return g;}
+// the procession: priests bearing the ark, Levites and elders behind
+const proc=new THREE.Group();dedGroup.add(proc);
+const carriedArk=buildArk();carriedArk.position.y=2.6;proc.add(carriedArk);
+const walkers=[];
+for(const [px,pz] of [[-1.2,-2.6],[1.2,-2.6],[-1.2,2.6],[1.2,2.6]]){const p=makePerson(0xf4efe2,0xf8f4ea);p.position.set(px,0,pz);p.userData.arms[px<0?1:0].rotation.x=-2.75;p.userData.arms[px<0?1:0].rotation.z=px<0?.35:-.35;proc.add(p);walkers.push(p);}
+for(let i=0;i<8;i++){const p=makePerson(i<4?0xf4efe2:0xb79c74,i<4?0xf8f4ea:0xd8cdb4);p.position.set(i%2?1.1:-1.1,0,-5.6-Math.floor(i/2)*2.3);proc.add(p);walkers.push(p);}
+// Solomon on the bronze scaffold, five cubits square and three high (2 Chr 6:13)
+const solG=new THREE.Group();solG.position.set(0,0,121);dedGroup.add(solG);
+block(-2.5,2.5,0,3,-2.5,2.5,mats.bronze,{parent:solG});block(-1.2,1.2,0,2,2.5,3.6,mats.bronze,{parent:solG});block(-1.2,1.2,0,1,3.6,4.7,mats.bronze,{parent:solG});
+const sol=makePerson(0x5b2a7a,0xb8865a);sol.position.set(0,3,0);sol.rotation.y=Math.PI;solG.add(sol);
+add(new THREE.CylinderGeometry(.33,.3,.24,12),mats.solidGold,sol,0,3.5,0);
+dedCols.push([-2.5,2.5,118.5,125.7]);
+// crowds
+function crowd(list){const n=list.length,rm=new THREE.InstancedMesh(robeGeo,instMat,n),hm=new THREE.InstancedMesh(headGeo,instMat,n);
+  const nh=list.filter(p=>p.horn).length,tm=nh?new THREE.InstancedMesh(hornGeo,mats.solidGold,nh):null;
+  list.forEach((p,i)=>{rm.setColorAt(i,p.c);hm.setColorAt(i,p.h);});rm.castShadow=hm.castShadow=true;rm.receiveShadow=true;
+  dedGroup.add(rm,hm);if(tm)dedGroup.add(tm);const o={list,rm,hm,tm};setPose(o,0,0,0);return o;}
+const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(0,0,0,'YXZ'),_p=new THREE.Vector3(),_s=new THREE.Vector3();
+function setPose(o,bow,sway,t){let k=0;o.list.forEach((p,i)=>{_e.set(bow*p.b,p.yaw,sway?Math.sin(t*2.2+p.ph)*sway:0);_q.setFromEuler(_e);_p.set(p.x,0,p.z);_s.setScalar(p.s);_m.compose(_p,_q,_s);o.rm.setMatrixAt(i,_m);o.hm.setMatrixAt(i,_m);if(p.horn)o.tm.setMatrixAt(k++,_m);});
+  o.rm.instanceMatrix.needsUpdate=o.hm.instanceMatrix.needsUpdate=true;if(o.tm)o.tm.instanceMatrix.needsUpdate=true;}
+const person=(x,z,c,h,o={})=>Object.assign({x,z,c,h,yaw:Math.atan2(-x*.6,40-z)+rnd(-.25,.25),s:rnd(.9,1.07),b:rnd(.9,1.15),ph:rnd(0,9)},o);
+function freeSpot(x,z){if(x>-21&&x<21&&z>-11&&z<80)return false;if(Math.abs(x)<13&&z>86&&z<114)return false;if(Math.hypot(x+25,z-78)<8)return false;
+  if(Math.abs(Math.abs(x)-28)<4&&z>13&&z<63)return false;if(distToPath(x,z)<4.5)return false;if(Math.abs(x)<4.5&&z>116&&z<128)return false;
+  if(x>2&&x<29&&z>109&&z<121)return false;if(x<-18&&x>-33&&z>109&&z<121)return false;if(x>27&&z>113&&z<133)return false;if(x<-17&&z>86&&z<109)return false;
+  if(Math.abs(x)<9&&z>133&&z<150)return false;return true;}
+const people=[];
+for(let n=0;n<700;){const x=rnd(-43.5,43.5),z=rnd(-23.5,133.5);if(freeSpot(x,z)){people.push(person(x,z,pick(robeCols),pick(headCols)));n++;}}
+for(let n=0;n<900;){const x=rnd(-95,95),z=rnd(139,225);if(freeSpot(x,z)&&!(Math.abs(x)<12&&z<160)){people.push(person(x,z,pick(robeCols),pick(headCols)));n++;}}
+const crowdO=crowd(people);
+const singerList=[];
+for(let r=0;r<6;r++)for(let c=0;c<22;c++)singerList.push(person(4.2+c*1.05+(r%2)*.5,110.5+r*1.6,linen,linen,{yaw:Math.PI+rnd(-.08,.08),horn:r<2}));
+for(let r=0;r<6;r++)for(let c=0;c<10;c++)singerList.push(person(-31.5+c*1.25+(r%2)*.5,110.5+r*1.6,linen,linen,{yaw:Math.PI+rnd(-.08,.08),horn:r<1}));
+const singers=crowd(singerList);
+// sheep and oxen "that could not be told nor numbered for multitude" (1 Kgs 8:5)
+{const body=new THREE.SphereGeometry(.5,10,8);body.scale(.9,.75,1.35);body.translate(0,.95,0);
+  const head=new THREE.BoxGeometry(.32,.34,.42);head.translate(0,1.12,.78);const lf=new THREE.BoxGeometry(.45,.6,.12);lf.translate(0,.3,.38);const lb=lf.clone();lb.translate(0,0,-.76);
+  const wool=new THREE.MeshStandardMaterial({color:0xefe8d8,roughness:1,envMapIntensity:.3}),dk=new THREE.MeshStandardMaterial({color:0x3b3026,roughness:1});
+  const spots=[];while(spots.length<240){const ne=spots.length%2;const x=ne?rnd(30,43):rnd(-43,-19),z=ne?rnd(66,108):rnd(88,107);if(distToPath(x,z)>3)spots.push([x,z]);}
+  const ims=[[body,wool],[head,dk],[lf,dk],[lb,dk]].map(([g,m])=>{const im=new THREE.InstancedMesh(g,m,spots.length);im.castShadow=true;dedGroup.add(im);return im;});
+  spots.forEach(([x,z],i)=>{_q.setFromEuler(_e.set(0,rnd(0,6.3),0));_p.set(x,0,z);_s.setScalar(rnd(.85,1.1));_m.compose(_p,_q,_s);ims.forEach(im=>im.setMatrixAt(i,_m));});
+  for(let i=0;i<18;i++){const o=makeOx();o.scale.setScalar(.62);o.position.set(30+(i%4)*3.2+rnd(-.4,.4),0,116+Math.floor(i/4)*3.4);o.rotation.y=rnd(-.6,.6)+Math.PI*.5;dedGroup.add(o);}}
+// smoke of the offerings
+const puffTex=tex(128,128,(g,w,h)=>{for(let i=0;i<14;i++){const x=rnd(34,94),y=rnd(34,94),r=rnd(18,34);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);}});
+puffTex.wrapS=puffTex.wrapT=THREE.ClampToEdgeWrapping;
+const smoke=[];for(let i=0;i<28;i++){const m=new THREE.SpriteMaterial({map:puffTex,color:0x8f877c,transparent:true,depthWrite:false,opacity:0});const s=new THREE.Sprite(m);dedGroup.add(s);smoke.push({s,k:i/28,x:rnd(-3,3),z:rnd(97,103)});}
+// the cloud that filled the house (1 Kgs 8:10–11)
+const cloudMat=new THREE.SpriteMaterial({map:puffTex,color:0xfff6e2,transparent:true,depthWrite:false,opacity:0});
+const cloudG=new THREE.Group();dedGroup.add(cloudG);const puffs=[];
+for(let i=0;i<190;i++){let x,y,z;if(i<160){x=rnd(-9,9);y=rnd(1,i<40?19:29);z=i<40?rnd(1,19.5):rnd(21.5,71);}else{x=rnd(-12,12);y=rnd(0,14);z=rnd(72,88);}
+  const s=new THREE.Sprite(cloudMat);s.position.set(x,y,z);const sc=rnd(7,13);s.scale.set(sc,sc,1);cloudG.add(s);puffs.push({s,x,y,z,ph:rnd(0,9)});}
+// fire from heaven (2 Chr 7:1)
+const colTex=tex(32,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,250,230,0)');gr.addColorStop(.55,'rgba(255,214,140,.7)');gr.addColorStop(1,'rgba(255,246,214,1)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+colTex.wrapT=THREE.ClampToEdgeWrapping;
+const colGeo=new THREE.CylinderGeometry(4,7,200,32,1,true);colGeo.translate(0,-100,0);
+const colMat=new THREE.MeshBasicMaterial({map:colTex,color:0xffd08a,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
+const column=new THREE.Mesh(colGeo,colMat);column.position.set(0,210,100);column.scale.y=.001;dedGroup.add(column);
+
+/* ---------- light ---------- */
+scene.add(new THREE.HemisphereLight(0xdfe8f5,0x8a6e4a,.42));
+const sun=new THREE.DirectionalLight(0xfff0d6,2.0);sun.position.set(-60,95,115);sun.target.position.set(0,0,55);scene.add(sun,sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-105,right:105,top:105,bottom:-105,near:10,far:330});sun.shadow.bias=-.0004;sun.shadow.normalBias=.06;
+scene.traverse(o=>{if(o.isMesh&&o.material===mats.dark)o.castShadow=false;});
+
+/* ---------- content ---------- */
+const P5=(x)=>laverZs.map(z=>[x,z]);
+const pois={
+ court:{at:[[0,125]],r:12,t:'The inner court',f:'1 Kings 6:7, 36; 7:12',b:['Solomon built the inner court with three rows of hewn stone and a row of cedar beams. Beyond it lay the great court of the royal buildings.','The stone was dressed at the quarry before it was brought, “so that there was neither hammer nor axe nor any tool of iron heard in the house, while it was in building” (1 Kgs 6:7, KJV).'],n:'Walk west toward the house. The temple faces east, so you enter with the rising sun behind you.'},
+ altar:{at:[[0,100]],r:17,t:'The bronze altar',f:'2 Chronicles 4:1; 1 Kings 8:22, 64; 9:25',b:['Twenty cubits long, twenty wide and ten high — about 9 × 9 × 4.5 metres. Burnt offerings were made here before the house.','At the dedication the altar was too small for all the offerings, so Solomon consecrated the middle of the court as well (1 Kgs 8:64).'],n:'Only Chronicles gives its size. The stepped tiers and corner horns are a reconstruction.'},
+ sea:{at:[[-25,78]],r:11,t:'The molten Sea',f:'1 Kings 7:23–26, 39; 2 Chronicles 4:2–6, 10',b:['A cast bronze basin ten cubits from brim to brim, five high and thirty around, a handbreadth thick. Its brim was worked like a lily blossom, with two rows of gourds cast beneath it.','It rested on twelve oxen, three facing each direction, their hindquarters inward. It held 2,000 baths (Kings) or 3,000 (Chronicles), and the priests washed in it. It stood on the south‑east side of the house.']},
+ lavers:{at:[...P5(-28),...P5(28)],r:5.5,t:'Ten stands and basins',f:'1 Kings 7:27–39; 2 Chronicles 4:6',b:['Each bronze stand was four cubits square and three high, on four wheels a cubit and a half tall. Its panels bore lions, oxen and cherubim, with wreaths below.','Each held a basin of forty baths, four cubits across. Five stood on the south side of the house and five on the north, for washing what was offered as burnt offering.']},
+ pillars:{at:[[-6,74.8],[6,74.8]],r:8,t:'Jachin and Boaz',f:'1 Kings 7:15–22, 41–42; 2 Chronicles 3:15–17',b:['Two bronze pillars cast by Hiram of Tyre, each eighteen cubits high and twelve around, with capitals five cubits high. The capitals had lily work, nets of chequer work, and two rows of pomegranates — four hundred for the two.','The south pillar was called Jachin, “he will establish”; the north pillar Boaz, “in him is strength”.'],n:'Chronicles gives the pillars as 35 cubits, perhaps both together. The model follows Kings.'},
+ porch:{at:[[0,67]],r:5.5,t:'The porch',f:'1 Kings 6:3, 31–35; 2 Chronicles 3:4',b:['The porch ran the full twenty-cubit width of the house and was ten cubits deep. Chronicles says it was overlaid inside with pure gold.','Ahead, posts of olive wood frame the doors of the hall: two doors of cypress, each with two folding leaves, carved with cherubim, palm trees and open flowers and overlaid with gold.'],n:'2 Chronicles 3:4 gives the porch a height of 120 cubits. Many scholars think this is a copying error, so the model keeps it at 30.'},
+ hekal:{at:[[0,52]],r:9,t:'The holy place',f:'1 Kings 6:2, 4, 15–18, 22, 29',b:['The main hall was forty cubits long, twenty wide and thirty high — about 18 × 9 × 13.5 metres. Its walls were lined with cedar and its floor laid with cypress: “all was cedar; there was no stone seen” (6:18).','The cedar was carved with gourds, open flowers, cherubim and palm trees, and the whole house was overlaid with gold. Light came through narrow windows high in the walls.']},
+ lamps:{at:lampXs.flatMap(x=>lampZs.map(z=>[x,z])),r:3.2,t:'Ten golden lampstands',f:'1 Kings 7:49; 2 Chronicles 4:7, 20',b:['Solomon made ten lampstands of pure gold, five on the right and five on the left before the inner sanctuary, with the flowers, lamps and tongs of gold.'],n:'Their shape is not described. They are drawn on the seven-branched pattern of the tabernacle lampstand (Exodus 25:31–40).'},
+ tables:{at:tableXs.flatMap(x=>tableZs.map(z=>[x,z])),r:2.6,t:'The tables of showbread',f:'1 Kings 7:48; 2 Chronicles 4:8, 19',b:['Kings mentions the golden table for the bread of the Presence. Chronicles says Solomon made ten tables and set five on each side of the hall.'],n:'Size and loaves follow the tabernacle table: two cubits long, one wide, with twelve loaves in two rows (Exodus 25:23–30; Leviticus 24:5–6).'},
+ incense:{at:[[0,24]],r:3,t:'The golden altar',f:'1 Kings 6:20–22; 7:48; 2 Chronicles 4:19',b:['An altar of cedar overlaid with gold stood before the inner sanctuary. Incense was burned on it.'],n:'Its size is not given for this temple. The tabernacle’s altar of incense was a cubit square and two cubits high (Exodus 30:1–3).'},
+ veil:{at:[[0,21]],r:2.3,t:'Doors, chains and veil',f:'1 Kings 6:21, 31–32; 2 Chronicles 3:14',b:['The entrance to the inner sanctuary had doors of olive wood, carved with cherubim, palms and flowers and overlaid with gold. Solomon drew chains of gold across its front.','Chronicles adds a veil of blue, purple, crimson and fine linen, worked with cherubim.'],n:'Here the doors stand open and the veil is drawn aside so you can go in. Only the high priest entered, once a year.'},
+ debir:{at:[[0,16.5]],r:4.5,t:'The most holy place',f:'1 Kings 6:16, 19–20; 2 Chronicles 3:8; 1 Kings 8:10–12',b:['A perfect cube, twenty cubits each way, overlaid with pure gold — six hundred talents of it, by Chronicles’ count. It was built to hold the ark of the covenant.','When the ark was brought in, the cloud filled the house, and Solomon said the LORD “would dwell in the thick darkness” (8:12).']},
+ cherubim:{at:[[-5,10],[5,10]],r:4.5,t:'The two cherubim',f:'1 Kings 6:23–28; 8:6–7; 2 Chronicles 3:10–13',b:['Carved from olive wood and overlaid with gold, each cherub was ten cubits high and each wing five cubits long. Their outer wings touched the side walls and their inner wings met in the middle of the room.','They stood on their feet, faces toward the house, with their wings spread over the place of the ark.']},
+ ark:{at:[[0,10]],r:3.2,t:'The ark of the covenant',f:'1 Kings 8:1–9; Exodus 25:10–22',b:['A chest of acacia wood overlaid with gold, two and a half cubits long and one and a half wide and high, with a gold mercy seat and two small cherubim on top. It held only the two stone tablets Moses placed there at Horeb (8:9).','Its carrying poles were drawn out so far that their ends could be seen from the holy place (8:8).']},
+ side:{at:[[-21,5],[-21,25],[-21,45],[21,5],[21,25],[21,45],[0,-12]],r:6,t:'The side chambers',f:'1 Kings 6:5–10',b:['Three storeys of chambers wrapped the house on the south, west and north. Each storey was five cubits high, and they widened as they rose — five, six and seven cubits — because the temple wall stepped back, so no beams were set into the walls of the house.','The door to the middle storey was on the south side, with winding stairs inside (6:8).'],n:'The outer walls and windows of the chambers are not described; they are kept plain here.'},
+};
+{const X={"court": [["nt", "Jesus said, “in this place is one greater than the temple” and “a greater than Solomon is here” (Matthew 12:6, 42)."], ["tr", "The stones were finished before they arrived, so no tool was heard on site. Christians recall 1 Peter 2:5: “ye also, as lively stones, are built up a spiritual house.”"]], "altar": [["nt", "Hebrews contrasts the priests who offered “oftentimes the same sacrifices” with Christ, who “offered one sacrifice for sins for ever” (Hebrews 10:11–12)."]], "sea": [["tr", "The priests washed in the Sea before serving. Christians connect this with “our bodies washed with pure water” (Hebrews 10:22) and “the washing of regeneration” (Titus 3:5)."]], "pillars": [["nt", "“Him that overcometh will I make a pillar in the temple of my God” (Revelation 3:12)."], ["tr", "Jachin, “he will establish”, and Boaz, “in him is strength”, are read as what Christ is to his people. Boaz is also the kinsman-redeemer of Ruth and an ancestor of Jesus (Ruth 4; Matthew 1:5)."]], "porch": [["nt", "“Destroy this temple, and in three days I will raise it up … he spake of the temple of his body” (John 2:19–21)."]], "hekal": [["nt", "“Destroy this temple, and in three days I will raise it up … he spake of the temple of his body” (John 2:19–21). Paul tells believers, “ye are the temple of God” (1 Corinthians 3:16)."], ["tr", "Cedar overlaid with gold is read, like the tabernacle’s gilded acacia, as Christ’s humanity and divinity."]], "lamps": [["nt", "“I am the light of the world” (John 8:12); in Revelation the risen Christ walks among golden lampstands (Revelation 1:12–20)."]], "tables": [["tr", "“I am the bread of life” (John 6:35)."]], "incense": [["nt", "Incense rises with “the prayers of all saints” at the golden altar in heaven (Revelation 8:3–4); Christ “ever liveth to make intercession” (Hebrews 7:25)."]], "veil": [["nt", "Hebrews calls the veil “his flesh” (Hebrews 10:19–20). When Jesus died, “the veil of the temple was rent in twain from the top to the bottom” (Matthew 27:51)."], ["tr", "Chronicles says this veil was of blue, purple and <i>crimson</i>. The crimson and scarlet dye came from the “worm of scarlet” (<i>tolaʿat</i>), the word of Psalm 22:6 — “But I am a worm, and no man” — in the psalm Jesus quoted from the cross (Matthew 27:46). Many read Isaiah 1:18 alongside it: “though they be red like crimson, they shall be as wool.”"], ["tr", "At his trial the soldiers put a scarlet robe on Jesus and a purple one (Matthew 27:28; Mark 15:17) — the colours of the veil."]], "debir": [["nt", "Christ “is not entered into the holy places made with hands … but into heaven itself, now to appear in the presence of God for us” (Hebrews 9:24)."]], "cherubim": [["tr", "Some note that at the empty tomb two angels sat “the one at the head, and the other at the feet” where Jesus had lain (John 20:12) — like the cherubim over the mercy seat."]], "ark": [["nt", "Paul calls Christ a <i>hilastērion</i>, a mercy seat (Romans 3:25; compare Hebrews 9:5): the place where God meets sinners in mercy."]], "side": [["tr", "Many hear in these chambers around the house Jesus’ words: “In my Father’s house are many mansions … I go to prepare a place for you” (John 14:2)."]]};for(const k in X)pois[k].c=X[k];}
+const stations=[
+ {poi:'court',p:[0,130],t:[0,12,70]},{poi:'altar',p:[16,121],t:[0,8,100]},{poi:'sea',p:[-12,94],t:[-25,5,78]},
+ {poi:'lavers',p:[-37,66],t:[-28,3,42]},{poi:'pillars',p:[0,86],t:[0,15,74]},{poi:'porch',p:[0,70.5],t:[0,6,61]},
+ {poi:'hekal',p:[0,57.5],t:[0,7,21]},{poi:'lamps',p:[1.5,40],t:[-8.2,2.6,37]},{poi:'tables',p:[-1.5,43],t:[5,1.4,39.25]},
+ {poi:'incense',p:[0,27.5],t:[0,1.6,23.5]},{poi:'veil',p:[3,26.5],t:[0,8,21]},{poi:'debir',p:[0,18.6],t:[0,6,2]},
+ {poi:'cherubim',p:[0,18],t:[0,8.5,10]},{poi:'ark',p:[1.7,14],t:[0,1.4,10]},{poi:'side',p:[-33,30],t:[-19,9,30]},
+];
+const sel=$('#sel');sel.innerHTML=stations.map((s,i)=>`<option value="${i}">${i+1}. ${pois[s.poi].t}</option>`).join('');
+
+/* ---------- player ---------- */
+const P={x:0,y:3.7,z:130,yaw:0,pitch:.05},EYE=3.7,keys={};
+let started=false,flight=null,cur=-1,forced=null,shown=null,walkPh=0;
+function blocked(x,z){const r=.6;for(const c of colliders)if(x>c[0]-r&&x<c[1]+r&&z>c[2]-r&&z<c[3]+r)return true;if(ded.on)for(const c of dedCols)if(x>c[0]-r&&x<c[1]+r&&z>c[2]-r&&z<c[3]+r)return true;return Math.abs(x)>150||z<-130||z>290;}
+function move(dx,dz){if(!blocked(P.x+dx,P.z))P.x+=dx;if(!blocked(P.x,P.z+dz))P.z+=dz;}
+function look(dx,dy,s){P.yaw-=dx*s;P.pitch=Math.max(-1.35,Math.min(1.35,P.pitch-dy*s));flight=null;userMoved();}
+const wrap=a=>((a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+function flyTo(px,py,pz,qx,qy,qz){const tx=qx-px,ty=qy-py,tz=qz-pz;const yaw=Math.atan2(-tx,-tz),pitch=Math.atan2(ty,Math.hypot(tx,tz));
+  flight={a:{x:P.x,y:P.y,z:P.z,yaw:P.yaw,pitch:P.pitch},b:{x:px,y:py,z:pz,yaw:P.yaw+wrap(yaw-P.yaw),pitch},t:0,d:Math.min(3.4,1.2+Math.hypot(px-P.x,pz-P.z,py-P.y)/40)};}
+function go(i){cur=(i+stations.length)%stations.length;const st=stations[cur];sel.value=cur;flyTo(st.p[0],EYE,st.p[1],st.t[0],st.t[1],st.t[2]);
+  forced={id:st.poi,x:st.p[0],z:st.p[1]};}
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||!started)return;keys[e.code]=true;if(e.code==='KeyN')ded.on?setStage(ded.stage+1,true):go(cur+1);if(e.code==='KeyB')ded.on?setStage(ded.stage-1,true):go(cur-1);if(e.code==='KeyP'&&ded.on)togglePlay();if(e.code.startsWith('Arrow'))e.preventDefault();});
+addEventListener('keyup',e=>{keys[e.code]=false;});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
+let locked=false,drag=null;
+canvas.addEventListener('click',()=>{if(isTouch||!started||locked)return;try{const r=canvas.requestPointerLock&&canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(err){}});
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;document.body.classList.toggle('locked',locked);});
+document.addEventListener('mousemove',e=>{if(locked)look(e.movementX,e.movementY,.0022);});
+canvas.addEventListener('pointerdown',e=>{if(locked||!started)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};try{canvas.setPointerCapture(e.pointerId);}catch(err){}});
+canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;look(e.clientX-drag.x,e.clientY-drag.y,isTouch?.006:.004);drag.x=e.clientX;drag.y=e.clientY;});
+const endDrag=e=>{if(drag&&e.pointerId===drag.id)drag=null;};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+const joy=$('#joy'),knob=$('#knob');let jv={x:0,y:0},jid=null;
+function jmove(e){const r=joy.getBoundingClientRect(),R=r.width/2;let dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R);const l=Math.hypot(dx,dy);if(l>R){dx*=R/l;dy*=R/l;}knob.style.transform=`translate(${dx}px,${dy}px)`;jv={x:dx/R,y:dy/R};}
+joy.addEventListener('pointerdown',e=>{jid=e.pointerId;try{joy.setPointerCapture(jid);}catch(err){}jmove(e);e.stopPropagation();});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e);});
+const jend=e=>{if(e.pointerId===jid){jid=null;jv={x:0,y:0};knob.style.transform='';}};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
+
+/* ---------- UI ---------- */
+const card=$('#card');
+if(innerWidth<600)card.classList.add('collapsed');
+$('#tog').textContent=card.classList.contains('collapsed')?'More':'Less';
+$('#tog').addEventListener('click',()=>{card.classList.toggle('collapsed');$('#tog').textContent=card.classList.contains('collapsed')?'More':'Less';});
+const XKEY='christLayer';let xOn=true,lastP=null;try{const v=localStorage.getItem(XKEY);if(v!==null)xOn=v==='1';}catch(e){}
+function xHTML(p){if(!xOn||!p.c||!p.c.length)return'';return'<div class="christ"><h3>Pointing to Christ</h3>'+p.c.map(([k,t])=>`<p><span class="tag">${k==='nt'?'In the New Testament':'A Christian reading'}</span>${t}</p>`).join('')+'</div>';}
+function fillCard(p){$('#ct').textContent=p.t;$('#cr').textContent=p.f;$('#cb').innerHTML=p.b.map(x=>`<p>${x}</p>`).join('')+(p.n?`<p class="note">${p.n}</p>`:'')+xHTML(p);lastP=p;card.classList.remove('hide');card.scrollTop=0;}
+{const b=$('#btnChrist');const upd=()=>b.setAttribute('aria-pressed',xOn);upd();b.addEventListener('click',()=>{xOn=!xOn;try{localStorage.setItem(XKEY,xOn?'1':'0');}catch(e){}upd();if(lastP&&!card.classList.contains('hide'))fillCard(lastP);b.blur();});}
+function showCard(id){if(id===shown)return;shown=id;if(!id){card.classList.add('hide');return;}fillCard(pois[id]);}
+function nearest(){if(forced){if(flight||Math.hypot(P.x-forced.x,P.z-forced.z)<7)return forced.id;forced=null;}let best=null,bv=1;for(const id in pois){const p=pois[id];for(const [x,z] of p.at){const v=Math.hypot(P.x-x,P.z-z)/p.r;if(v<bv){bv=v;best=id;}}}return best;}
+function region(x,z){if(Math.abs(x)<10){if(z>=0&&z<20.5)return'Most holy place';if(z>=20.5&&z<61)return'Holy place';if(z>=61&&z<72)return'Porch';}if(Math.abs(x)<44.5&&z>-24.5&&z<134.5)return'Inner court';return'Outside the court';}
+function start(tour){started=true;document.body.classList.add('started');$('#intro').hidden=true;P.x=0;P.z=130;P.yaw=0;P.pitch=.05;if(tour)go(0);else{cur=-1;sel.selectedIndex=-1;}onResize();}
+$('#goTour').addEventListener('click',()=>start(true));$('#goDed').addEventListener('click',()=>{start(false);setDed(true);});$('#goFree').addEventListener('click',()=>start(false));
+$('#prev').addEventListener('click',()=>go(cur<0?0:cur-1));$('#next').addEventListener('click',()=>go(cur+1));
+sel.addEventListener('change',()=>{go(+sel.value);sel.blur();});
+$('#btnHelp').addEventListener('click',()=>{$('#help').hidden=false;if(document.exitPointerLock)document.exitPointerLock();});
+$('#closeHelp').addEventListener('click',()=>{$('#help').hidden=true;});
+
+/* ---------- dedication sequence ---------- */
+const stages=[
+ {t:'All Israel assembles',f:'1 Kings 8:1–2; 2 Chronicles 5:2–3',dur:13,cam:[22,10,131,0,8,96],
+  b:['In the seventh month, Ethanim, at the feast, Solomon gathered the elders of Israel, the heads of the tribes and the chiefs of the families to Jerusalem.','They came to bring the ark of the covenant up from the city of David, which is Zion, into the house that had taken seven years to build (6:38).'],n:'The crowd, its dress and its size are illustrative. The text gives no numbers for the people.'},
+ {t:'The ark is carried in',f:'1 Kings 8:3–5; 2 Chronicles 5:4–6',dur:30,cam:null,
+  b:['The priests took up the ark and brought it up, with the tabernacle of the congregation and all its holy vessels.','King Solomon and all the congregation went before the ark, “sacrificing sheep and oxen, that could not be told nor numbered for multitude” (8:5).'],n:'Watch for the gold dot on the plan. The route through the court is a guess; the text only says where the ark ended up.'},
+ {t:'Under the wings of the cherubim',f:'1 Kings 8:6–9; 2 Chronicles 5:7–10',dur:14,cam:[0,5,18.6,0,3.2,10],
+  b:['The priests brought the ark into the most holy place, under the wings of the cherubim. The wings covered the ark and its poles from above, and the poles were so long that their ends could be seen from the holy place.','There was nothing in the ark except the two tablets of stone that Moses put there at Horeb.']},
+ {t:'Trumpets and song',f:'2 Chronicles 5:11–13',dur:15,cam:[16,5,106,13,3.5,116],
+  b:['The Levite singers, dressed in white linen, stood at the east end of the altar with cymbals, harps and lyres. With them were a hundred and twenty priests sounding trumpets.','The trumpeters and singers were as one, making one sound to praise the LORD: “For he is good; for his mercy endureth for ever.”']},
+ {t:'The cloud fills the house',f:'1 Kings 8:10–13; 2 Chronicles 5:13–14',dur:18,cam:[0,4.5,70.5,0,9,40],
+  b:['When the priests came out of the holy place, the cloud filled the house of the LORD, so that the priests could not stand to minister because of it: “for the glory of the LORD had filled the house of the LORD” (8:11).','Then Solomon said, “I have surely built thee an house to dwell in, a settled place for thee to abide in for ever” (8:13).']},
+ {t:'Solomon’s prayer',f:'1 Kings 8:22–53; 2 Chronicles 6:12–42',dur:22,cam:[-8,5.5,113,0,5,121],
+  b:['Solomon stood on a bronze platform in the middle of the court, knelt before all the people and spread out his hands toward heaven.','“But will God indeed dwell on the earth? behold, the heaven and heaven of heavens cannot contain thee; how much less this house that I have builded?” (8:27). He asked God to hear every prayer made toward this house, even the prayer of a foreigner from a far country (8:41–43).'],n:'Kings has Solomon standing before the altar and then kneeling (8:22, 54). The bronze platform comes from 2 Chronicles 6:13.'},
+ {t:'Fire from heaven',f:'2 Chronicles 7:1–3; 1 Kings 8:54–61',dur:18,cam:[26,8,132,0,26,100],
+  b:['When Solomon finished praying, fire came down from heaven and consumed the burnt offering and the sacrifices, and the glory of the LORD filled the house.','All the people saw it. They bowed with their faces to the ground on the pavement, worshipped and praised the LORD: “For he is good; for his mercy endureth for ever.”'],n:'Kings does not mention the fire. There, Solomon rises from his knees and blesses the people (8:54–61).'},
+ {t:'The feast',f:'1 Kings 8:62–66; 2 Chronicles 7:4–10',dur:16,cam:[42,30,160,0,4,85],
+  b:['Solomon offered 22,000 oxen and 120,000 sheep as peace offerings. The bronze altar was too small, so he consecrated the middle of the court for the offerings (8:64).','They kept the feast seven days and seven more. Then the people went home “joyful and glad of heart” for all the goodness the LORD had shown (8:66).']},
+];
+{const X={"4": [["nt", "“We beheld his glory, the glory as of the only begotten of the Father, full of grace and truth” (John 1:14)."]], "5": [["tr", "Solomon asked God to hear prayer made toward this house, even from foreigners. Jesus told the Samaritan woman that true worshippers would worship “in spirit and in truth”, not only in Jerusalem (John 4:21–24)."]], "6": [["tr", "Fire fell on the new temple. Christians compare Pentecost, when “cloven tongues like as of fire” rested on the believers, God’s new temple (Acts 2:3; 1 Corinthians 3:16)."]], "7": [["nt", "At a later Feast of Tabernacles, “in the last day, that great day of the feast”, Jesus stood and cried, “If any man thirst, let him come unto me, and drink” (John 7:37)."]]};for(const k in X)stages[+k].c=X[k];}
+const ded={on:false,stage:0,play:true,follow:true,t:0,pathD:0,cloud:0,kneel:0,bow:0,lastBow:-1,fire:-1,boost:1};
+const dsel=$('#dsel');dsel.innerHTML=stages.map((s,i)=>`<option value="${i}">${i+1}. ${s.t}</option>`).join('');
+function setFollow(v){ded.follow=v;$('#follow').setAttribute('aria-pressed',v);$('#follow').textContent=v?'Camera follows':'Camera free';if(v)stageCam();}
+function userMoved(){if(ded.on&&ded.follow)setFollow(false);}
+function stageCam(){const c=stages[ded.stage].cam;if(c&&ded.follow)flyTo(...c);}
+function updPlay(){const b=$('#dplay');b.textContent=ded.play?'❚❚':'▶';b.setAttribute('aria-label',ded.play?'Pause':'Play');}
+function togglePlay(){ded.play=!ded.play;updPlay();}
+function setStage(i,user){i=Math.max(0,Math.min(stages.length-1,i));if(user&&i===ded.stage&&ded.t>0&&i!==1){stageCam();return;}
+  ded.stage=i;ded.t=0;dsel.value=i;
+  if(i===0||(i===1&&user))ded.pathD=0;if(i>=2)ded.pathD=pathLen;
+  if(i<6){ded.fire=-1;column.scale.y=.001;colMat.opacity=0;}if(i===6)ded.fire=0;if(i===7){ded.fire=-1;colMat.opacity=0;}
+  fillCard(stages[i]);shown='ded';stageCam();}
+function setDed(on){ded.on=on;document.body.classList.toggle('dedication',on);$('#btnDed').setAttribute('aria-pressed',on);dedGroup.visible=on;
+  if(on){forced=null;ded.t=0;ded.play=true;updPlay();ded.follow=true;setFollow(true);setStage(0,true);}
+  else{restArk.visible=true;ded.cloud=0;ded.boost=1;ded.fire=-1;shown=null;card.classList.add('hide');}}
+function dedUpdate(dt,t){
+  const st=stages[ded.stage];
+  if(ded.play){ded.t+=dt;if(ded.stage===1){ded.pathD=Math.min(pathLen,ded.pathD+dt*3.6);if(ded.pathD>=pathLen&&ded.t>8)setStage(2);}else if(ded.t>=st.dur&&ded.stage<stages.length-1)setStage(ded.stage+1);else if(ded.t>=st.dur){ded.play=false;updPlay();}}
+  const arrived=ded.pathD>=pathLen;proc.visible=!arrived;restArk.visible=arrived;
+  if(!arrived){const p=pathAt(ded.pathD);proc.position.set(p.x,0,p.z);proc.rotation.y+=wrap(p.h-proc.rotation.y)*Math.min(1,dt*3);
+    const moving=ded.stage===1&&ded.play;walkers.forEach((w,i)=>{w.position.y=moving?Math.abs(Math.sin(t*5+i))*.07:0;w.rotation.z=moving?Math.sin(t*5+i)*.04:0;});
+    carriedArk.position.y=2.6+(moving?Math.abs(Math.sin(t*5))*.05:0);
+    if(ded.stage===1&&ded.follow&&!flight){const h=proc.rotation.y,ix=proc.position.x,iz=proc.position.z,inside=iz<75,back=inside?8:10,cy=inside?5.5:7;
+      const cx=ix-Math.sin(h)*back,cz=iz-Math.cos(h)*back,k=Math.min(1,dt*2);P.x+=(cx-P.x)*k;P.z+=(cz-P.z)*k;P.y+=(cy-P.y)*k;
+      const tx=ix-P.x,tz=iz-P.z,ty=3-P.y;P.yaw+=wrap(Math.atan2(-tx,-tz)-P.yaw)*k;P.pitch+=(Math.atan2(ty,Math.hypot(tx,tz))-P.pitch)*k;}}
+  // cloud
+  ded.cloud+=((ded.stage>=4?1:0)-ded.cloud)*Math.min(1,dt*.4);cloudG.visible=ded.cloud>.01;cloudMat.opacity=ded.cloud*.42;
+  if(cloudG.visible)puffs.forEach(p=>{p.s.position.set(p.x+Math.sin(t*.2+p.ph)*1.2,p.y+Math.sin(t*.13+p.ph)*.8,p.z+Math.cos(t*.17+p.ph)*1.2);});
+  // smoke from the altar once the sacrifices begin
+  const sm=ded.stage>=1?1:0;smoke.forEach(o=>{o.k=(o.k+dt*.05)%1;o.s.position.set(o.x+o.k*14,12+o.k*55,o.z-o.k*6);const sc=3+o.k*16;o.s.scale.set(sc,sc,1);o.s.material.opacity=sm*.55*Math.sin(o.k*Math.PI);});
+  // Solomon kneels with hands spread toward heaven
+  ded.kneel+=((ded.stage===5||ded.stage===6?1:0)-ded.kneel)*Math.min(1,dt*1.5);
+  sol.scale.y=1-.32*ded.kneel;sol.userData.arms.forEach((a,i)=>{a.rotation.x=-2.5*ded.kneel;a.rotation.z=(i?-1:1)*-.45*ded.kneel;});
+  // fire falls, the altar blazes, the people bow
+  let boostT=ded.stage===7?1.8:1;
+  if(ded.fire>=0){ded.fire+=dt;const k=Math.min(1,ded.fire/2.2);column.scale.y=Math.max(.001,k*k);colMat.opacity=ded.fire<2.2?.8:Math.max(0,.8-(ded.fire-2.2)*.3);if(ded.fire>2.1)boostT=2.6;}
+  ded.boost+=(boostT-ded.boost)*Math.min(1,dt*2);
+  ded.bow+=((ded.stage===6&&ded.fire>2.6?1.15:0)-ded.bow)*Math.min(1,dt*1.4);
+  const sway=ded.stage===3||ded.stage===4?.06:0;
+  if(Math.abs(ded.bow-ded.lastBow)>.002){setPose(crowdO,ded.bow,0,t);ded.lastBow=ded.bow;if(!sway)setPose(singers,ded.bow,0,t);}
+  if(sway)setPose(singers,ded.bow,sway,t);
+}
+$('#btnDed').addEventListener('click',()=>{setDed(!ded.on);$('#btnDed').blur();});
+$('#dplay').addEventListener('click',togglePlay);
+$('#dprev').addEventListener('click',()=>setStage(ded.stage-1,true));$('#dnext').addEventListener('click',()=>setStage(ded.stage+1,true));
+dsel.addEventListener('change',()=>{setStage(+dsel.value,true);dsel.blur();});
+$('#follow').addEventListener('click',()=>setFollow(!ded.follow));
+
+/* ---------- plan ---------- */
+const mapC=$('#map'),mg=mapC.getContext('2d');let MW=200,MH=116;
+const Z0=-32,Z1=140,X0=-50,X1=50,mx=z=>(z-Z0)/(Z1-Z0)*MW,my=x=>(X1-x)/(X1-X0)*MH;
+function mrect(x0,x1,z0,z1,c){mg.fillStyle=c;mg.fillRect(mx(z0),my(x1),mx(z1)-mx(z0),my(x0)-my(x1));}
+function drawMap(){mg.clearRect(0,0,MW,MH);mrect(-50,50,-32,140,'#3a2818');mrect(-45,45,-25,135,'#7a6648');mrect(-19,19,-9,60,'#d8ccae');mrect(-12,12,60,72,'#d8ccae');
+  mrect(-10,10,21,60,'#d8b25a');mrect(-10,10,0,20,'#f2d27a');mrect(-10,10,62,72,'#c49e4c');mrect(-10,10,90,110,'#a8743f');
+  mg.fillStyle='#b27a43';mg.beginPath();mg.arc(mx(78),my(-25),(mx(5.6)-mx(0)),0,7);mg.fill();
+  for(const x of [-28,28])for(const z of laverZs)mrect(x-2,x+2,z-2,z+2,'#b27a43');
+  for(const x of [-6,6]){mg.beginPath();mg.arc(mx(74.8),my(x),2.2,0,7);mg.fill();}
+  const px=mx(P.z),py=my(P.x),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),sx=fz,sy=-fx;
+  mg.fillStyle='rgba(255,240,200,.25)';mg.beginPath();mg.moveTo(px,py);mg.lineTo(px+(sx*Math.cos(.5)-sy*Math.sin(.5))*22,py+(sx*Math.sin(.5)+sy*Math.cos(.5))*22);mg.lineTo(px+(sx*Math.cos(-.5)-sy*Math.sin(-.5))*22,py+(sx*Math.sin(-.5)+sy*Math.cos(-.5))*22);mg.fill();
+  if(ded.on&&proc.visible){mg.fillStyle='#ffd54a';mg.beginPath();mg.arc(mx(proc.position.z),my(proc.position.x),3.5,0,7);mg.fill();}
+  mg.fillStyle='#e0334c';mg.strokeStyle='#fff';mg.lineWidth=1.5;mg.beginPath();mg.arc(px,py,4,0,7);mg.fill();mg.stroke();}
+function sizeMap(){const r=mapC.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio,2);mapC.width=Math.round(r.width*d);mapC.height=Math.round(r.height*d);mg.setTransform(d,0,0,d,0,0);MW=r.width;MH=r.height;}
+function onResize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();sizeMap();}
+addEventListener('resize',onResize);
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock();let frame=0,lastLoc='';
+function tick(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
+  if(!started){const a=t*.05;camera.position.set(Math.sin(a)*115,42,48+Math.cos(a)*115);camera.lookAt(0,10,45);}
+  else{
+    let f=0,s=0;if(keys.KeyW||keys.ArrowUp)f++;if(keys.KeyS||keys.ArrowDown)f--;if(keys.KeyA)s--;if(keys.KeyD)s++;
+    if(keys.ArrowLeft){P.yaw+=1.8*dt;flight=null;userMoved();}if(keys.ArrowRight){P.yaw-=1.8*dt;flight=null;userMoved();}
+    f-=jv.y;s+=jv.x;
+    if(Math.abs(f)>.05||Math.abs(s)>.05){flight=null;const l=Math.max(1,Math.hypot(f,s));f/=l;s/=l;const sp=(keys.ShiftLeft||keys.ShiftRight?14:6)*dt,sn=Math.sin(P.yaw),cs=Math.cos(P.yaw);move((-sn*f+cs*s)*sp,(-cs*f-sn*s)*sp);walkPh+=dt*9*Math.hypot(f,s);P.y+=(EYE-P.y)*Math.min(1,dt*2.5);userMoved();}
+    if(ded.on)dedUpdate(dt,t);
+    if(flight){flight.t+=dt/flight.d;const k=Math.min(1,flight.t),q=k<.5?2*k*k:1-(-2*k+2)**2/2,A=flight.a,B=flight.b;P.x=A.x+(B.x-A.x)*q;P.y=A.y+(B.y-A.y)*q;P.z=A.z+(B.z-A.z)*q;P.yaw=A.yaw+(B.yaw-A.yaw)*q;P.pitch=A.pitch+(B.pitch-A.pitch)*q;if(k>=1)flight=null;}
+    camera.position.set(P.x,P.y+Math.sin(walkPh)*.05,P.z);camera.rotation.set(P.pitch,P.yaw,0);
+    if(frame%8===0){if(!ded.on)showCard(nearest());const loc=region(P.x,P.z);if(loc!==lastLoc){$('#loc').textContent=loc;lastLoc=loc;}}
+    drawMap();
+  }
+  for(const fl of flames){fl.m.scale.y=1+.2*Math.sin(t*14+fl.ph)+.08*Math.sin(t*31+fl.ph*2);}
+  for(const f of altarFlames){f.scale.x=f.scale.z=ded.boost;f.scale.y*=ded.boost;}
+  fireLight.intensity=(1.8+.4*Math.sin(t*9)+.2*Math.sin(t*23))*ded.boost*ded.boost;
+  renderer.render(scene,camera);frame++;requestAnimationFrame(tick);}
+onResize();tick();
+const nav=t=>{try{if(window.parent!==window){window.parent.postMessage({site:t},'*');return;}}catch(err){}location.href='index.html#'+t;};
+$('#swap').addEventListener('click',()=>{if(document.exitPointerLock)document.exitPointerLock();nav('home');});
+$('#goHome').addEventListener('click',()=>nav('home'));
+}
+</script>
+<script>
+{document.querySelectorAll('.langBtn').forEach(b=>b.addEventListener('click',()=>{const l=b.lang;try{localStorage.setItem('gwu-lang',l);}catch(e){}try{if(parent!==window)parent.postMessage({lang:l},'*');}catch(e){}location.href=b.dataset.href;}));}
+</script>
+</body>
+</html>

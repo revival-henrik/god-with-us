@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herodes tempel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>#map{width:150px}@media(max-width:600px){#map{width:110px}}</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D-vy av Herodes tempel"></canvas>
+<div id="cross"></div>
+<div id="top" class="panel ui"><b>Herodes tempel</b><button id="swap" type="button">⇄ Alla sidor</button><span id="loc">Hedningarnas förgård</span></div>
+<div id="mapw" class="panel ui"><canvas id="map" aria-label="Karta över tempelberget"></canvas><small>Norr ↑ · Öster →</small></div>
+<div id="tools" class="ui">
+  <button id="btnCrowd" type="button" aria-pressed="false">Påskfolkmassor</button>
+  <button id="btnChrist" type="button" aria-pressed="true">Pekar på Kristus</button><button class="langBtn" type="button" data-href="herod.html" lang="en">English</button><button id="btnHelp" type="button">Kontroller</button>
+</div>
+<div id="card" class="panel hide ui" aria-live="polite">
+  <div class="head"><h2 id="ct"></h2><button id="tog" type="button">Mindre</button></div>
+  <p class="refs" id="cr"></p><div class="body" id="cb"></div>
+</div>
+<div id="tour" class="panel ui">
+  <button id="prev" type="button" aria-label="Föregående stopp">‹</button>
+  <select id="sel" aria-label="Stopp på den guidade rundturen"></select>
+  <button id="next" type="button" aria-label="Nästa stopp">›</button>
+</div>
+<div id="joy" aria-hidden="true"><div id="knob"></div></div>
+
+<div id="intro" class="veil">
+  <div class="box panel">
+    <h1>Herodes tempel</h1>
+    <p class="sub">Templet som Jesus kände, på sin stora plattform i Jerusalem</p>
+    <p>Gå över Hedningarnas förgård under pelargångarna, förbi varningsbarriären, upp genom Kvinnornas förgård och de femton trappstegen till altaret, och in i det förgyllda huset där två förlåtar döljer ett tomt allra heligaste.</p>
+    <p>Utformningen följer Mishnatraktaten Middot och Josefus beskrivningar, skrivna av människor som såg templet; korten visar också var det förekommer i evangelierna och Apostlagärningarna. En aln räknas som omkring 45 cm.</p>
+    <hr class="rule">
+    <div class="row">
+      <button id="goTour" class="primary" type="button">Börja den guidade rundturen</button>
+      <button id="goFree" type="button">Gå fritt</button>
+      <button id="goHome" type="button">Tillbaka till valet</button>
+      <button class="langBtn" type="button" data-href="herod.html" lang="en">English</button>
+    </div>
+    <p class="keys" id="introKeys"><kbd>W A S D</kbd> gå · <kbd>Shift</kbd> gå fortare · klicka i bilden och rör sedan musen för att se dig omkring · <kbd>N</kbd> / <kbd>B</kbd> nästa eller föregående stopp</p>
+  </div>
+</div>
+<div id="help" class="veil" hidden>
+  <div class="box panel">
+    <h1 style="font-size:40px">Så går du</h1>
+    <ul>
+      <li><kbd>W</kbd> <kbd>S</kbd> eller <kbd>↑</kbd> <kbd>↓</kbd> går framåt och bakåt, <kbd>A</kbd> <kbd>D</kbd> åt sidan, <kbd>←</kbd> <kbd>→</kbd> vänder. Håll ned <kbd>Shift</kbd> för att korsa de stora förgårdarna fortare.</li>
+      <li>Klicka i bilden för att se dig omkring med musen; tryck <kbd>Esc</kbd> för att få tillbaka markören. Du kan också dra för att se dig omkring.</li>
+      <li>På mobil eller surfplatta går du med den runda styrplattan och drar var som helst annars för att se dig omkring.</li>
+      <li>Trappor bär dig upp och ned av sig själva. <b>Påskfolkmassor</b> fyller förgårdarna med pilgrimer.</li>
+          <li><b>Pekar på Kristus</b> lägger till på varje kort hur kristna läser platsen som en bild av Jesus. ”I Nya testamentet” markerar kopplingar som Nya testamentet självt gör; ”En kristen läsning” markerar traditionella tolkningar som kristna håller för olika säkra. Judisk tradition läser texterna på andra sätt. Knappen slår på eller av avsnittet.</li>
+    </ul>
+    <hr class="rule">
+    <p><b>Om rekonstruktionen.</b> Förgårdarna, altaret och huset följer måtten i Middot, ett tempelberg på 500 alnar i kvadrat. Den verkliga herodianska plattformen var större och inte kvadratisk (omkring 280 × 485 m), så Kungliga pelarhallen, Salomos pelargång och Antonia är placerade för att antyda den snarare än i skala. Mishna och Josefus är ibland oense; där de är det säger korten vilken som följs.</p>
+    <div class="row"><button id="closeHelp" class="primary" type="button">Tillbaka till templet</button></div>
+  </div>
+</div>
+<div id="nogl" class="veil" hidden><div class="box panel"><h1 style="font-size:36px">3D är inte tillgängligt här</h1><p>Den här rundturen kräver WebGL. Försök öppna den i en uppdaterad webbläsare på dator eller mobil.</p><button id="noglHome" type="button">Tillbaka till valet</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="engine.sv.js"></script>
+<script>
+{
+/* Herod's temple. Units: cubits. +z east, +x north. The house's axis runs at x = -2.5. */
+const AX=-2.5,AZ=-21;
+const CH={x0:-80,x1:75,z0:-180,z1:162};
+function cheb(x,z,r){return Math.max(r.x0-x,0,x-r.x1,r.z0-z,0,z-r.z1);}
+function H(x,z){
+  if(x>-52.5&&x<47.5&&z>-75&&z<-59)return 16.5;
+  if(x>-37.5&&x<32.5&&z>-159&&z<=-75)return 16.5;
+  if(x>-15&&x<10&&z>=-59&&z<-47)return 10.5+.5*Math.min(12,Math.ceil(-47-z));
+  if(z>-29&&z<-13&&x>-50.5&&x<-16.5)return 10.5+9*(x+50.5)/34;
+  const d=Math.max(Math.abs(x-AX),Math.abs(z-AZ));
+  if(d<=14)return 19.5;if(d<=15)return 16.5;if(d<=16)return 11.5;
+  if(x>-67&&x<62&&z>-167&&z<17)return 10.5;
+  if(z>=17&&z<42&&x>-67&&x<62){const r=Math.hypot(x-AX,z-17);if(r<22.5)return 3+.5*Math.max(0,Math.min(15,15-Math.floor(r/1.5)));}
+  const c=cheb(x,z,CH);if(c===0)return 3;if(c<3)return 3-.5*(1+Math.floor(c/.5));
+  return 0;}
+
+const pois={
+ overview:{at:[[AX,226]],r:16,t:"Herodes tempel",f:"Joh 2:20; Mark 13:1–2; Luk 21:5–6",b:["Herodes den store började bygga om templet omkring år 20 f.Kr. och fördubblade tempelberget med väldiga stödmurar. ”I fyrtiosex år har man byggt på detta tempel”, sade folket till Jesus (Joh 2:20).","Hans lärjungar beundrade dess stenar och byggnader. Han svarade att inte en sten skulle lämnas kvar på den andra. Romarna förstörde det år 70."],n:"Du står innanför östra porten, i Salomos pelargång. Huset ligger rakt fram, västerut."},
+ gentiles:{at:[[-120,120],[120,120],[120,-120],[-150,-120],[150,0],[-150,0]],r:40,t:"Hedningarnas förgård",f:"Middot 2:1; Josefus, Judiska kriget 5.190–192; Mark 11:15–17; Joh 2:13–16",b:["Den stora yttre förgården var öppen för alla, judar och hedningar. Mishna anger tempelberget till fem hundra alnar i kvadrat.","Här välte Jesus omkull växlarnas bord och duvförsäljarnas säten: ”Det är ju skrivet: 'Mitt hus skall kallas ett bönehus för alla folk.'” (Mark 11:17)."]},
+ stoa:{at:[[-215,-120],[-215,0],[-215,120]],r:22,t:"Kungliga pelarhallen",f:"Josefus, Antiquitates 15.411–416; Matt 4:5",b:["Längs södra sidan löpte en stor basilika med 162 pelare i fyra rader, där mittskeppet var mycket högre än sidoskeppen. Josefus säger att den som såg ned från dess tak i dalen skulle bli yr.","Det sydöstra hörnet, högt över Kidrons dal, identifieras ofta med platsen ”uppe på helgedomens mur” där Jesus frestades (Matt 4:5)."],n:"Handeln med offerdjur kan ha ägt rum här."},
+ porch:{at:[[-120,234],[0,234],[120,234]],r:18,t:"Salomos pelargång",f:"Joh 10:22–23; Apg 3:11; 5:12; Josefus, Antiquitates 20.220–221",b:["Pelargången längs östra sidan, som man tillskrev kung Salomo. Jesus gick här om vintern vid tempelinvigningens högtid (Joh 10:22–23).","Efter pingsten samlades de första troende här: ”de höllo sig alla endräktigt tillsammans i Salomos pelargång” (Apg 5:12)."]},
+ soreg:{at:[[AX,170],[-86,80],[81,80]],r:12,t:"Barriären och dess varning",f:"Middot 2:3; Josefus, Judiska kriget 5.193–194; Apg 21:28–29; Ef 2:14",b:["Ett lågt stengaller, tio handsbredder högt, soreg, markerade hur långt en hedning fick gå. Innanför det ledde en terrass (chel) och tolv trappsteg upp till de inre förgårdarna.","Skyltar på grekiska och latin varnade att en främling som gick längre själv skulle bära skulden för sin död. En av dem hittades 1871. Paulus blev nästan dödad när han anklagades för att ha tagit greker innanför (Apg 21:28–29)."],n:"Många läser ”den skiljemur som stod emellan oss” i Ef 2:14 mot bakgrund av den här barriären."},
+ women:{at:[[AX,130],[-50,85],[45,85]],r:22,t:"Kvinnornas förgård",f:"Middot 2:5; Mishna Shekalim 6:5; Mark 12:41–44",b:["En förgård 135 alnar i kvadrat, öppen för alla israeliter, män och kvinnor. Fyra rum utan tak stod i hörnen, för nasirer, för ved, för spetälska och för olja; läktare byggdes så att kvinnorna kunde se festligheterna.","Längs väggarna stod tretton trumpetformade kistor för gåvor. Här satte sig Jesus ”mitt emot offerkistorna och såg huru folket lade ned penningar”, och han såg en fattig änka lägga dit två skärvar (Mark 12:41–44)."]},
+ lamps:{at:[[-40,87.5],[35,87.5]],r:9,t:"De stora lamporna",f:"Mishna Sukka 5:2–4; Joh 8:12, 20",b:["Vid lövhyddohögtiden tändes här fyra gyllene lampor, femtio alnar höga, och Mishna säger att varje gård i Jerusalem lyste av deras sken medan leviterna sjöng på trappstegen.","Det var ”på det ställe där offerkistorna stodo” som Jesus sade: ”Jag är världens ljus” (Joh 8:12, 20)."],n:"De visas släckta, som en vanlig dag."},
+ nicanor:{at:[[AX,24]],r:11,t:"Nikanorporten",f:"Middot 2:3, 2:5; Joma 3:10; Apg 3:2",b:["Femton svängda trappsteg ledde från Kvinnornas förgård upp till Israels förgård; Mishna säger att leviterna sjöng de femton vallfartssångerna (Ps 120–134) på dem. Portens dörrar var av korintisk brons, hämtade från Alexandria av en man som hette Nikanor."],n:"Många identifierar den med ”Sköna porten” i Apg 3:2, där Petrus botade en lam man; andra föredrar östra porten till Kvinnornas förgård."},
+ israel:{at:[[AX,8]],r:9,t:"Israels och prästernas förgårdar",f:"Middot 2:6; 5:1; Luk 1:8–10",b:["Den inre förgården var 187 alnar lång och 135 bred. En remsa elva alnar djup i dess östra ände var Israels förgård; bakom ett lågt räcke låg Prästernas förgård med altaret.","Här stod folket och bad vid rökelsetimmen medan prästen Sakarias gick in i det heliga: ”Och hela menigheten stod utanför och bad, medan rökoffret förrättades” (Luk 1:8–10)."]},
+ altar:{at:[[AX,AZ],[-35,-21]],r:19,t:"Altaret",f:"Middot 3:1–5; 2 Mos 20:25",b:["Byggt av ohuggna stenar som inget järn hade rört, 32 alnar i kvadrat vid basen och avtrappat till 28 upptill, med ett horn i varje hörn och en ramp på 32 alnar på södra sidan.","Norr om det hade golvet ringar för djuren, korta pelare med krokar och marmorbord för offren."],n:"Man kan gå uppför rampen; prästerna gick upp barfota."},
+ laver:{at:[[-14,-42]],r:6,t:"Tvättfatet",f:"Middot 3:6; Mishna Joma 3:10",b:["Ett bronsfat mellan förhuset och altaret, något åt söder. En överstepräst vid namn Ben Katin gav det tolv kranar, så att tolv präster kunde tvätta händer och fötter samtidigt."]},
+ house:{at:[[AX,-48],[AX,-68]],r:10,t:"Förhuset och den gyllene vinstocken",f:"Middot 3:7–8; 4:6–7; Josefus, Judiska kriget 5.207–211, 222–224",b:["Huset var hundra alnar högt och hundra brett över fasaden. Förhuset hade inga dörrar, bara en öppning fyrtio alnar hög och tjugo bred. Över dörren till det heliga hängde en gyllene vinstock med klasar lika höga som en man.","Fasaden var klädd med guld. Vid soluppgången, säger Josefus, blixtrade den så starkt att folk måste vända bort blicken, och på avstånd såg hela huset ut som ett snötäckt berg."]},
+ hekal:{at:[[AX,-95]],r:12,t:"Det heliga",f:"Middot 4:1, 4:6; Luk 1:8–11",b:["Fyrtio alnar långt, tjugo brett och fyrtio högt, överdraget med guld. Där stod ljusstaken mot söder, skådebrödsbordet mot norr och det gyllene rökelsealtaret mellan dem.","Här visade sig ängeln Gabriel för Sakarias, ”stående på högra sidan om rökelsealtaret” (Luk 1:11)."],n:"Ljusstaken följer den som är uthuggen på Titusbågen i Rom, som visar hur den bars bort år 70."},
+ veil:{at:[[-11.5,-121.5],[6.5,-121.5]],r:3.2,t:"De två förlåtarna",f:"Mishna Joma 5:1; Middot 4:7; Josefus, Judiska kriget 5.212–214; Matt 27:51",b:["Ett mellanrum på en aln mellan två förlåtar skilde det heliga från det allra heligaste. Den yttre förlåten var uppvikt i söder och den inre i norr, så att översteprästen gick mellan dem på försoningsdagen.","Josefus beskriver en babylonisk vävnad i blått, scharlakan, linne och purpur, som avbildade himlen. När Jesus dog ”rämnade förlåten i templet i två stycken, uppifrån och ända ned” (Matt 27:51)."],n:"Mellanrummet mellan förlåtarna är här något breddat så att du kan gå igenom."},
+ hoh:{at:[[AX,-132]],r:9,t:"Det allra heligaste",f:"Josefus, Judiska kriget 5.219; Mishna Joma 5:2",b:["Tjugo alnar i kvadrat, och tomt — Josefus säger att ingenting alls stod där. Arken hade gått förlorad med Salomos tempel.","Mishna säger att en naken klippa, grundstenen, stack upp tre fingrar över golvet, och att översteprästen ställde rökelsen på den på försoningsdagen."]},
+ antonia:{at:[[215,-205]],r:28,t:"Borgen Antonia",f:"Josefus, Judiska kriget 5.238–246; Apg 21:30–40",b:["Herodes borg vid det nordvästra hörnet, uppkallad efter Marcus Antonius, med ett torn i varje hörn. En romersk kohort höll uppsikt över förgårdarna därifrån.","När en folkmassa grep Paulus sprang soldater ned härifrån för att rädda honom, och han talade till folket från dess trappor (Apg 21:30–40)."],n:"Dess exakta storlek och form är omdiskuterad; här är den ritad utanför det nordvästra hörnet."},
+};
+const stations=[
+ {poi:'overview',p:[AX,230],t:[AX,40,0]},{poi:'gentiles',p:[-110,170],t:[-30,14,80]},{poi:'stoa',p:[-180,60],t:[-235,22,40]},{poi:'porch',p:[-60,214],t:[-30,14,238]},{poi:'soreg',p:[-24,182],t:[-14,2,170]},
+ {poi:'women',p:[AX,142],t:[AX,8,60]},{poi:'lamps',p:[20,78],t:[35,32,95]},{poi:'nicanor',p:[AX,52],t:[AX,14,16]},{poi:'israel',p:[AX,11],t:[AX,18,-21]},
+ {poi:'altar',p:[-30,9],t:[AX,15,-21]},{poi:'laver',p:[-26,-40],t:[-14,13,-42]},{poi:'house',p:[AX,-40],t:[AX,34,-62]},{poi:'hekal',p:[AX,-85],t:[AX,19,-121]},
+ {poi:'veil',p:[-8,-116],t:[-11.5,24,-121.5]},{poi:'hoh',p:[AX,-125],t:[AX,17,-133]},{poi:'antonia',p:[200,-200],t:[290,30,-205]},
+];
+function region(x,z){
+  if(x>-12.5&&x<7.5&&z>-142&&z<-122.5)return"Det allra heligaste";
+  if(x>-12.5&&x<7.5&&z>-123&&z<-81)return"Det heliga";
+  if(x>-52.5&&x<47.5&&z>-75&&z<-59)return"Förhuset";
+  if(x>-67&&x<62&&z>-167&&z<3)return"Prästernas förgård";
+  if(x>-67&&x<62&&z>=3&&z<17)return"Israels förgård";
+  if(x>-67&&x<62&&z>=17&&z<149)return"Kvinnornas förgård";
+  if(cheb(x,z,CH)<3)return"Terrassen (chel)";
+  if(x<-205)return"Kungliga pelarhallen";if(z>220)return"Salomos pelargång";
+  return"Hedningarnas förgård";}
+
+{const X={"overview": [["nt", "Malaki lovade: ”Och med hast skall han komma till sitt tempel, den Herre, som I åstunden” (Mal 3:1). Jesusbarnet bars fram här, och Simeon kallade honom ”ett ljus som skall uppenbaras för hedningarna” (Luk 2:22–32)."], ["tr", "Haggai sade: ”Den tillkommande härligheten hos detta hus skall bliva större än dess forna var” (Hagg 2:10). Det andra templet hade ingen ark och inget omtalat härlighetsmoln; kristna läser löftet som uppfyllt när Kristus kom dit."]], "gentiles": [["nt", "Jesus citerade Jes 56:7 här: ”Mitt hus skall kallas ett bönehus för alla folk” (Mark 11:17)."]], "porch": [["nt", "Jesus gick här vid tempelinvigningens högtid — Hanukka, som minns templets rening — och sade: ”Jag och Fadern äro ett” (Joh 10:22–30)."]], "soreg": [["tr", "Paulus skrev att Kristus har ”brutit ned den skiljemur som stod emellan oss” och gjort judar och hedningar till ett nytt folk (Ef 2:13–16); många läser det mot bakgrund av den här barriären."]], "lamps": [["nt", "”Jag är världens ljus; den som följer mig, han skall förvisso icke vandra i mörkret” (Joh 8:12), sagt vid offerkistorna (8:20)."]], "nicanor": [["tr", "Mödrar kom till den här porten för att renas efter förlossningen, så det var troligen här som Maria bar fram sitt offer av två fåglar och Simeon tog Jesus i sina armar (Luk 2:22–35)."]], "israel": [["nt", "Medan Sakarias offrade rökelse bad folket utanför (Luk 1:10). Kristus är översteprästen som ”lever alltid för att mana gott för dem” (Hebr 7:25)."]], "altar": [["nt", "”Och alla andra präster stå dag efter dag i sin tjänst och frambära gång på gång enahanda offer … men sedan denne har framburit ett enda offer för synderna, sitter han för beständigt på Guds högra sida” (Hebr 10:11–12)."]], "house": [["nt", "”Bryten ned detta tempel, så skall jag inom tre dagar låta det uppstå igen” (Joh 2:19–21). I det nya Jerusalem såg Johannes ”i den intet tempel, ty Herren Gud, den Allsmäktige, är dess tempel, han och Lammet” (Upp 21:22)."]], "hekal": [["nt", "Hebreerbrevet kallar den jordiska helgedomen ”en sinnebild som avser den nuvarande tiden” och Kristus överstepräst genom ”det större och fullkomligare tabernakel” (Hebr 9:9–11)."]], "veil": [["nt", "I samma ögonblick som Jesus dog ”rämnade förlåten i templet i två stycken, uppifrån och ända ned” (Matt 27:51). Hebreerbrevet förklarar att han har invigt ”en ny och levande väg ditin genom förlåten — det är genom sitt kött” (Hebr 10:19–20)."], ["tr", "Riven uppifrån, inte nedifrån — många läser det som att Gud själv öppnade vägen."]], "hoh": [["nt", "Kristus ”har icke gått in i ett allraheligaste som är gjort med händer … utan han har gått in i själva himmelen, för att nu träda fram inför Guds ansikte, oss till godo” (Hebr 9:24)."], ["tr", "Ett tomt rum bakom den sönderrivna förlåten; en tom grav tre dagar senare."]]};for(const k in X)pois[k].c=X[k];}
+WalkEngine({
+ start:{x:AX,z:230,yaw:0},heightAt:H,bounds:[-246,246,-246,246],region,pois,stations,
+ shadow:{cx:-20,cz:0,half:280,size:4096},fogNear:500,fogFar:2600,far:5000,
+ orbit:{cx:0,cz:-20,r:330,y:150,ty:20},
+ map:{Z0:-255,Z1:255,X0:-255,X1:255,draw(R,g,mx,my){R(-255,255,-255,255,'#5e4b35');R(-250,250,-250,250,'#d9cdb2');R(-250,-205,-250,250,'#b9ab8c');R(220,250,-250,250,'#c6b899');R(-250,250,220,250,'#c6b899');R(-250,250,-250,-220,'#c6b899');
+   R(-83,78,-183,165,'#bfb08e');R(-70,65,-170,152,'#efe6d2');R(-37.5,32.5,-159,-75,'#d8b25a');R(-52.5,47.5,-75,-59,'#e8c25e');R(-18.5,13.5,-37,-5,'#8a6a48');}},
+ build(E){
+  const {THREE,scene,tex,speck,M,mats,block,add,plane,curtain,rnd}=E;
+  /* textures */
+  const ashlar=tex(512,512,(g,w,h)=>{g.fillStyle='#b9ab8e';g.fillRect(0,0,w,h);const bh=h/4;for(let r=0;r<4;r++){const off=(r%2)*170;for(let x=-340;x<w+340;x+=340){const l=rnd(-5,5);g.fillStyle=`hsl(40,${rnd(16,24)}%,${80+l}%)`;g.fillRect(x+off+4,r*bh+4,332,bh-8);g.fillStyle=`hsl(40,${rnd(18,26)}%,${74+l}%)`;g.fillRect(x+off+16,r*bh+14,308,bh-28);}}speck(g,w,h,9000,['#6b5a40','#ffffff']);});
+  const marble=tex(512,512,(g,w,h)=>{g.fillStyle='#e9e3d6';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.strokeStyle=`rgba(150,140,125,${rnd(.08,.2)})`;g.lineWidth=rnd(1,3);g.beginPath();let x=rnd(0,w),y=rnd(0,h);g.moveTo(x,y);for(let k=0;k<6;k++){x+=rnd(-60,60);y+=rnd(-60,60);g.lineTo(x,y);}g.stroke();}speck(g,w,h,6000,['#8e8473','#ffffff']);});
+  const paving=tex(512,512,(g,w,h)=>{g.fillStyle='#a59779';g.fillRect(0,0,w,h);for(let r=0;r<4;r++)for(let c=0;c<4;c++){const l=rnd(-6,6);g.fillStyle=`hsl(38,${16+l/2}%,${72+l}%)`;g.fillRect(c*128+2,r*128+2,124,124);}speck(g,w,h,12000,['#5f5038','#fffaf0']);});
+  const plates=tex(256,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#cf9e36');gr.addColorStop(.5,'#ecc65e');gr.addColorStop(1,'#c3912e');g.fillStyle=gr;g.fillRect(0,0,w,h);g.strokeStyle='rgba(110,70,15,.6)';g.lineWidth=3;for(let i=0;i<=w;i+=128){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke();}g.fillStyle='rgba(255,240,190,.5)';for(let i=0;i<w;i+=128)for(let j=0;j<h;j+=128){g.beginPath();g.arc(i+10,j+10,3,0,7);g.fill();g.beginPath();g.arc(i+118,j+118,3,0,7);g.fill();}speck(g,w,h,3000,['#7a5414','#fff3c0']);});
+  const coffer=tex(256,256,(g,w,h)=>{g.fillStyle='#5a3a22';g.fillRect(0,0,w,h);g.fillStyle='#8a5a34';g.fillRect(0,0,w,26);g.fillRect(0,0,26,h);g.fillStyle='#6e4628';g.fillRect(38,38,w-50,h-50);g.fillStyle='#b8894a';g.beginPath();g.arc(141,141,16,0,7);g.fill();});
+  const cosmos=tex(256,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#12245a');gr.addColorStop(.6,'#24418f');gr.addColorStop(1,'#3a1f5c');g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<220;i++){g.fillStyle=`rgba(255,240,200,${rnd(.4,.95)})`;const s=rnd(1,3.5);g.fillRect(rnd(0,w),rnd(0,h*.8),s,s);}
+    const cols=['#9b1c30','#e9e1cf','#5b2a7a'];for(let i=0;i<3;i++){g.fillStyle=cols[i];g.fillRect(0,h-60+i*20,w,14);}g.fillStyle='rgba(255,255,255,.07)';for(let y=0;y<h;y+=3)g.fillRect(0,y,w,1);});
+  const earth=tex(512,512,(g,w,h)=>{g.fillStyle='#a8916a';g.fillRect(0,0,w,h);for(let i=0;i<300;i++){g.fillStyle=`rgba(${rnd(90,160)|0},${rnd(80,130)|0},${rnd(50,90)|0},.25)`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(4,30),0,7);g.fill();}speck(g,w,h,12000,['#5e4c33','#e9dcc0']);});
+  const m={stone:M({map:ashlar,roughness:.86,envMapIntensity:.5},8),marble:M({map:marble,roughness:.5,envMapIntensity:.6},10),pave:M({map:paving,roughness:.9,envMapIntensity:.4},10),
+    plates:M({map:plates,metalness:.9,roughness:.3},6),coffer:M({map:coffer,roughness:.8},8),cosmos:M({map:cosmos,roughness:.9,side:THREE.DoubleSide,envMapIntensity:.4}),
+    earth:M({map:earth,roughness:1,envMapIntensity:.3},40),white:M({color:0xf1ece2,roughness:.55,envMapIntensity:.6}),rock:M({color:0x9a8a70,roughness:1,flatShading:true}),
+    wood:M({color:0x6b4a2e,roughness:.9})};
+  const S=m.stone;
+  /* land and city */
+  plane(6000,6000,m.earth,0,-60,0);
+  const olives=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),M({color:0x8f8a5c,roughness:1}));olives.scale.set(700,140,380);olives.position.set(0,-100,1050);scene.add(olives);
+  {const n=700,im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M({color:0xffffff,roughness:.9,envMapIntensity:.4}),n),mm=new THREE.Matrix4(),q=new THREE.Quaternion(),cols=['#e3d8c0','#d4c6a6','#cbbb98','#e9e0cc','#bfae8a'].map(c=>new THREE.Color(c));
+    for(let i=0;i<n;i++){let x,z;do{x=rnd(-900,900);z=rnd(-900,600);}while((Math.abs(x)<300&&Math.abs(z)<300)||(z>280&&Math.abs(x)<500));const w=rnd(14,30),d=rnd(14,30),h=rnd(10,26);
+      mm.compose(new THREE.Vector3(x,-60+h/2,z),q,new THREE.Vector3(w,h,d));im.setMatrixAt(i,mm);im.setColorAt(i,cols[i%cols.length]);}im.receiveShadow=true;scene.add(im);}
+  /* the platform, its walls and colonnades */
+  block(-250,250,-62,0,-250,250,S);plane(500,500,m.pave,0,.01,0);
+  block(247,250,0,32,-250,250,S,{collide:true});block(-250,-247,0,42,-250,250,S,{collide:true});block(-250,250,0,32,-250,-247,S,{collide:true});block(-250,250,0,32,247,250,S,{collide:true});
+  for(const [x,z] of [[-247.1,-60],[-247.1,40]])block(-247.15,-247.05,0,12,z-6,z+6,mats.dark,{cast:false});
+  block(-5,0,0,22,247.05,247.15,mats.dark,{cast:false});block(-12.5,7.5,0,24,247.05,247.15,mats.dark,{cast:false});block(-60,-50,0,16,-247.15,-247.05,mats.dark,{cast:false});
+  block(219,247,25,28,-247,247,m.coffer);block(-205,219,25,28,-247,-219,m.coffer);block(-205,219,25,28,219,247,m.coffer);
+  block(219,250,28,30,-250,250,S);block(-205,219,28,30,-250,-219,S);block(-205,219,28,30,219,250,S);
+  block(-247,-205,33,36,-247,247,m.coffer);block(-250,-205,36,38,-250,250,S);block(-228.5,-216.5,36,58,-247,247,S,{cast:true});block(-229,-216,58,60,-249,249,S);
+  for(let z=-240;z<=240;z+=12){block(-228.6,-228.4,42,50,z-1.5,z+1.5,mats.dark,{cast:false});block(-216.6,-216.4,42,50,z-1.5,z+1.5,mats.dark,{cast:false});}
+  {const pos25=[],pos33=[];for(let z=-242;z<=242;z+=8){pos25.push([221,z],[234,z]);for(const x of [-206,-217,-228,-239])pos33.push([x,z]);}
+    for(let x=-200;x<=215;x+=8){pos25.push([x,-221],[x,-234],[x,221],[x,234]);}
+    const col=(list,h)=>{const sh=new THREE.CylinderGeometry(1,1.15,h-2,14),cap=new THREE.BoxGeometry(3,1.2,3),base=new THREE.BoxGeometry(2.8,.8,2.8);const n=list.length,mm=new THREE.Matrix4();
+      const [a,b,c]=[[sh,m.white],[cap,m.white],[base,m.white]].map(([g,mt])=>{const im=new THREE.InstancedMesh(g,mt,n);im.castShadow=true;im.receiveShadow=true;scene.add(im);return im;});
+      list.forEach(([x,z],i)=>{mm.makeTranslation(x,h/2-.2,z);a.setMatrixAt(i,mm);mm.makeTranslation(x,h-.6,z);b.setMatrixAt(i,mm);mm.makeTranslation(x,.4,z);c.setMatrixAt(i,mm);});};
+    col(pos25,25);col(pos33,33);}
+  /* Antonia */
+  block(252,330,-62,40,-250,-150,S);for(const [x,z,h] of [[256,-246,62],[326,-246,62],[256,-154,72],[326,-154,62]])block(x-8,x+8,40,h,z-8,z+8,S);
+  /* the terrace, its steps and the barrier */
+  for(let k=1;k<=6;k++){const e=3-.5*(k-1);block(CH.x0-e,CH.x1+e,.5*k-.5,.5*k,CH.z0-e,CH.z1+e,m.marble,{cast:false});}
+  {const r={x0:-86,x1:81,z0:-186,z1:168},L=m.white,h=1.7;
+    const seg=(x0,x1,z0,z1)=>block(x0,x1,0,h,z0,z1,L,{collide:true});
+    seg(r.x0,r.x1,r.z0-.3,r.z0+.3);seg(r.x0,-14,r.z1-.3,r.z1+.3);seg(9,r.x1,r.z1-.3,r.z1+.3);
+    seg(r.x0-.3,r.x0+.3,r.z0,70);seg(r.x0-.3,r.x0+.3,90,r.z1);seg(r.x1-.3,r.x1+.3,r.z0,70);seg(r.x1-.3,r.x1+.3,90,r.z1);
+    for(const [x,z] of [[-15.5,r.z1+.8],[10.5,r.z1+.8],[r.x0-.8,68.5],[r.x1+.8,91.5]]){block(x-.7,x+.7,0,3.2,z-.4,z+.4,m.marble);block(x-.6,x+.6,1.8,2.9,z-.42,z+.42,M({color:0x3a2f22,roughness:.8}),{cast:false});}}
+  /* the walls of the inner courts */
+  const W=(x0,x1,z0,z1,top)=>block(x0,x1,0,top,z0,z1,S,{collide:true});
+  W(-70,-67,-170,14,45);W(62,65,-170,14,45);W(-70,65,-170,-167,45);
+  W(-70,-7.5,14,17,45);W(2.5,65,14,17,45);block(-7.5,2.5,32,45,14,17,S);block(-7.5,-7.2,10.5,32,17,22,mats.darkBronze);block(2.2,2.5,10.5,32,17,22,mats.darkBronze);
+  W(-70,-67,17,80,34);W(-70,-67,90,152,34);W(62,65,17,80,34);W(62,65,90,152,34);W(-70,-10,149,152,34);W(5,65,149,152,34);block(-10,5,28,34,149,152,S);
+  block(-14,-10,0,40,149,156,S,{collide:true});block(5,9,0,40,149,156,S,{collide:true});block(-10,5,28,40,149,156,S);block(-70,-67,22,34,80,90,S);block(62,65,22,34,80,90,S);
+  for(const z of [-120,-60,-5])for(const sx of [-1,1]){const x=sx<0?-70.05:65.05;block(x-.05,x+.05,3,24,z-5,z+5,mats.darkBronze,{cast:false});}
+  /* corner chambers of the Court of the Women */
+  const room=(x0,x1,z0,z1,door)=>{const t=1.2,y=18;const D=6;
+    const wall=(a0,a1,b0,b1,horiz,gap)=>{if(!gap){block(a0,a1,3,y,b0,b1,S,{collide:true});return;}if(horiz){const c=(a0+a1)/2;block(a0,c-D,3,y,b0,b1,S,{collide:true});block(c+D,a1,3,y,b0,b1,S,{collide:true});block(c-D,c+D,12,y,b0,b1,S);}else{const c=(b0+b1)/2;block(a0,a1,3,y,b0,c-D,S,{collide:true});block(a0,a1,3,y,c+D,b1,S,{collide:true});block(a0,a1,12,y,c-D,c+D,S);}};
+    wall(x0,x1,z0,z0+t,true,door==='w');wall(x0,x1,z1-t,z1,true,door==='e');wall(x0,x0+t,z0,z1,false,door==='s');wall(x1-t,x1,z0,z1,false,door==='n');};
+  room(-67,-27,109,149,'n');room(22,62,109,149,'s');room(-67,-27,17,57,'n');room(22,62,17,57,'s');
+  /* fifteen curved steps */
+  for(let k=1;k<=15;k++){const r=22.5-1.5*(k-1);const g=new THREE.CylinderGeometry(r,r,.5*k,48,1,false,0,Math.PI);const s=add(g,m.marble,null,AX,3+.25*k,17);s.rotation.y=-Math.PI/2;s.castShadow=false;}
+  block(-67,62,0,3,17,149,m.marble,{cast:false});
+  /* treasury chests and the great lamps */
+  {const g=new THREE.CylinderGeometry(.18,.7,1.8,14);for(let i=0;i<13;i++){const north=i>=6,z=62+(north?i-6:i)*7.5,x=north?60.6:-65.6;add(g,mats.bronze,null,x,3.9,z);}}
+  for(const [x,z] of [[-40,70],[35,70],[-40,105],[35,105]]){add(new THREE.CylinderGeometry(.8,1.1,50,16),mats.gold,null,x,28,z);for(const [dx,dz] of [[-1.6,0],[1.6,0],[0,-1.6],[0,1.6]])add(new THREE.CylinderGeometry(1.1,.6,1.2,16),mats.gold,null,x+dx,53.6,z+dz);}
+  /* the inner court: rail, altar, laver, place of slaughter */
+  block(-67,-7,10.5,11.6,2.8,3.2,m.marble,{cast:false});block(2,62,10.5,11.6,2.8,3.2,m.marble,{cast:false});
+  block(-67,62,0,10.5,-167,14,m.marble,{cast:false});
+  const AS=M({color:0xd7ccb5,roughness:.95});
+  block(AX-16,AX+16,10.5,11.5,AZ-16,AZ+16,AS);block(AX-15,AX+15,11.5,16.5,AZ-15,AZ+15,AS);block(AX-14,AX+14,16.5,19.5,AZ-14,AZ+14,AS);
+  for(const sx of [-1,1])for(const sz of [-1,1])block(AX+sx*13.5-.5,AX+sx*13.5+.5,19.5,20.5,AZ+sz*13.5-.5,AZ+sz*13.5+.5,AS);
+  {const L=Math.hypot(34,9),r=add(new THREE.BoxGeometry(L,1,16),AS,null,-33.5,14.5,AZ);r.rotation.z=Math.atan2(9,34);block(-50.5,-16.5,10.5,12,AZ-8,AZ+8,AS);}
+  const fl=E.fire(scene,AX,19.5,AZ,2.5,12,1.8);
+  const smoke=[];for(let i=0;i<20;i++){const mt=new THREE.SpriteMaterial({map:E.puffTex,color:0x8f877c,transparent:true,depthWrite:false,opacity:0});const s=new THREE.Sprite(mt);scene.add(s);smoke.push({s,k:i/20,x:rnd(-3,3)+AX,z:rnd(-3,3)+AZ});}
+  add(new THREE.CylinderGeometry(1.2,1.6,1.2,20),mats.bronze,null,-14,11.1,-42);add(new THREE.CylinderGeometry(.6,.8,2.4,16),mats.bronze,null,-14,12.9,-42);
+  {const pts=[[.01,0],[1,.05],[2,.5],[2.5,1.2],[2.6,1.5],[2.45,1.52],[1.8,.7],[.01,.25]].map(p=>new THREE.Vector2(p[0],p[1]));add(new THREE.LatheGeometry(pts,40),mats.bronze,null,-14,14.1,-42);
+    const w=add(new THREE.CircleGeometry(2.35,32),mats.water,null,-14,15.4,-42);w.rotation.x=-Math.PI/2;for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const sp=add(new THREE.CylinderGeometry(.06,.06,.6,6),mats.bronze,null,-14+Math.cos(a)*2.3,14.6,-42+Math.sin(a)*2.3);sp.rotation.z=Math.PI/2;sp.rotation.y=-a;}
+    E.colliders.push([-16.7,-11.3,-44.7,-39.3]);}
+  for(let i=0;i<8;i++){const x=20+(i%4)*6,z=-30+Math.floor(i/4)*14;add(new THREE.CylinderGeometry(.5,.5,5,10),AS,null,x,13,z);block(x-3,x+3,15.3,15.7,z-.3,z+.3,m.wood);block(x+1,x+4,10.5,12,z+4,z+6.5,m.marble);E.colliders.push([x-.6,x+.6,z-.6,z+.6]);}
+  {const rg=new THREE.TorusGeometry(.35,.08,6,14);for(let i=0;i<24;i++){const r=add(rg,mats.darkBronze,null,18+(i%6)*4,10.56,-38+Math.floor(i/6)*3);r.rotation.x=Math.PI/2;r.castShadow=false;}}
+  /* the house */
+  const G=m.plates;
+  block(-52.5,47.5,10.5,16.5,-75,-59,S);block(-37.5,32.5,10.5,16.5,-159,-75,S);
+  for(let k=0;k<12;k++)block(-15,10,10.5,10.5+.5*(12-k),-59+k,-58+k,m.marble,{cast:false});
+  const B=(x0,x1,y0,y1,z0,z1,mt,col)=>block(x0,x1,y0,y1,z0,z1,mt||m.white,{collide:col});
+  B(-52.5,-12.5,16.5,116.5,-64,-59,null,true);B(7.5,47.5,16.5,116.5,-64,-59,null,true);B(-12.5,7.5,56.5,116.5,-64,-59);
+  block(-52.5,-12.5,16.5,116.5,-58.95,-58.9,G,{cast:false});block(7.5,47.5,16.5,116.5,-58.95,-58.9,G,{cast:false});block(-12.5,7.5,56.5,116.5,-58.95,-58.9,G,{cast:false});
+  B(-52.5,-47.5,16.5,116.5,-75,-64,null,true);B(42.5,47.5,16.5,116.5,-75,-64,null,true);B(-47.5,42.5,106.5,116.5,-75,-64);
+  B(-52.5,-7.5,16.5,116.5,-81,-75,null,true);B(2.5,47.5,16.5,116.5,-81,-75,null,true);B(-7.5,2.5,36.5,116.5,-81,-75);
+  B(-37.5,-12.5,16.5,116.5,-159,-81,null,true);B(7.5,32.5,16.5,116.5,-159,-81,null,true);B(-12.5,7.5,16.5,116.5,-159,-142,null,true);B(-12.5,7.5,56.5,116.5,-142,-81);
+  {const sp=new THREE.ConeGeometry(.25,1.4,6),pts=[];for(let x=-52;x<=47;x+=2.5)pts.push([x,-59.5]);for(let z=-157;z<=-77;z+=2.5)pts.push([-37,z],[32,z]);
+    const im=new THREE.InstancedMesh(sp,mats.gold,pts.length),mm=new THREE.Matrix4();pts.forEach(([x,z],i)=>{mm.makeTranslation(x,117.2,z);im.setMatrixAt(i,mm);});scene.add(im);}
+  const e=.04,Lb=(a,b,c,d,f,h,mt)=>block(a,b,c,d,f,h,mt,{cast:false});
+  Lb(-47.5,42.5,16.5,106.5,-64-e,-64,G);Lb(-47.5,-7.5,16.5,106.5,-75,-75+e,G);Lb(2.5,42.5,16.5,106.5,-75,-75+e,G);Lb(-7.5,2.5,36.5,106.5,-75,-75+e,G);
+  Lb(-47.5,-47.5+e,16.5,106.5,-75,-64,G);Lb(42.5-e,42.5,16.5,106.5,-75,-64,G);Lb(-47.5,42.5,106.5-e,106.5,-75,-64,m.coffer);
+  Lb(-12.5,-12.5+e,16.5,56.5,-142,-81,G);Lb(7.5-e,7.5,16.5,56.5,-142,-81,G);Lb(-12.5,7.5,16.5,56.5,-81-e,-81,G);Lb(-12.5,7.5,56.5-e,56.5,-142,-81,G);Lb(-12.5,7.5,16.5,56.5,-142,-142+e,M({color:0x6b4f1e,metalness:.7,roughness:.5}));
+  Lb(-12.5,7.5,16.5,16.54,-142,-81,M({color:0xc9b27a,roughness:.6,metalness:.3}));
+  /* golden vine over the door of the holy place */
+  {const pts=[];for(let i=0;i<=40;i++){const x=-22+i*1.1;pts.push(new THREE.Vector3(x,40+Math.sin(i*.7)*1.6,-74.4));}
+    add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,.22,8),mats.gold);
+    const gr=new THREE.SphereGeometry(.32,8,6),lf=new THREE.SphereGeometry(.9,8,4);for(let i=2;i<40;i+=3){const p=pts[i];const n=14;for(let k=0;k<n;k++){const yy=-k*.28;add(gr,mats.gold,null,p.x+rnd(-.7,.7)*(1-k/n),p.y-1+yy,p.z+rnd(.1,.6));}
+      const l=add(lf,mats.gold,null,p.x+1,p.y+1,p.z+.3);l.scale.set(1,1,.2);}}
+  /* doors of the holy place, standing open */
+  for(const [hx,x0,x1,r] of [[-7.5,0,5,1.7],[2.5,-5,0,-1.7]]){const g=new THREE.Group();g.position.set(hx,16.5,-75);g.rotation.y=r;scene.add(g);block(x0,x1,0,20,-.15,.15,G,{parent:g});}
+  /* furniture of the holy place */
+  const Gd=mats.gold;
+  E.menorah(scene,-10.2,16.5,-101,Math.PI/2,1.3,'octagon');{const l=new THREE.PointLight(0xffb45a,1.8,40,2);l.position.set(-8,22,-101);scene.add(l);}E.colliders.push([-11,-9.4,-102.6,-99.4]);
+  {const x=5,z=-101;block(x-.5,x+.5,17.9,18,z-1,z+1,Gd);for(const [lx,lz] of [[-.42,-.92],[.42,-.92],[-.42,.92],[.42,.92]])block(x+lx-.05,x+lx+.05,16.5,17.9,z+lz-.05,z+lz+.05,Gd);
+    for(const sz of [-.5,.5])for(let i=0;i<6;i++)block(x-.32,x+.32,18+i*.11,18.1+i*.11,z+sz-.22,z+sz+.22,mats.bread);E.colliders.push([x-.7,x+.7,z-1.2,z+1.2]);}
+  block(AX-.5,AX+.5,16.5,18.5,-112.5,-111.5,Gd);E.colliders.push([AX-.6,AX+.6,-112.6,-111.4]);
+  /* the two curtains, and the holy of holies */
+  curtain(-11,7.5,-120.4,16.5,40,m.cosmos,scene,14);curtain(-12.5,6,-122.6,16.5,40,m.cosmos,scene,14);
+  E.colliders.push([-11,7.5,-120.6,-120.2],[-12.5,6,-122.8,-122.4]);
+  {const g=new THREE.DodecahedronGeometry(2.2,1);const p=g.attributes.position;for(let i=0;i<p.count;i++){p.setY(i,p.getY(i)*.18);p.setX(i,p.getX(i)*(1+rnd(-.1,.1)));}g.computeVertexNormals();add(g,m.rock,null,AX,16.55,-132);}
+  {const l=new THREE.PointLight(0xffd8a0,.35,24,2);l.position.set(AX,30,-132);scene.add(l);}
+
+  /* Passover crowds */
+  const crowdG=new THREE.Group();crowdG.visible=false;scene.add(crowdG);
+  {const C=a=>a.map(c=>new THREE.Color(c));const robes=C(['#e8dcc2','#cbb89a','#8a6a48','#5a3e2a','#33416e','#7d2b2b','#a97c3c','#d9cfb8','#6b5b3d','#46546a']),heads=C(['#ece5d3','#d8cdb4','#7a5a3a','#5b3f2a','#f2ece0','#9b7a55']);
+    const pick=a=>a[(Math.random()*a.length)|0],list=[];const lin=new THREE.Color('#f4efe2');
+    const ok=(x,z)=>!(cheb(x,z,{x0:-90,x1:85,z0:-190,z1:172})===0);
+    for(let n=0;n<1600;){const x=rnd(-244,244),z=rnd(-244,244);if(!ok(x,z))continue;if(x>246||x<-246)continue;list.push({x,z,y:0,c:pick(robes),h:pick(heads),yaw:rnd(0,6.3),s:rnd(.9,1.07)});n++;}
+    for(let n=0;n<360;){const x=rnd(-66,61),z=rnd(20,148);if((x<-26||x>21)&&((z>108)||(z<58)))continue;if(Math.hypot(x-AX,z-17)<24)continue;list.push({x,z,y:3,c:pick(robes),h:pick(heads),yaw:Math.atan2(-(x-AX)*.5,-(z-40))+Math.PI,s:rnd(.9,1.07)});n++;}
+    for(let n=0;n<130;){const x=rnd(-66,61),z=rnd(3.5,13.5);if(Math.abs(x-AX)<6&&z>12)continue;list.push({x,z,y:10.5,c:pick(robes),h:pick(heads),yaw:Math.PI+rnd(-.3,.3),s:rnd(.9,1.07)});n++;}
+    for(let n=0;n<70;){const a=rnd(0,6.3),r=rnd(20,34),x=AX+Math.cos(a)*r,z=AZ+Math.sin(a)*r*.9;if(z>2||(z>-29&&z<-13&&x<-16))continue;list.push({x,z,y:10.5,c:lin,h:lin,yaw:Math.atan2(AX-x,AZ-z),s:rnd(.95,1.05)});n++;}
+    E.crowd(list,crowdG);}
+  const btn=document.querySelector('#btnCrowd');btn.addEventListener('click',()=>{crowdG.visible=!crowdG.visible;btn.setAttribute('aria-pressed',crowdG.visible);btn.blur();});
+
+  return{update(dt,t){fl.intensity=(1.6+.4*Math.sin(t*9))*1.4;
+    smoke.forEach(o=>{o.k=(o.k+dt*.05)%1;o.s.position.set(o.x+o.k*20,21+o.k*70,o.z-o.k*8);const sc=4+o.k*22;o.s.scale.set(sc,sc,1);o.s.material.opacity=.5*Math.sin(o.k*Math.PI);});}};
+ }
+});
+}
+</script>
+<script>
+{document.querySelectorAll('.langBtn').forEach(b=>b.addEventListener('click',()=>{const l=b.lang;try{localStorage.setItem('gwu-lang',l);}catch(e){}try{if(parent!==window)parent.postMessage({lang:l},'*');}catch(e){}location.href=b.dataset.href;}));}
+</script>
+</body>
+</html>

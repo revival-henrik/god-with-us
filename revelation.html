@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revelation</title>
+<meta name="claude:search" content="An illustrated guide to the book of Revelation: John on Patmos, the risen Christ among the lampstands, the letters to the seven churches of Asia, the throne and the Lamb, the judgments, the fall of Babylon, and the new Jerusalem with the river and tree of life. A map of the seven churches and a station-by-station reading show how the tabernacle, the temple and the exodus reach their end, and how God's children come home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div id="bar">
+      <button id="home" type="button">⇄ All sites</button>
+      <button id="christ" type="button" aria-pressed="true">Shadow and fulfilment</button>
+    </div>
+    <h1>Revelation</h1>
+    <p class="sub">“Behold, the tabernacle of God is with men, and he will dwell with them” — the end of the story.</p>
+    <div class="intro">
+      <p>Eighteen stations through the last book of the Bible: the vision John received on the island of Patmos, the seven letters to the churches of Asia, and the visions of the throne, the Lamb, the judgments and the new creation. Revelation is full of the tabernacle, the temple and the exodus: lampstands, an altar, incense, plagues, a song by the sea, manna in the wilderness — and at the end, a city with no temple, because God Himself lives there with His children.</p>
+    </div>
+    <div class="two">
+      <section class="road a">
+        <h2>The children come home</h2>
+        <p>The story that began with Adam hiding from God ends with God’s people seeing His face (22:4). The promise made to David’s son, “he shall be my son”, is spoken over everyone who overcomes: “I will be his God, and he shall be my son” (21:7).</p>
+      </section>
+      <section class="road b">
+        <h2>Every shadow fulfilled</h2>
+        <p>Eden’s tree of life, the ark, the cube-shaped most holy place, Ezekiel’s river and the high priest’s jewels all reappear in the new Jerusalem. “I saw no temple therein: for the Lord God Almighty and the Lamb are the temple of it” (21:22).</p>
+      </section>
+    </div>
+  </div>
+  <hr class="rule">
+</header>
+
+<section id="journey">
+  <div class="wrap grid">
+    <div class="left">
+      <div class="map">
+        <svg id="map" viewBox="0 0 640 430" role="img" aria-label="Map of the province of Asia with the island of Patmos and the seven churches of Revelation">
+          <defs><pattern id="hills" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 11 q5 -6 11 0 t11 0" fill="none" stroke="#a8875a" stroke-width="1" opacity=".4"/></pattern></defs>
+          <rect width="640" height="430" fill="#2f5a80"/>
+          <g id="base"></g>
+          <path id="trail" d="" fill="none" stroke="#9b1c30" stroke-width="2" stroke-linejoin="round" opacity=".45"/>
+          <path id="leg" d="" fill="none" stroke="#9b1c30" stroke-width="4" stroke-linecap="round"/>
+          <g id="places"></g>
+        </svg>
+      </div>
+      <p class="cap">The seven churches lie on a circuit of Roman roads, in the order the letters are given. From station 10 on, the visions are not tied to places; they are shown at Patmos, where John saw them.</p>
+      <div class="strip" id="strip" aria-label="The stations by part"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <article class="right" id="station" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:26px">
+    <h2>From Genesis to Revelation</h2>
+    <p class="lead">The last chapters of the Bible answer its first ones. What was lost in Eden, and pictured in the tabernacle, is given back.</p>
+    <div class="vs" id="vs"></div>
+    <div class="close">
+      <p>“And the Spirit and the bride say, Come. And let him that heareth say, Come. And let him that is athirst come. And whosoever will, let him take the water of life freely” (22:17). “He which testifieth these things saith, Surely I come quickly. Amen. Even so, come, Lord Jesus” (22:20).</p>
+    </div>
+    <p class="about">Scripture quotations are from the King James Version. “In the New Testament” marks links Revelation or the rest of the New Testament makes itself; “A Christian reading” marks traditional interpretations, which Christians hold with differing confidence. Christians read Revelation in several ways: as mainly about the first centuries (preterist), as a map of church history (historicist), as mainly about the end of the age (futurist), or as a picture of the struggle in every age (idealist); many combine them, and views of the thousand years in chapter 20 differ too. This page follows the themes most readers share and does not choose between these views. Revelation is usually dated about AD 95, under Domitian; some date it to the 60s.</p>
+  </div>
+</section>
+
+<script>
+{
+const NT='In the New Testament',CR='A Christian reading';
+const L='#c9a874',E='#8a6a43';
+const geo={proj:[25.4,39.7,125,158],shapes:[
+ {fill:L,stroke:E,pts:[[25.9,40.4],[26.1,40.0],[26.07,39.47],[26.6,39.55],[26.95,39.58],[26.85,39.3],[26.7,39.1],[26.9,38.95],[27.0,38.85],[26.85,38.75],[26.75,38.66],[27.0,38.5],[27.15,38.44],[26.95,38.38],[26.7,38.42],[26.55,38.55],[26.48,38.72],[26.35,38.6],[26.3,38.35],[26.3,38.28],[26.5,38.2],[26.65,38.1],[26.9,38.05],[27.25,37.95],[27.25,37.85],[27.2,37.6],[27.4,37.45],[27.3,37.3],[27.5,37.05],[28.0,37.0],[28.3,36.8],[30.8,36.8],[30.8,40.4]]},
+ {fill:L,stroke:E,pts:[[25.85,39.2],[26.15,39.4],[26.4,39.35],[26.6,39.05],[26.3,38.97],[26.0,39.05]]},
+ {fill:L,stroke:E,pts:[[25.9,38.55],[26.15,38.6],[26.15,38.25],[25.95,38.2],[26.05,38.4]]},
+ {fill:L,stroke:E,pts:[[26.6,37.78],[27.05,37.78],[26.95,37.68],[26.6,37.68]]},
+ {fill:L,stroke:E,pts:[[26.0,37.65],[26.35,37.62],[26.3,37.55],[25.95,37.58]]},
+ {fill:L,stroke:E,pts:[[26.95,36.88],[27.35,36.9],[27.3,36.82]]},
+ {fill:L,stroke:E,pts:[[26.5,37.36],[26.62,37.35],[26.58,37.27],[26.52,37.29]]},
+ {fill:'url(#hills)',pts:[[27.3,39.6],[30.8,39.6],[30.8,36.8],[28.3,36.8],[28.0,37.0],[27.5,37.05],[27.4,37.45],[27.25,37.85],[27.3,38.0],[27.3,38.6],[27.2,39.0],[27.3,39.6]]},
+ {open:1,stroke:'#3a6d93',w:2.5,pts:[[26.85,38.62],[27.4,38.6],[27.9,38.55],[28.4,38.6],[28.9,38.75],[29.5,38.7]]},
+ {open:1,stroke:'#3a6d93',w:2.5,pts:[[27.3,37.5],[27.7,37.65],[28.3,37.85],[28.9,37.9],[29.5,38.0],[30.3,38.2]]},
+ {open:1,stroke:'#3a6d93',w:2,pts:[[27.0,39.0],[27.5,39.1],[28.0,39.15]]}
+],labels:[
+ {t:'ASIA',at:[29.6,39.25],fs:18,ls:3},{t:'Aegean Sea',at:[25.8,37.95],fs:14,c:'#cfe0ee'},
+ {t:'Lesbos',at:[26.2,39.18],fs:11},{t:'Chios',at:[25.7,38.42],fs:11,c:'#cfe0ee'},{t:'Samos',at:[26.82,37.6],fs:11,c:'#cfe0ee'},
+ {t:'Hermus',at:[28.2,38.68],fs:11,c:'#2f5a80'},{t:'Maeander',at:[28.0,37.67],fs:11,c:'#2f5a80'},
+ {t:'Hierapolis (hot springs)',at:[29.35,38.02],fs:11},{t:'Colossae (cold water)',at:[29.55,37.67],fs:11}
+]};
+const PL=[
+ {n:'Patmos',lon:26.55,lat:37.32,lx:-10,ly:4,a:'end'},
+ {n:'Ephesus',lon:27.34,lat:37.94,lx:10,ly:4},
+ {n:'Smyrna',lon:27.14,lat:38.42,lx:10,ly:16},
+ {n:'Pergamos',lon:27.18,lat:39.12,lx:10,ly:-6},
+ {n:'Thyatira',lon:27.84,lat:38.92,lx:10,ly:4},
+ {n:'Sardis',lon:28.04,lat:38.49,lx:10,ly:-6},
+ {n:'Philadelphia',lon:28.52,lat:38.35,lx:10,ly:16},
+ {n:'Laodicea',lon:29.11,lat:37.84,lx:-10,ly:16,a:'end'}
+];
+const S=[
+{t:'John on Patmos',p:0,w:'About AD 95',f:'Revelation 1:1–11',
+ h:['“The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass” (1:1). John was on the island of Patmos “for the word of God, and for the testimony of Jesus Christ” (1:9) — exiled, early tradition says, under the emperor Domitian.','“I was in the Spirit on the Lord’s day, and heard behind me a great voice, as of a trumpet” telling him to write to the seven churches in Asia (1:10–11).'],
+ son:'Revelation opens with a song to the Son: “Unto him that loved us, and washed us from our sins in his own blood, and hath made us kings and priests unto God and his Father” (1:5–6).',
+ x:[[NT,'“Kings and priests” is Sinai’s promise to Israel, “a kingdom of priests” (Exodus 19:6), now given to everyone Christ has washed.'],[NT,'Ephesians 2:14 said the wall had come down; Hebrews said the temple was “ready to vanish away” (8:13). By now the temple in Jerusalem had been gone for some twenty-five years.']]},
+{t:'Among the lampstands',p:0,w:'The first vision',f:'Revelation 1:12–20',
+ h:['John turned and saw seven golden lampstands, “and in the midst of the seven candlesticks one like unto the Son of man, clothed with a garment down to the foot, and girt about the paps with a golden girdle” (1:13). His eyes were like fire, His voice like many waters, His face like the sun.','John fell at His feet as dead. “And he laid his right hand upon me, saying unto me, Fear not; I am the first and the last: I am he that liveth, and was dead; and, behold, I am alive for evermore” (1:17–18).'],
+ son:'The first words of the glorified Christ are the words God spoke to Abram and Moses said at the Red Sea: “Fear not.”',
+ x:[[NT,'“The seven candlesticks which thou sawest are the seven churches” (1:20). The lampstand of the holy place is now the church, and Christ walks among them as the priest who tended the lamps.'],[CR,'The long robe and golden girdle are the dress of the high priest (Exodus 28:4). “One like unto the Son of man” comes from Daniel 7:13.']],
+ go:[['tabernacle','See the lampstand in the tabernacle']]},
+{t:'Ephesus: your first love',p:1,w:'Letter 1',f:'Revelation 2:1–7',
+ h:['To the church in Ephesus, the One “who walketh in the midst of the seven golden candlesticks” said: “I know thy works, and thy labour, and thy patience” (2:1–2). They had tested false apostles and not grown weary.','“Nevertheless I have somewhat against thee, because thou hast left thy first love” (2:4). If they did not repent, He would “remove thy candlestick out of his place” (2:5).'],
+ son:'Hard work without love is how a servant lives, not a child. Christ calls them back to love before labour.',
+ x:[[NT,'“To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of God” (2:7). The tree guarded by cherubim at the east of Eden (Genesis 3:24) is open again.']],
+ go:[['acts','Ephesus in Acts']]},
+{t:'Smyrna: faithful unto death',p:2,w:'Letter 2',f:'Revelation 2:8–11',
+ h:['To Smyrna, from the One “which was dead, and is alive” (2:8): “I know thy works, and tribulation, and poverty, (but thou art rich)” (2:9). There is no rebuke in this letter.','“Fear none of those things which thou shalt suffer … be thou faithful unto death, and I will give thee a crown of life” (2:10). Smyrna’s bishop Polycarp was burned there about sixty years later.'],
+ son:'“Fear none of those things.” The slave mind feared hunger, thirst and enemies. Christ’s children may face real suffering without that fear, because death has already been beaten.',
+ x:[[NT,'“He that overcometh shall not be hurt of the second death” (2:11).']]},
+{t:'Pergamos: hidden manna',p:3,w:'Letter 3',f:'Revelation 2:12–17',
+ h:['Pergamos was a centre of emperor worship with a famous altar of Zeus; Christ says they live “where Satan’s seat is” (2:13). They had held fast even when Antipas was killed.','But some held “the doctrine of Balaam, who taught Balac to cast a stumblingblock before the children of Israel” (2:14) — the wilderness story of Numbers 22–25, when Israel was led into idolatry.'],
+ son:'“To him that overcometh will I give to eat of the hidden manna, and will give him a white stone, and in the stone a new name written” (2:17). Food from the Father’s hand and a new name, like Jacob becoming Israel.',
+ x:[[NT,'A golden pot of manna was kept in the ark (Exodus 16:33; Hebrews 9:4). The bread that fed God’s children in the wilderness is promised again, hidden with Christ.']],
+ go:[['wilderness','The manna in the wilderness']]},
+{t:'Thyatira: the Son of God',p:4,w:'Letter 4',f:'Revelation 2:18–29',
+ h:['This letter alone is from “the Son of God, who hath his eyes like unto a flame of fire” (2:18). He praised their love, service and faith, and their works that were growing.','But they tolerated a false prophetess He calls “that woman Jezebel” (2:20), after the queen who fought Elijah.'],
+ son:'To the one who overcomes: “will I give power over the nations: and he shall rule them with a rod of iron … even as I received of my Father. And I will give him the morning star” (2:26–28). The Son shares with His brothers and sisters what His Father gave Him.',
+ x:[[NT,'“Rule them with a rod of iron” is from Psalm 2, the psalm of the Son: “Thou art my Son; this day have I begotten thee” (Psalm 2:7–9). Jesus is “the bright and morning star” (22:16).']]},
+{t:'Sardis: wake up',p:5,w:'Letter 5',f:'Revelation 3:1–6',
+ h:['“I know thy works, that thou hast a name that thou livest, and art dead. Be watchful” (3:1–2). “If therefore thou shalt not watch, I will come on thee as a thief” (3:3). Sardis’s citadel had twice fallen by surprise to enemies who climbed it while the guards slept.','“Thou hast a few names even in Sardis which have not defiled their garments; and they shall walk with me in white: for they are worthy” (3:4).'],
+ son:'“I will not blot out his name out of the book of life, but I will confess his name before my Father, and before his angels” (3:5). The Son speaks His people’s names to the Father.',
+ x:[[CR,'At the golden calf Moses asked to be blotted out of God’s book in the people’s place (Exodus 32:32). Christ promises that no one who overcomes will be blotted out, because He has already stood in their place.']]},
+{t:'Philadelphia: a pillar in the temple',p:6,w:'Letter 6',f:'Revelation 3:7–13',
+ h:['From “he that hath the key of David, he that openeth, and no man shutteth” (3:7): “I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word” (3:8). There is no rebuke in this letter either.','“Him that overcometh will I make a pillar in the temple of my God, and he shall go no more out: and I will write upon him the name of my God, and the name of the city of my God, which is new Jerusalem” (3:12).'],
+ son:'“He shall go no more out.” Jesus once said, “the servant abideth not in the house for ever: but the Son abideth ever” (John 8:35). The overcomer lives in the Father’s house as a child, for good.',
+ x:[[NT,'“The key of the house of David” is from Isaiah 22:22.'],[CR,'Solomon set up two bronze pillars, Jachin and Boaz, at the porch of the temple (1 Kings 7:21). Now living people are the pillars of God’s temple.']],
+ go:[['temple','See Jachin and Boaz']]},
+{t:'Laodicea: I stand at the door',p:7,w:'Letter 7',f:'Revelation 3:14–22',
+ h:['“I know thy works, that thou art neither cold nor hot … So then because thou art lukewarm … I will spue thee out of my mouth” (3:15–16). Laodicea’s water was piped in and arrived lukewarm; nearby Hierapolis had hot springs and Colossae cold water.','“Because thou sayest, I am rich, and increased with goods, and have need of nothing; and knowest not that thou art wretched, and miserable, and poor, and blind, and naked” (3:17).'],
+ son:'“As many as I love, I rebuke and chasten” (3:19) — the Father’s discipline of His children. “Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me” (3:20). And: “To him that overcometh will I grant to sit with me in my throne, even as I also overcame, and am set down with my Father in his throne” (3:21).',
+ x:[[NT,'“Whom the Lord loveth he chasteneth … God dealeth with you as with sons” (Hebrews 12:6–7), quoting Proverbs 3:12, as Revelation 3:19 does.'],[CR,'The meal through the opened door recalls the elders who “did eat and drink” with God at Sinai (Exodus 24:11), and the Lord’s Supper.']]},
+{t:'The throne in heaven',p:0,w:'Revelation 4',f:'Revelation 4',
+ h:['“After this I looked, and, behold, a door was opened in heaven: and the first voice … said, Come up hither” (4:1). John saw a throne, with a rainbow round it “like unto an emerald” (4:3), twenty-four elders, and “seven lamps of fire burning before the throne” (4:5).','“Before the throne there was a sea of glass like unto crystal” (4:6), and four living creatures saying day and night, “Holy, holy, holy, Lord God Almighty, which was, and is, and is to come” (4:8).'],
+ son:'At Sinai the people stood afar off. Here the door is open, and the voice says, “Come up hither.”',
+ x:[[NT,'The tabernacle was made after “the pattern” shown to Moses, “the example and shadow of heavenly things” (Hebrews 8:5). Here is the throne room it copied: lamps, an altar, incense, cherub-like creatures.'],[CR,'The sea of glass recalls the bronze laver and Solomon’s molten sea; the rainbow recalls God’s covenant with Noah (Genesis 9:13); the living creatures recall Ezekiel’s vision (Ezekiel 1).']]},
+{t:'The Lamb and the scroll',p:0,w:'Revelation 5',f:'Revelation 5',
+ h:['In God’s right hand was a scroll sealed with seven seals, and no one was found worthy to open it. John wept. An elder said, “Weep not: behold, the Lion of the tribe of Juda, the Root of David, hath prevailed to open the book” (5:5).','“And I beheld, and, lo, in the midst of the throne … stood a Lamb as it had been slain” (5:6). The elders held “golden vials full of odours, which are the prayers of saints” (5:8), and sang a new song.'],
+ son:'“Thou wast slain, and hast redeemed us to God by thy blood out of every kindred, and tongue, and people, and nation; and hast made us unto our God kings and priests” (5:9–10). A family from every nation.',
+ x:[[NT,'The Lion of Judah is Jacob’s blessing on Judah (Genesis 49:9–10); the Root of David is Isaiah’s promise (Isaiah 11:1, 10). The Lion turns out to be a Lamb — the Passover lamb, the lamb Abraham was promised on Moriah.'],[NT,'The incense of the holy place is the prayers of God’s people (5:8; 8:3–4).']]},
+{t:'Seals, trumpets and bowls',p:0,w:'Revelation 6–16',f:'Revelation 6–9; 15–16',
+ h:['As the seals are opened, four horsemen ride out, and the souls of martyrs cry from under the altar (6:9–10). Seven trumpets and seven bowls of wrath follow: water turned to blood, hail and fire, darkness, locusts, sores and frogs.','Between the judgments John sees “a great multitude, which no man could number, of all nations” before the throne (7:9).'],
+ son:'Of that multitude: “They shall hunger no more, neither thirst any more … For the Lamb which is in the midst of the throne shall feed them, and shall lead them unto living fountains of waters: and God shall wipe away all tears from their eyes” (7:16–17). The wilderness hunger and thirst are over for good.',
+ x:[[NT,'The plagues are those of Egypt (Exodus 7–10). Beside a sea of glass the victors sing “the song of Moses the servant of God, and the song of the Lamb” (15:3) — the Red Sea song, sung again at the final exodus.'],[CR,'The souls “under the altar” (6:9) recall the blood of sacrifices poured out at the base of the bronze altar (Leviticus 4:7). Readers differ widely on how these judgments relate to history.']],
+ go:[['genesis','The plagues of Egypt']]},
+{t:'The woman and the dragon',p:0,w:'Revelation 12',f:'Revelation 12',
+ h:['“There appeared a great wonder in heaven; a woman clothed with the sun, and the moon under her feet, and upon her head a crown of twelve stars” (12:1). A great red dragon waited to devour her child, but “her child was caught up unto God, and to his throne” (12:5).','The woman fled “into the wilderness, where she hath a place prepared of God, that they should feed her there” (12:6). “To the woman were given two wings of a great eagle, that she might fly into the wilderness” (12:14).'],
+ son:'God’s people are carried “on eagles’ wings” and fed in the wilderness, as at Sinai (Exodus 19:4). “They overcame him by the blood of the Lamb, and by the word of their testimony” (12:11).',
+ x:[[NT,'The dragon is “that old serpent, called the Devil, and Satan” (12:9) — the serpent of Eden. The woman’s son is the promised seed of Genesis 3:15.'],[CR,'The sun, moon and twelve stars echo Joseph’s dream (Genesis 37:9). The woman is read as Israel, the people of God, or Mary; many see all three.']]},
+{t:'Babylon is fallen',p:0,w:'Revelation 17–18',f:'Revelation 17–18',
+ h:['John saw a great city, Babylon, pictured as a woman “drunken with the blood of the saints” (17:6), seated on seven mountains (17:9) — read by many as Rome. Then: “Babylon the great is fallen, is fallen” (18:2).','Merchants mourn the loss of her trade, a long list of luxuries ending with “slaves, and souls of men” (18:13).'],
+ son:'“Come out of her, my people, that ye be not partakers of her sins” (18:4). It is the old call, “Let my people go”, now to every Christian living under a power that trades in human souls.',
+ x:[[CR,'Babel, Egypt and Babylon — the builders of brick towers, the slave-masters, and the destroyers of the temple — are gathered into one picture and judged. The exodus is complete.']]},
+{t:'The marriage supper of the Lamb',p:0,w:'Revelation 19',f:'Revelation 19',
+ h:['“Alleluia: for the Lord God omnipotent reigneth. Let us be glad and rejoice, and give honour to him: for the marriage of the Lamb is come, and his wife hath made herself ready” (19:6–7). “Blessed are they which are called unto the marriage supper of the Lamb” (19:9).','Heaven opened, and a rider on a white horse came out, “called Faithful and True … and his name is called The Word of God” (19:11, 13), with “KING OF KINGS, AND LORD OF LORDS” written on His robe (19:16).'],
+ son:'The story of slaves becoming sons ends in a wedding feast: the closest of all family bonds.',
+ x:[[NT,'“In the beginning was the Word” (John 1:1). The Word who tabernacled among us comes as King.'],[CR,'Jesus’ first sign was at a wedding in Cana, keeping the best wine until last (John 2:10). Here is the last wedding.']]},
+{t:'All things new',p:0,w:'Revelation 21:1–8',f:'Revelation 21:1–8',
+ h:['“And I saw a new heaven and a new earth … And I John saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband” (21:1–2).','“And I heard a great voice out of heaven saying, Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God. And God shall wipe away all tears from their eyes; and there shall be no more death” (21:3–4). “Behold, I make all things new” (21:5).'],
+ son:'“I will give unto him that is athirst of the fountain of the water of life freely. He that overcometh shall inherit all things; and I will be his God, and he shall be my son” (21:6–7). God said “Israel is my son” to Pharaoh, and “he shall be my son” to David. Now He says it to everyone who overcomes. The second exodus is finished: no slaves remain, only children.',
+ x:[[CR,'“I will set my tabernacle among you … And I will walk among you, and will be your God, and ye shall be my people” (Leviticus 26:11–12). What the tabernacle in the wilderness promised is now the whole creation.']],
+ go:[['tabernacle','The tabernacle that pictured this']]},
+{t:'The new Jerusalem',p:0,w:'Revelation 21:9–27',f:'Revelation 21:9–27',
+ h:['The city had “the glory of God” (21:11), twelve gates named for the twelve tribes of Israel and twelve foundations with the names of the twelve apostles (21:12–14). “The length and the breadth and the height of it are equal” (21:16). Its foundations were adorned with twelve precious stones (21:19–20).','“And I saw no temple therein: for the Lord God Almighty and the Lamb are the temple of it. And the city had no need of the sun, neither of the moon, to shine in it: for the glory of God did lighten it, and the Lamb is the light thereof” (21:22–23). Its gates are never shut (21:25).'],
+ son:'The most holy place, once entered by one man once a year, has become a whole city where all God’s children live.',
+ x:[[CR,'The most holy place in Solomon’s temple was a cube, twenty cubits each way (1 Kings 6:20). The new Jerusalem is a cube too: the whole city is the holy of holies, with no veil.'],[CR,'The twelve stones recall the twelve stones of the high priest’s breastplate, engraved with the names of the tribes (Exodus 28:17–21): the people the priest carried on his heart now live in the city.']],
+ go:[['temple','See the most holy place in Solomon’s temple']]},
+{t:'The river and the tree of life',p:0,w:'Revelation 22',f:'Revelation 22',
+ h:['“He shewed me a pure river of water of life, clear as crystal, proceeding out of the throne of God and of the Lamb” (22:1). On either side of the river was the tree of life, bearing twelve kinds of fruit, “and the leaves of the tree were for the healing of the nations” (22:2).','“And there shall be no more curse … And they shall see his face; and his name shall be in their foreheads” (22:3–4).'],
+ son:'Adam hid from God’s face. Moses was told, “there shall no man see me, and live” (Exodus 33:20). At the end, God’s children see His face.',
+ x:[[CR,'Ezekiel saw a river flowing from the temple, with trees on both banks whose leaves were for healing (Ezekiel 47:1–12). John sees it flowing from the throne of God and of the Lamb.'],[CR,'The high priest wore “HOLINESS TO THE LORD” on his forehead (Exodus 28:36–38). Now every one of God’s servants bears His name on their foreheads.'],[NT,'“Blessed are they that do his commandments, that they may have right to the tree of life, and may enter in through the gates into the city” (22:14). The way back to Eden is open.']],
+ go:[['ezekiel','See the river in Ezekiel’s temple']]}
+];
+const G=[['Patmos',0,1],['Seven churches',2,8],['Throne and Lamb',9,10],['Judgment',11,14],['All things new',15,17]];
+const V=[
+ ['Paradise','The tree of life, guarded by cherubim','Genesis 2:9; 3:24','The tree of life, open to all','Revelation 22:2, 14'],
+ ['The river','A river went out of Eden','Genesis 2:10','A river from the throne of God and the Lamb','Revelation 22:1'],
+ ['The serpent','The serpent deceives','Genesis 3:1–5','“That old serpent” cast down','Revelation 12:9; 20:2'],
+ ['The curse','“Cursed is the ground for thy sake”','Genesis 3:17','“There shall be no more curse”','Revelation 22:3'],
+ ['God’s face','Adam and Eve hide from His presence','Genesis 3:8','“They shall see his face”','Revelation 22:4'],
+ ['Babel','A tower of brick to make a name','Genesis 11:4','“Babylon the great is fallen”','Revelation 18:2'],
+ ['The lamb','“God will provide himself a lamb”','Genesis 22:8','The Lamb in the midst of the throne','Revelation 5:6'],
+ ['The sea','The song of Moses at the Red Sea','Exodus 15','The song of Moses and of the Lamb','Revelation 15:3'],
+ ['The dwelling','“Let them make me a sanctuary; that I may dwell among them”','Exodus 25:8','“The tabernacle of God is with men”','Revelation 21:3'],
+ ['The son','“Israel is my son, even my firstborn”','Exodus 4:22','“I will be his God, and he shall be my son”','Revelation 21:7']
+];
+window.STORY={S,PL,G,V,geo,VH:['In the beginning','At the end'],sonTitle:'The Father and His children',xTitle:'Shadow and fulfilment'};
+}
+</script>
+<script src="i18n.js"></script>
+<script src="revelation.sv.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

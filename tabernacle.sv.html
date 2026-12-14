@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabernaklet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: reverent and unhurried, a guide speaking quietly beside you in the wilderness
+   IDEA: a field guidebook carried through the court of the tent of meeting
+   PICTURE: the tabernacle itself, full screen, walkable, by day or by night
+   COLOUR and TYPE: goat-hair brown panels, linen-white text, blue, purple and scarlet accents; Cormorant Garamond + EB Garamond
+   LAYOUT: scene edge to edge; card bottom-left, plan top-right, tour bar bottom-right */
+:root{color-scheme:dark;--panel:rgba(38,30,24,.88);--ink:#f3ead6;--mute:#cdbb98;--gold:#d8b25a;--crim:#a3192d;--blue:#22408e;--purple:#5b2a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#1c1610;color:var(--ink);font:16px/1.55 'EB Garamond',Georgia,serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+body.locked #c{cursor:none}
+.panel{background:var(--panel);border:1px solid rgba(216,178,90,.38);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ui{display:none}body.started .ui{display:block}body.started #tour.ui{display:flex}
+#top{position:fixed;left:16px;top:14px;padding:7px 14px;max-width:calc(100vw - 200px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top b{font:700 20px/1.2 'Cormorant Garamond',serif;color:#f8efd9}
+#loc{color:var(--mute);font-size:15px;margin-left:8px}
+#mapw{position:fixed;right:16px;top:14px;padding:8px}
+#map{display:block;width:200px;height:97px}
+#mapw small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+#tools{position:fixed;right:16px;top:143px;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)}body.started #tools.ui{display:flex}
+#tools button{min-height:40px;font-size:15px;padding:0 12px;background:var(--panel)}#tools button:hover{background:#4a3b2e}
+#tools button[aria-pressed=true]{background:var(--crim);border-color:#c9475a}
+#card{position:fixed;left:16px;bottom:16px;width:min(430px,calc(100vw - 32px));max-height:min(54vh,480px);overflow:auto;padding:16px 20px 14px;transition:opacity .35s,transform .35s}
+#card.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+#card .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+#card h2{font:600 30px/1.05 'Cormorant Garamond',serif;margin:2px 0 4px;color:#f8efd9;text-wrap:balance}
+.refs{color:var(--gold);font-style:italic;margin:0 0 10px;font-size:15px}
+#card p{margin:0 0 10px}
+#card .note{font-size:14px;color:var(--mute);border-top:1px solid rgba(216,178,90,.3);padding-top:8px}
+#card.collapsed .body{display:none}#card.collapsed .refs{margin:0}
+#tog{min-height:36px;padding:0 10px;font-size:14px;flex:none}
+#tour{position:fixed;right:16px;bottom:16px;gap:6px;padding:6px;align-items:center}
+#seq{position:fixed;right:16px;bottom:16px;gap:6px;padding:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px);display:none}
+body.started.raising #seq{display:flex}body.raising #tour.ui{display:none}
+#seq select{max-width:250px}#splay{min-width:48px}
+#follow[aria-pressed=false]{color:var(--mute)}
+button,select{font:inherit;color:var(--ink);background:rgba(255,240,210,.08);border:1px solid rgba(216,178,90,.45);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover,select:hover{background:rgba(255,240,210,.16)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+select{max-width:230px;font-size:16px}option{background:#2a2119;color:var(--ink)}
+.primary{background:var(--crim);border-color:#c9475a}.primary:hover{background:#b8243b}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,240,210,.85);box-shadow:0 0 3px #000;display:none;pointer-events:none}
+body.locked #cross{display:block}
+#joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;background:rgba(38,30,24,.5);border:1px solid rgba(216,178,90,.55);display:none;touch-action:none}
+body.touch.started #joy{display:block}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(216,178,90,.8);pointer-events:none}
+.veil{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,rgba(28,22,16,.5),rgba(20,15,10,.9));overflow:auto}
+.veil[hidden]{display:none}
+.box{max-width:650px;width:100%;padding:28px clamp(20px,4vw,40px)}
+.box h1{font:700 clamp(40px,7vw,56px)/1.02 'Cormorant Garamond',serif;margin:0 0 6px;color:#f8efd9;text-wrap:balance}
+.box .sub{font-style:italic;color:var(--gold);font-size:18px;margin:0 0 16px}
+.box p{margin:0 0 12px}
+.rule{height:3px;border:0;margin:16px 0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--crim),transparent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.keys{font-size:15px;color:var(--mute)}
+kbd{font:500 14px 'EB Garamond',serif;border:1px solid rgba(216,178,90,.5);border-radius:4px;padding:0 5px;color:var(--ink)}
+#help ul{padding-left:20px;margin:0 0 12px}
+@media(max-width:1060px){body.raising #card{bottom:84px}}
+#swap{min-height:32px;padding:0 10px;font-size:14px;margin-left:10px;vertical-align:2px}
+@media(max-width:600px){
+  #swap{display:block;margin:4px 0 2px}
+  #map{width:132px;height:64px}#mapw small{display:none}
+  #top{max-width:calc(100vw - 186px);padding:6px 10px}#top b{font-size:17px}#loc{display:block;margin:0;font-size:14px}
+  #tools{top:96px;left:12px;right:12px}#tools button{min-height:38px;font-size:14px;padding:0 9px}
+  #card{bottom:76px;max-height:40vh;padding:12px 14px}#card h2{font-size:24px}
+  body.raising #card{bottom:128px}
+  #tour,#seq{left:12px;right:12px;bottom:12px}#tour select,#seq select{flex:1;max-width:none}
+  body.touch #joy{bottom:auto;top:50%;left:18px;width:110px;height:110px}
+}
+@media(max-height:520px){#card{max-height:44vh}#joy{width:100px;height:100px}}
+@media(prefers-reduced-motion:reduce){#card{transition:none}}
+.christ{margin-top:12px;padding:12px 14px;border-left:3px solid var(--crim);background:rgba(155,28,48,.16);border-radius:0 8px 8px 0}
+.christ h3{font:600 21px/1.1 'Cormorant Garamond',serif;margin:0 0 8px;color:#f8ecd0}
+.christ p{margin:0 0 9px!important;font-size:15.5px}.christ p:last-child{margin:0!important}
+.christ .tag{display:block;font-size:13px;color:var(--gold);font-style:italic}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D-vy av tabernaklet"></canvas>
+<div id="cross"></div>
+
+<div id="top" class="panel ui"><b>Tabernaklet</b><button id="swap" type="button">⇄ Alla sidor</button><span id="loc">Förgården</span></div>
+<div id="mapw" class="panel ui"><canvas id="map" aria-label="Karta över förgården"></canvas><small>Norr ↑ · Öster (port) →</small></div>
+<div id="tools" class="ui">
+  <button id="btnSeq" type="button" aria-pressed="false">Resningen av tabernaklet</button>
+  <button id="btnCov" type="button">Täcken: alla fyra</button>
+  <button id="btnNight" type="button" aria-pressed="false">Natt</button>
+  <button id="btnChrist" type="button" aria-pressed="true">Pekar på Kristus</button><button class="langBtn" type="button" data-href="tabernacle.html" lang="en">English</button><button id="btnHelp" type="button">Kontroller</button>
+</div>
+
+<div id="card" class="panel hide ui" aria-live="polite">
+  <div class="head"><h2 id="ct"></h2><button id="tog" type="button">Mindre</button></div>
+  <p class="refs" id="cr"></p>
+  <div class="body" id="cb"></div>
+</div>
+
+<div id="tour" class="panel ui">
+  <button id="prev" type="button" aria-label="Föregående stopp">‹</button>
+  <select id="sel" aria-label="Stopp på den guidade rundturen"></select>
+  <button id="next" type="button" aria-label="Nästa stopp">›</button>
+</div>
+
+<div id="seq" class="panel">
+  <button id="sprev" type="button" aria-label="Föregående steg">‹</button>
+  <button id="splay" type="button" aria-label="Paus">❚❚</button>
+  <select id="ssel" aria-label="Steg i 2 Mos 40"></select>
+  <button id="snext" type="button" aria-label="Nästa steg">›</button>
+  <button id="follow" type="button" aria-pressed="true">Kameran följer</button>
+</div>
+
+<div id="joy" aria-hidden="true"><div id="knob"></div></div>
+
+<div id="intro" class="veil">
+  <div class="box panel">
+    <h1>Tabernaklet</h1>
+    <p class="sub">Uppenbarelsetältet i öknen</p>
+    <p>Gå in i förgården från öster, förbi kopparaltaret och tvättfatet, genom den vävda dörren in i det guldklädda heliga, och se bortom förlåten in mot arken och nådastolen mellan keruberna.</p>
+    <p>Måtten kommer från 2 Mos 25–30 och 35–40. En aln räknas som omkring 45 cm. Där Andra Mosebok inte säger något följer modellen vanliga rekonstruktioner, och korten säger till.</p>
+    <hr class="rule">
+    <div class="row">
+      <button id="goTour" class="primary" type="button">Börja den guidade rundturen</button>
+      <button id="goFree" type="button">Gå fritt</button>
+      <button id="goHome" type="button">Tillbaka till valet</button>
+      <button id="goSeq" type="button">Se det resas</button>
+      <button class="langBtn" type="button" data-href="tabernacle.html" lang="en">English</button>
+    </div>
+    <p class="keys" id="introKeys"><kbd>W A S D</kbd> gå · <kbd>Shift</kbd> gå fortare · klicka i bilden och rör sedan musen för att se dig omkring · <kbd>N</kbd> / <kbd>B</kbd> nästa eller föregående stopp</p>
+  </div>
+</div>
+
+<div id="help" class="veil" hidden>
+  <div class="box panel">
+    <h1 style="font-size:40px">Så går du</h1>
+    <ul>
+      <li><kbd>W</kbd> <kbd>S</kbd> eller <kbd>↑</kbd> <kbd>↓</kbd> går framåt och bakåt, <kbd>A</kbd> <kbd>D</kbd> åt sidan, <kbd>←</kbd> <kbd>→</kbd> vänder.</li>
+      <li>Klicka i bilden för att se dig omkring med musen; tryck <kbd>Esc</kbd> för att få tillbaka markören. Du kan också dra för att se dig omkring.</li>
+      <li>På mobil eller surfplatta går du med den runda styrplattan och drar var som helst annars för att se dig omkring.</li>
+      <li>Rundturens fält hoppar mellan stoppen. Ett kort visas när du kommer nära något som texten beskriver.</li>
+      <li><b>Täcken</b> lyfter bort tältets yttre lager, och sedan linnet också, så att de förgyllda bräderna syns. <b>Natt</b> visar eldstoden.</li>
+      <li><b>Resningen av tabernaklet</b> följer 2 Mos 40 steg för steg. När du går eller ser dig omkring kan du röra dig fritt; tryck ”Kameran följer” för att bli guidad igen. <kbd>P</kbd> pausar.</li>
+          <li><b>Pekar på Kristus</b> lägger till på varje kort hur kristna läser platsen som en bild av Jesus. ”I Nya testamentet” markerar kopplingar som Nya testamentet självt gör; ”En kristen läsning” markerar traditionella tolkningar som kristna håller för olika säkra. Judisk tradition läser texterna på andra sätt. Knappen slår på eller av avsnittet.</li>
+    </ul>
+    <hr class="rule">
+    <p><b>Om rekonstruktionen.</b> Förgården (100 × 50 alnar), tältets bräder (10 alnar höga, 1½ breda) och inredningens mått anges i Andra Mosebok. Rummens mått inne i tältet (ett heligt på 20 alnar och en kub på 10 alnar bakom förlåten) är den vanliga tolkningen av kapitel 26. Tvättfatets form, avståndet mellan förgårdens stolpar, lägret runt förgården och det yttre täckets färg anges inte och är rekonstruktioner här.</p>
+    <div class="row"><button id="closeHelp" class="primary" type="button">Tillbaka till tabernaklet</button></div>
+  </div>
+</div>
+
+<div id="nogl" class="veil" hidden><div class="box panel"><h1 style="font-size:36px">3D är inte tillgängligt här</h1><p>Den här rundturen kräver WebGL. Försök öppna den i en uppdaterad webbläsare på dator eller mobil.</p><button id="noglHome" type="button">Tillbaka till valet</button></div></div>
+<script>document.getElementById('noglHome').addEventListener('click',()=>{try{if(window.parent!==window){window.parent.postMessage({site:'home'},'*');return;}}catch(e){}location.href='index.html#home';});</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+if(typeof THREE==='undefined'){ $('#nogl').hidden=false; $('#intro').hidden=true; throw new Error('three missing'); }
+const canvas=$('#c');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true}); }catch(e){ $('#nogl').hidden=false; $('#intro').hidden=true; throw e; }
+const isTouch=matchMedia('(pointer:coarse)').matches;
+if(isTouch){document.body.classList.add('touch');$('#introKeys').textContent="Använd den runda styrplattan för att gå och dra var som helst för att se dig omkring.";}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=.95;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xe6d8bd,420,1500);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,2200);
+camera.rotation.order='YXZ';
+
+/* ---------- textures ---------- */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function tex(w,h,draw,srgb=true){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAniso;return t;}
+function speck(g,w,h,n,cols){for(let i=0;i<n;i++){g.fillStyle=cols[i%cols.length];g.globalAlpha=rnd(.03,.12);const s=rnd(1,3);g.fillRect(rnd(0,w),rnd(0,h),s,s);}g.globalAlpha=1;}
+const sandTex=tex(512,512,(g,w,h)=>{g.fillStyle='#d4b585';g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle=`rgba(${rnd(150,230)|0},${rnd(120,190)|0},${rnd(80,130)|0},.18)`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(3,26),0,7);g.fill();}
+  g.strokeStyle='rgba(120,90,50,.12)';g.lineWidth=2;for(let y=0;y<h;y+=18){g.beginPath();g.moveTo(0,y);for(let x=0;x<=w;x+=16)g.lineTo(x,y+Math.sin(x*Math.PI*2/128+y)*4);g.stroke();}speck(g,w,h,16000,['#7d6440','#fff6e0']);});
+const linenTex=tex(256,256,(g,w,h)=>{g.fillStyle='#f2ede1';g.fillRect(0,0,w,h);for(let i=0;i<w;i+=2){g.fillStyle=`rgba(150,140,120,${rnd(.03,.09)})`;g.fillRect(i,0,1,h);g.fillRect(0,i,w,1);}speck(g,w,h,3000,['#bdb39c','#ffffff']);});
+const embTex=tex(512,512,(g,w,h)=>{g.fillStyle='#efe9dc';g.fillRect(0,0,w,h);const cols=['#22408e','#5b2a7a','#a3192d'];for(let i=0;i<8;i++){g.fillStyle=cols[i%3];g.fillRect(i*64+6,0,40,h);}
+  g.strokeStyle='rgba(240,225,190,.85)';g.lineWidth=3;for(let i=0;i<8;i++){const x=i*64+26;for(let y=16;y<h;y+=64){g.beginPath();g.moveTo(x,y);g.lineTo(x+13,y+16);g.lineTo(x,y+32);g.lineTo(x-13,y+16);g.closePath();g.stroke();}}
+  g.fillStyle='rgba(240,225,190,.9)';for(let i=0;i<8;i++)for(let y=56;y<h;y+=64){g.beginPath();g.arc(i*64+26,y,3,0,7);g.fill();}g.fillStyle='rgba(255,255,255,.06)';for(let y=0;y<h;y+=3)g.fillRect(0,y,w,1);});
+const cherubTex=tex(512,512,(g,w,h)=>{const cols=['#1f3c8c','#5b2a7a','#9b1c30'];for(let i=0;i<24;i++){g.fillStyle=cols[i%3];g.fillRect(i*w/24,0,w/24+1,h);}g.fillStyle='rgba(240,228,200,.16)';for(let y=0;y<h;y+=4)g.fillRect(0,y,w,1);
+  g.fillStyle='rgba(238,214,150,.85)';for(let y=96;y<h;y+=256)for(let x=64;x<w;x+=128){g.beginPath();g.arc(x,y,10,0,7);g.fill();g.beginPath();g.moveTo(x-9,y+12);g.lineTo(x+9,y+12);g.lineTo(x+16,y+72);g.lineTo(x-16,y+72);g.fill();for(const s of [-1,1]){g.beginPath();g.moveTo(x+s*7,y+16);g.quadraticCurveTo(x+s*58,y-24,x+s*54,y-42);g.quadraticCurveTo(x+s*34,y+12,x+s*7,y+36);g.fill();}}});
+const goatTex=tex(512,512,(g,w,h)=>{g.fillStyle='#2c2723';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=4){g.fillStyle=`rgba(${rnd(60,110)|0},${rnd(50,90)|0},${rnd(40,70)|0},${rnd(.1,.35)})`;g.fillRect(x,0,2,h);}g.fillStyle='rgba(130,110,90,.4)';g.fillRect(0,0,6,h);g.fillRect(256,0,6,h);speck(g,w,h,6000,['#000000','#8a7a66']);});
+const ramTex=tex(256,256,(g,w,h)=>{g.fillStyle='#8a2a20';g.fillRect(0,0,w,h);for(let i=0;i<200;i++){g.fillStyle=`rgba(${rnd(90,160)|0},${rnd(20,50)|0},${rnd(15,35)|0},.25)`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(4,22),0,7);g.fill();}speck(g,w,h,4000,['#3a0d08','#c8604a']);});
+const tachTex=tex(256,256,(g,w,h)=>{g.fillStyle='#4b463f';g.fillRect(0,0,w,h);for(let i=0;i<200;i++){const l=rnd(40,95)|0;g.fillStyle=`rgba(${l},${l-4},${l-10},.25)`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(4,24),0,7);g.fill();}g.strokeStyle='rgba(20,18,15,.5)';g.setLineDash([4,4]);g.lineWidth=2;g.strokeRect(1,1,126,126);g.strokeRect(129,129,126,126);g.strokeRect(129,1,126,126);g.strokeRect(1,129,126,126);speck(g,w,h,4000,['#1d1a16','#8d867a']);});
+const boardTex=tex(512,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);for(const [k,c] of [[0,'#c99a35'],[.25,'#e8c25e'],[.5,'#c99a35'],[.75,'#e8c25e'],[1,'#c99a35']])gr.addColorStop(k,c);g.fillStyle=gr;g.fillRect(0,0,w,h);
+  for(let i=0;i<120;i++){g.strokeStyle=`rgba(120,80,20,${rnd(.04,.12)})`;g.lineWidth=rnd(1,3);const x=rnd(0,w);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}
+  g.fillStyle='rgba(90,55,10,.75)';g.fillRect(0,0,4,h);g.fillRect(256,0,4,h);g.fillStyle='rgba(255,240,180,.5)';g.fillRect(4,0,2,h);g.fillRect(260,0,2,h);speck(g,w,h,5000,['#6b470f','#fff2c0']);});
+const grateTex=tex(128,128,(g,w,h)=>{g.fillStyle='#3a2412';g.fillRect(0,0,w,h);g.strokeStyle='#a8743f';g.lineWidth=6;for(let i=-w;i<w*2;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i+h,h);g.stroke();g.beginPath();g.moveTo(i,h);g.lineTo(i+h,0);g.stroke();}});
+const glowTex=tex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,230,170,1)');gr.addColorStop(.3,'rgba(255,180,80,.5)');gr.addColorStop(1,'rgba(255,150,50,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const puffTex=tex(128,128,(g,w,h)=>{for(let i=0;i<14;i++){const x=rnd(34,94),y=rnd(34,94),r=rnd(18,34);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);}});
+puffTex.wrapS=puffTex.wrapT=THREE.ClampToEdgeWrapping;
+const daySky=tex(1024,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);for(const [k,c] of [[0,'#4a7fc4'],[.38,'#a3c2e2'],[.49,'#eadfc9'],[.52,'#cdb48a'],[1,'#8b7552']])gr.addColorStop(k,c);g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const nightSky=tex(2048,1024,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);for(const [k,c] of [[0,'#04060d'],[.44,'#111b35'],[.5,'#2a2a38'],[.52,'#1a1510'],[1,'#0b0907']])gr.addColorStop(k,c);g.fillStyle=gr;g.fillRect(0,0,w,h);
+  for(let i=0;i<2600;i++){const y=rnd(0,h*.49);g.fillStyle=`rgba(255,255,${rnd(200,255)|0},${(rnd(.3,1)*(1-y/(h*.5))).toFixed(2)})`;const s=rnd(.6,2.2);g.fillRect(rnd(0,w),y,s,s);}});
+const envDayTex=tex(512,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);for(const [k,c] of [[0,'#f4e4c0'],[.45,'#fff4dc'],[.55,'#c4a274'],[1,'#6a5030']])gr.addColorStop(k,c);g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#fffbe8';g.beginPath();g.arc(w*.3,h*.25,18,0,7);g.fill();});
+const envNightTex=tex(512,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);for(const [k,c] of [[0,'#141c30'],[.5,'#2a2838'],[.55,'#3a2a1c'],[1,'#120d08']])gr.addColorStop(k,c);g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const pmrem=new THREE.PMREMGenerator(renderer);
+for(const t of [envDayTex,envNightTex])t.mapping=THREE.EquirectangularReflectionMapping;
+const envDay=pmrem.fromEquirectangular(envDayTex).texture,envNight=pmrem.fromEquirectangular(envNightTex).texture;
+scene.environment=envDay;
+
+/* ---------- materials ---------- */
+function M(o,tile){const m=new THREE.MeshStandardMaterial(o);m.userData.tile=tile||0;return m;}
+const DS=THREE.DoubleSide;
+const mats={
+  board:M({map:boardTex,metalness:.85,roughness:.35,envMapIntensity:.9},3),
+  gold:M({color:0xe2b64e,metalness:1,roughness:.24}),
+  wing:M({color:0xe8bd55,metalness:1,roughness:.26,side:DS}),
+  silver:M({color:0xd6dbe2,metalness:1,roughness:.25}),
+  bronze:M({color:0x8a5527,metalness:.9,roughness:.42,envMapIntensity:.7}),
+  darkBronze:M({color:0x5e3a1c,metalness:.8,roughness:.5}),
+  grate:M({map:grateTex,metalness:.8,roughness:.5},1),
+  linen:M({map:linenTex,roughness:.95,side:DS,envMapIntensity:.5},3),
+  emb:M({map:embTex,roughness:.9,side:DS,envMapIntensity:.5},5),
+  embG:M({map:embTex,roughness:.9,side:DS,envMapIntensity:.5}),
+  cherub:M({map:cherubTex,roughness:.9,side:DS,envMapIntensity:.5},5),
+  cherubG:M({map:cherubTex,roughness:.9,side:DS,envMapIntensity:.5}),
+  goat:M({map:goatTex,roughness:1,envMapIntensity:.3},8),
+  ram:M({map:ramTex,roughness:.85,envMapIntensity:.4},3),
+  tach:M({map:tachTex,roughness:.9,envMapIntensity:.4},4),
+  sand:M({map:sandTex,roughness:1,envMapIntensity:.35},16),
+  court:M({map:sandTex,roughness:1,color:0xfff2e0,envMapIntensity:.35},8),
+  rock:M({color:0x7a4632,roughness:1,flatShading:true,envMapIntensity:.3}),
+  water:M({color:0x4a7a84,metalness:.2,roughness:.06}),
+  bread:M({color:0x9a6a36,roughness:.95,envMapIntensity:.3}),
+  wood:M({color:0x6b4a2e,roughness:.9}),
+};
+
+/* ---------- helpers ---------- */
+const colliders=[];
+function scaleBoxUV(geo,w,h,d,t){const uv=geo.attributes.uv;const dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let i=0;i<uv.count;i++){const f=Math.floor(i/4);uv.setXY(i,uv.getX(i)*dims[f][0]/t,uv.getY(i)*dims[f][1]/t);}uv.needsUpdate=true;}
+function block(x0,x1,y0,y1,z0,z1,mat,o={}){const w=x1-x0,h=y1-y0,d=z1-z0;const geo=new THREE.BoxGeometry(w,h,d);if(mat.userData.tile)scaleBoxUV(geo,w,h,d,mat.userData.tile);const m=new THREE.Mesh(geo,mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.castShadow=o.cast!==false;m.receiveShadow=true;(o.parent||scene).add(m);if(o.collide)colliders.push([x0,x1,z0,z1,o.step||0]);return m;}
+function add(geo,mat,parent,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;}
+function plane(w,d,mat,x,y,z){const geo=new THREE.PlaneGeometry(w,d);const t=mat.userData.tile;if(t){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/t,uv.getY(i)*d/t);}const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;scene.add(m);return m;}
+function vplane(x0,z0,x1,z1,y0,y1,mat,parent){const L=Math.hypot(x1-x0,z1-z0),H=y1-y0;const geo=new THREE.PlaneGeometry(L,H);const t=mat.userData.tile;if(t){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*L/t,uv.getY(i)*H/t);}const m=new THREE.Mesh(geo,mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.rotation.y=Math.atan2(-(z1-z0),x1-x0);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+function curtain(x0,x1,z,y0,h,mat,parent,folds=8){const w=x1-x0;const geo=new THREE.PlaneGeometry(w,h,32,1);const p=geo.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin((p.getX(i)/w)*Math.PI*folds)*.14);geo.computeVertexNormals();const m=new THREE.Mesh(geo,mat);m.position.set((x0+x1)/2,y0+h/2,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+const flames=[];
+const glowMat=new THREE.SpriteMaterial({map:glowTex,color:0xffc56a,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true});
+const flameGeo=new THREE.ConeGeometry(.05,.2,8),flameMat=new THREE.MeshBasicMaterial({color:0xffd27a});
+function flame(parent,x,y,z){const f=new THREE.Mesh(flameGeo,flameMat);f.position.set(x,y,z);parent.add(f);const s=new THREE.Sprite(glowMat);s.position.set(x,y,z);s.scale.set(.55,.55,.55);parent.add(s);flames.push({m:f,ph:Math.random()*9});}
+function makePerson(robe,head){const g=new THREE.Group();const rm=M({color:robe,roughness:.9,envMapIntensity:.4}),hm=M({color:head,roughness:.85,envMapIntensity:.4});
+  const r=new THREE.CylinderGeometry(.33,.6,2.9,8);r.translate(0,1.45,0);add(r,rm,g,0,0,0);add(new THREE.SphereGeometry(.3,10,8),hm,g,0,3.2,0);
+  const arms=[];for(const s of [-1,1]){const a=new THREE.Group();a.position.set(s*.42,2.75,0);g.add(a);add(new THREE.CylinderGeometry(.09,.08,1.2,6),rm,a,0,-.6,0);arms.push(a);}g.userData.arms=arms;return g;}
+
+/* ---------- the wilderness ---------- */
+const sky=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.MeshBasicMaterial({map:daySky,side:THREE.BackSide,fog:false,depthWrite:false}));scene.add(sky);
+plane(2000,2000,mats.sand,0,-0.05,50);
+plane(50,100,mats.court,0,0,50);
+function mountain(x,z,r,h,seed){const g=new THREE.ConeGeometry(r,h,30,10,true);const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const px=p.getX(i),pz=p.getZ(i),y=p.getY(i),k=(y+h/2)/h,a=Math.atan2(pz,px);const n=1+.16*Math.sin(3*a+seed)+.1*Math.sin(7*a+seed*2+k*4)+.07*Math.sin(13*a+k*9+seed);p.setX(i,px*n);p.setZ(i,pz*n);p.setY(i,y+h*.05*Math.sin(5*a+k*7+seed)*(1-k));}
+  g.computeVertexNormals();const m=new THREE.Mesh(g,mats.rock);m.position.set(x,h/2-4,z);m.receiveShadow=true;scene.add(m);}
+mountain(-420,-300,260,230,1);mountain(-200,-480,220,150,2);mountain(-620,-60,240,170,3);mountain(80,-620,260,140,4);mountain(-520,260,200,110,5);mountain(460,-420,220,120,6);mountain(620,180,200,90,7);mountain(320,640,240,100,8);
+
+/* ---------- pieces, in the order of Exodus 40 ---------- */
+const pieces=[];for(let i=0;i<=10;i++){const g=new THREE.Group();scene.add(g);pieces.push(g);}
+
+// 1. sockets, frames, bars and pillars (40:18)
+{const F=pieces[1],S=1;
+  block(5,5.5,0,10,19.5,50,mats.board,{parent:F});block(-5.5,-5,0,10,19.5,50,mats.board,{parent:F});block(-5,5,0,10,19.5,20,mats.board,{parent:F});
+  colliders.push([5,6.2,19,51.3,S],[-6.2,-5,19,51.3,S],[-6.2,6.2,18.8,20,S]);
+  const sg=new THREE.BoxGeometry(.9,.6,.7),pos=[];
+  for(let i=0;i<20;i++)for(const k of [.375,1.125])for(const sx of [-1,1])pos.push([sx*5.25,20+i*1.5+k,0]);
+  for(let j=0;j<16;j++)pos.push([-5.25+j*10.5/15,19.75,1]);
+  const im=new THREE.InstancedMesh(sg,mats.silver,pos.length),mm=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1);
+  pos.forEach(([x,z,w],i)=>{q.setFromAxisAngle(new THREE.Vector3(0,1,0),w?Math.PI/2:0);mm.compose(new THREE.Vector3(x,.3,z),q,one);im.setMatrixAt(i,mm);});im.castShadow=true;F.add(im);
+  const bar=(x0,z0,x1,z1,y)=>{const L=Math.hypot(x1-x0,z1-z0);const b=add(new THREE.CylinderGeometry(.1,.1,L,8),mats.gold,F,(x0+x1)/2,y,(z0+z1)/2);if(x0===x1)b.rotation.x=Math.PI/2;else b.rotation.z=Math.PI/2;};
+  for(const sx of [-1,1]){const x=sx*5.62;bar(x,20,x,34.9,1.6);bar(x,35.1,x,50,1.6);bar(x,19.6,x,50,5);bar(x,20,x,34.9,8.4);bar(x,35.1,x,50,8.4);}
+  bar(-5.5,19.38,-.1,19.38,1.6);bar(.1,19.38,5.5,19.38,1.6);bar(-5.5,19.38,5.5,19.38,5);bar(-5.5,19.38,-.1,19.38,8.4);bar(.1,19.38,5.5,19.38,8.4);
+  for(const x of [-4.6,-2.3,0,2.3,4.6]){block(x-.32,x+.32,0,.5,49.95,50.55,mats.bronze,{parent:F});add(new THREE.CylinderGeometry(.2,.2,9.3,12),mats.gold,F,x,4.95,50.25);add(new THREE.CylinderGeometry(.28,.22,.4,12),mats.gold,F,x,9.8,50.25);colliders.push([x-.3,x+.3,49.9,50.6,S]);}
+  for(const x of [-3.75,-1.25,1.25,3.75]){block(x-.32,x+.32,0,.5,29.7,30.3,mats.silver,{parent:F});add(new THREE.CylinderGeometry(.2,.2,9.5,12),mats.gold,F,x,5.25,30);colliders.push([x-.3,x+.3,29.7,30.3,S]);}
+}
+// 2. the tent spread over the frames, and its coverings (40:19)
+const covLinen=new THREE.Group(),covOuter=new THREE.Group();pieces[2].add(covLinen,covOuter);
+{block(-5.5,5.5,10,10.05,19.5,50,mats.cherub,{parent:covLinen,cast:false});
+  block(5.5,5.55,1,10.05,19.5,50,mats.cherub,{parent:covLinen});block(-5.55,-5.5,1,10.05,19.5,50,mats.cherub,{parent:covLinen});block(-5.55,5.55,1,10.05,19.42,19.5,mats.cherub,{parent:covLinen});
+  const O=covOuter;
+  block(-5.8,5.8,10.05,10.2,19.1,51,mats.goat,{parent:O});block(5.55,5.8,0,10.2,19.1,51,mats.goat,{parent:O});block(-5.8,-5.55,0,10.2,19.1,51,mats.goat,{parent:O});block(-5.8,5.8,0,10.2,19.0,19.4,mats.goat,{parent:O});block(-5.8,5.8,8.2,10.2,50.8,51,mats.goat,{parent:O});
+  const shell=(e,y0,y1,th,mat)=>{block(-e,e,y1-th,y1,19.1-(e-5.8),51+(e-5.8),mat,{parent:O});block(e-th,e,y0,y1,19.1-(e-5.8),51+(e-5.8),mat,{parent:O});block(-e,-e+th,y0,y1,19.1-(e-5.8),51+(e-5.8),mat,{parent:O});
+    block(-e,e,y0,y1,19.1-(e-5.8),19.1-(e-5.8)+th,mat,{parent:O});block(-e,e,y0,y1,51+(e-5.8)-th,51+(e-5.8),mat,{parent:O});};
+  shell(5.95,8.9,10.35,.15,mats.ram);shell(6.1,9.6,10.5,.15,mats.tach);
+}
+// 3. the ark with the testimony, and the veil (40:20–21)
+const wingShape=new THREE.Shape();wingShape.moveTo(0,0);wingShape.bezierCurveTo(.3,.35,.7,.6,1.05,.7);
+{let px=1.05,py=.7;for(let k=1;k<=5;k++){const nx=1.05-k*.21,ny=.7-k*.2;wingShape.quadraticCurveTo((px+nx)/2+.03,(py+ny)/2-.12,nx,ny);px=nx;py=ny;}wingShape.lineTo(0,0);}
+const wingGeo=new THREE.ExtrudeGeometry(wingShape,{depth:.04,bevelEnabled:false});
+{const A=new THREE.Group();A.position.set(0,0,25);pieces[3].add(A);const Gd=mats.gold;
+  for(const [fx,fz] of [[-.65,-1.15],[.65,-1.15],[-.65,1.15],[.65,1.15]])block(fx-.07,fx+.07,0,.15,fz-.07,fz+.07,Gd,{parent:A});
+  block(-.75,.75,.15,1.65,-1.25,1.25,Gd,{parent:A});block(-.8,.8,1.55,1.65,-1.3,1.3,Gd,{parent:A});block(-.78,.78,1.65,1.76,-1.28,1.28,Gd,{parent:A});
+  for(const sd of [-1,1]){const p=add(new THREE.CylinderGeometry(.06,.06,4.6,8),Gd,A,sd*.88,.55,0);p.rotation.x=Math.PI/2;for(const rz of [-1.05,1.05]){const r=add(new THREE.TorusGeometry(.1,.025,6,12),Gd,A,sd*.8,.55,rz);r.rotation.y=Math.PI/2;}}
+  for(const sd of [-1,1]){const c=new THREE.Group();c.position.set(0,1.76,sd*.92);c.rotation.y=sd>0?Math.PI:0;A.add(c);
+    add(new THREE.CylinderGeometry(.11,.22,.62,12),Gd,c,0,.31,0);add(new THREE.SphereGeometry(.13,12,10),Gd,c,0,.74,.04);
+    for(const wx of [-1,1]){const w=add(wingGeo,mats.wing,c,wx*.17,.6,-.05);w.rotation.y=-Math.PI/2+wx*.16;}}
+  colliders.push([-1,1,22.6,27.4,3]);
+  const l=new THREE.PointLight(0xffd27a,.7,14,2);l.position.set(0,4,25.5);A.add(l);
+  curtain(-5,-1.4,30.25,0,9.8,mats.cherubG,pieces[3],7);curtain(1.4,5,30.25,0,9.8,mats.cherubG,pieces[3],7);
+  block(-5,5,9.8,9.9,30.15,30.35,mats.gold,{parent:pieces[3],cast:false});
+}
+// 4. the table and the bread (40:22–23)
+{const T=pieces[4],x=3,z=40,Gd=mats.gold;
+  block(x-.5,x+.5,1.4,1.5,z-1,z+1,Gd,{parent:T});block(x-.55,x+.55,1.5,1.58,z-1.05,z+1.05,Gd,{parent:T});block(x-.48,x+.48,1.12,1.22,z-.98,z+.98,Gd,{parent:T});
+  for(const [lx,lz] of [[-.42,-.92],[.42,-.92],[-.42,.92],[.42,.92]])block(x+lx-.05,x+lx+.05,0,1.4,z+lz-.05,z+lz+.05,Gd,{parent:T});
+  for(const sz of [-.5,.5])for(let i=0;i<6;i++)block(x-.32,x+.32,1.58+i*.11,1.68+i*.11,z+sz-.22,z+sz+.22,mats.bread,{parent:T});
+  for(const sd of [-1,1]){const p=add(new THREE.CylinderGeometry(.04,.04,3,8),Gd,T,x+sd*.6,1.0,z);p.rotation.x=Math.PI/2;}
+  colliders.push([x-.7,x+.7,z-1.6,z+1.6,4]);}
+// 5. the lampstand, lit before the LORD (40:24–25)
+{const L=pieces[5],g=new THREE.Group();g.position.set(-3,0,40);g.rotation.y=Math.PI/2;L.add(g);const Gd=mats.gold;
+  add(new THREE.CylinderGeometry(.3,.5,.25,16),Gd,g,0,.12,0);add(new THREE.CylinderGeometry(.065,.08,2.7,10),Gd,g,0,1.45,0);
+  for(const y of [.9,1.5,2.05,2.4])add(new THREE.SphereGeometry(.12,12,8),Gd,g,0,y,0);
+  for(const r of [.35,.7,1.05]){const a=add(new THREE.TorusGeometry(r,.045,8,28,Math.PI),Gd,g,0,2.8,0);a.rotation.z=Math.PI;for(const s of [-1,1])add(new THREE.SphereGeometry(.07,10,8),Gd,g,s*r*.71,2.8-r*.71,0);}
+  for(const cx of [0,-.35,.35,-.7,.7,-1.05,1.05]){add(new THREE.CylinderGeometry(.11,.05,.16,10),Gd,g,cx,2.87,0);flame(g,cx,3.05,0);}
+  const l=new THREE.PointLight(0xffb45a,1.6,24,2);l.position.set(-2.4,3.6,40);L.add(l);colliders.push([-3.6,-2.4,38.8,41.2,5]);}
+// 6. the golden altar, incense burned on it (40:26–27)
+const incense=[];
+{const I=pieces[6],Gd=mats.gold;block(-.5,.5,0,2,31.5,32.5,Gd,{parent:I});block(-.58,.58,1.86,1.96,31.42,32.58,Gd,{parent:I});
+  for(const [x,z] of [[-.42,31.58],[.42,31.58],[-.42,32.42],[.42,32.42]])block(x-.08,x+.08,1.96,2.22,z-.08,z+.08,Gd,{parent:I});
+  for(let i=0;i<10;i++){const m=new THREE.SpriteMaterial({map:puffTex,color:0xd8d2c8,transparent:true,depthWrite:false,opacity:0});const s=new THREE.Sprite(m);I.add(s);incense.push({s,k:i/10});}
+  colliders.push([-.6,.6,31.4,32.6,6]);}
+// 7. the door of the tent, and the altar of burnt offering (40:28–29)
+const altarFlames=[];let fireLight;
+{const D=pieces[7];curtain(-5,-2.5,50.7,0,9.6,mats.embG,D,6);curtain(2.5,5,50.7,0,9.6,mats.embG,D,6);block(-5,5,9.6,9.7,50.6,50.8,mats.gold,{parent:D,cast:false});
+  const B=mats.bronze;block(-2.5,2.5,0,3,69.5,74.5,B,{parent:D});block(-2.52,2.52,1.2,1.8,69.48,74.52,mats.grate,{parent:D});
+  for(const [x,z] of [[-2.2,69.8],[2.2,69.8],[-2.2,74.2],[2.2,74.2]])block(x-.3,x+.3,3,3.55,z-.3,z+.3,B,{parent:D});
+  for(const sx of [-1,1]){const p=add(new THREE.CylinderGeometry(.08,.08,7,8),B,D,sx*2.75,1.5,72);p.rotation.x=Math.PI/2;}
+  for(let i=0;i<5;i++)block(-1.2,1.2,3,3.3,70.6+i*.6,70.9+i*.6,mats.wood,{parent:D});
+  const fm=new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false});
+  for(let i=0;i<8;i++){const h=rnd(.8,1.8);const f=new THREE.Mesh(new THREE.ConeGeometry(rnd(.25,.45),h,8),fm);f.position.set(rnd(-1.2,1.2),3.3+h/2,rnd(70.8,73.2));D.add(f);flames.push({m:f,ph:rnd(0,9)});altarFlames.push(f);}
+  const s=new THREE.Sprite(glowMat);s.position.set(0,4.4,72);s.scale.set(6,5,1);D.add(s);
+  fireLight=new THREE.PointLight(0xff9a40,1.6,26,2);fireLight.position.set(0,5.5,72);D.add(fireLight);
+  colliders.push([-3,3,69.3,74.7,7],[-5,-2.5,50.5,50.9,7],[2.5,5,50.5,50.9,7]);}
+const smoke=[];
+for(let i=0;i<16;i++){const m=new THREE.SpriteMaterial({map:puffTex,color:0x8f877c,transparent:true,depthWrite:false,opacity:0});const s=new THREE.Sprite(m);pieces[7].add(s);smoke.push({s,k:i/16,x:rnd(-1,1),z:rnd(71,73)});}
+// 8. the laver, filled with water (40:30–32)
+{const W=pieces[8],B=mats.bronze;add(new THREE.CylinderGeometry(.9,1.2,.4,24),B,W,0,.2,60);add(new THREE.CylinderGeometry(.28,.45,2,16),B,W,0,1.4,60);
+  const pts=[[.01,0],[.6,.05],[1.2,.35],[1.55,.8],[1.65,1.05],[1.55,1.07],[1.35,.55],[.01,.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const bowl=add(new THREE.LatheGeometry(pts,40),M({color:0xb8834a,metalness:1,roughness:.18}),W,0,2.35,60);
+  const w=add(new THREE.CircleGeometry(1.5,32),mats.water,W,0,3.25,60);w.rotation.x=-Math.PI/2;colliders.push([-1.6,1.6,58.4,61.6,8]);}
+// 9. the court and the gate (40:33)
+const ropePts=[];
+{const C=pieces[9],cp=[];
+  for(let z=0;z<=100;z+=5){cp.push([-25,z,-1,0]);cp.push([25,z,1,0]);}
+  for(let x=-20;x<=20;x+=5)cp.push([x,0,0,-1]);
+  for(const x of [-20,-15,-10,-10/3,10/3,10,15,20])cp.push([x,100,0,1]);
+  const n=cp.length,pg=new THREE.CylinderGeometry(.2,.22,4.6,10),sg=new THREE.BoxGeometry(.6,.5,.6),cg=new THREE.CylinderGeometry(.28,.24,.4,10),peg=new THREE.ConeGeometry(.08,.5,6);
+  const ip=new THREE.InstancedMesh(pg,mats.bronze,n),is=new THREE.InstancedMesh(sg,mats.bronze,n),ic=new THREE.InstancedMesh(cg,mats.silver,n),ig=new THREE.InstancedMesh(peg,mats.bronze,n*2),mm=new THREE.Matrix4();
+  cp.forEach(([x,z,nx,nz],i)=>{mm.makeTranslation(x,2.75,z);ip.setMatrixAt(i,mm);mm.makeTranslation(x,.25,z);is.setMatrixAt(i,mm);mm.makeTranslation(x,4.95,z);ic.setMatrixAt(i,mm);
+    for(const s of [1,-1]){const px=x+nx*2.6*s,pz=z+nz*2.6*s;mm.makeTranslation(px,.1,pz);ig.setMatrixAt(i*2+(s>0?0:1),mm);ropePts.push(x,4.7,z,px,.25,pz);}
+    colliders.push([x-.3,x+.3,z-.3,z+.3,9]);});
+  for(const m of [ip,is,ic,ig]){m.castShadow=true;C.add(m);}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(ropePts,3));C.add(new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0xb39a70,transparent:true,opacity:.8})));
+  vplane(-25,0,-25,100,0,5,mats.linen,C);vplane(25,0,25,100,0,5,mats.linen,C);vplane(-25,0,25,0,0,5,mats.linen,C);vplane(-25,100,-10,100,0,5,mats.linen,C);vplane(10,100,25,100,0,5,mats.linen,C);
+  vplane(-10,100.02,-10/3,100.02,0,5,mats.emb,C);vplane(10/3,100.02,10,100.02,0,5,mats.emb,C);
+  const S=mats.silver;block(-25.06,-24.94,4.62,4.72,0,100,S,{parent:C,cast:false});block(24.94,25.06,4.62,4.72,0,100,S,{parent:C,cast:false});block(-25,25,4.62,4.72,-.06,.06,S,{parent:C,cast:false});block(-25,-10/3,4.62,4.72,99.94,100.06,S,{parent:C,cast:false});block(10/3,25,4.62,4.72,99.94,100.06,S,{parent:C,cast:false});
+  colliders.push([-25.3,-24.7,0,100,9],[24.7,25.3,0,100,9],[-25,25,-.3,.3,9],[-25,-10/3,99.7,100.3,9],[10/3,25,99.7,100.3,9]);}
+
+/* ---------- the pillar of cloud by day and of fire by night (40:34–38) ---------- */
+const pillarDay=new THREE.Group(),pillarNight=new THREE.Group(),pillar=new THREE.Group();pillar.add(pillarDay,pillarNight);scene.add(pillar);
+const cloudDayMat=new THREE.SpriteMaterial({map:puffTex,color:0xf4f1ea,transparent:true,depthWrite:false,opacity:.95});
+const cloudFireMat=new THREE.SpriteMaterial({map:puffTex,color:0xff6a18,transparent:true,depthWrite:false,opacity:.42,blending:THREE.AdditiveBlending});
+const pPuffs=[];
+for(let i=0;i<90;i++){const y=rnd(9,140),a=rnd(0,6.3),r=rnd(0,1)*(3+y*.06);const d=new THREE.Sprite(cloudDayMat),f=new THREE.Sprite(cloudFireMat);const sc=rnd(9,16)+y*.06;d.scale.set(sc,sc,1);f.scale.set(sc*.8,sc*.8,1);pillarDay.add(d);pillarNight.add(f);pPuffs.push({d,f,y,a,r,ph:rnd(0,9)});}
+const pillarLight=new THREE.PointLight(0xff9a40,0,260,1.2);pillarLight.position.set(0,30,30);pillarNight.add(pillarLight);
+pillarNight.visible=false;
+const gloryMat=new THREE.SpriteMaterial({map:puffTex,color:0xfff6e2,transparent:true,depthWrite:false,opacity:0});
+const glory=new THREE.Group();glory.visible=false;scene.add(glory);const gPuffs=[];
+for(let i=0;i<110;i++){const s=new THREE.Sprite(gloryMat);const p={x:rnd(-4.5,4.5),y:rnd(1,9.5),z:rnd(20.5,49.5),ph:rnd(0,9)};s.scale.setScalar(rnd(5,9));glory.add(s);gPuffs.push(Object.assign(p,{s}));}
+
+/* ---------- the camp of Israel (Numbers 2–3) ---------- */
+{const g=new THREE.BufferGeometry(),w=1.7,l=2.3,h=2;const A=[-w,0,-l],B=[0,h,-l],Cc=[0,h,l],D=[-w,0,l],E=[w,0,-l],Fv=[0,h,-l],Gv=[0,h,l],H=[w,0,l];
+  const v=[A,B,Cc,A,Cc,D,E,Gv,Fv,E,H,Gv,A,E,B,D,Cc,H].flat();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();
+  const spots=[],areas=[[32,46,2,98,70],[-46,-32,2,98,70],[-40,40,-24,-10,40],[12,40,108,122,24],[-40,-12,108,122,24],[75,170,-40,140,150],[-170,-75,-40,140,150],[-90,90,-150,-55,150],[-90,90,160,255,150]];
+  for(const [x0,x1,z0,z1,n] of areas)for(let i=0;i<n;i++)spots.push([rnd(x0,x1),rnd(z0,z1)]);
+  const cols=['#2b241e','#3a3029','#4a3d30','#5c4a38','#231d18','#6b5843'].map(c=>new THREE.Color(c));
+  const im=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({color:0x9a8a78,roughness:1,side:DS,envMapIntensity:.2}),spots.length),mm=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
+  spots.forEach(([x,z],i)=>{const s=rnd(.85,1.25);mm.compose(new THREE.Vector3(x,0,z),q.setFromEuler(e.set(0,Math.round(rnd(0,3))*Math.PI/2+rnd(-.15,.15),0)),new THREE.Vector3(s,s,s));im.setMatrixAt(i,mm);im.setColorAt(i,cols[(Math.random()*cols.length)|0]);});
+  im.castShadow=true;im.receiveShadow=true;scene.add(im);}
+const campfires=new THREE.Group();campfires.visible=false;scene.add(campfires);
+for(let i=0;i<70;i++){const a=rnd(0,6.3),r=rnd(80,190);const s=new THREE.Sprite(glowMat);s.position.set(Math.cos(a)*r,1.2,50+Math.sin(a)*r);s.scale.set(4,4,1);campfires.add(s);}
+
+// Moses, for the raising of the tabernacle
+const moses=makePerson(0x7a5f43,0xd8cdb4);moses.visible=false;scene.add(moses);
+{const st=add(new THREE.CylinderGeometry(.06,.07,5,8),mats.wood,moses,.65,2.2,.25);st.rotation.x=.08;moses.userData.arms[1].rotation.x=-.35;}
+
+/* ---------- light ---------- */
+const hemi=new THREE.HemisphereLight(0xdfe8f5,0x8a6e4a,.42);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff0d6,2.1);sun.position.set(-55,90,110);sun.target.position.set(0,0,50);scene.add(sun,sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-80,right:80,top:80,bottom:-80,near:10,far:300});sun.shadow.bias=-.0004;sun.shadow.normalBias=.05;
+
+/* ---------- content ---------- */
+const pois={
+ gate:{at:[[0,101]],r:9,t:"Porten till förgården",f:"2 Mos 27:16; 38:18–19",b:["Den enda vägen in var från öster: ett förhänge tjugo alnar brett, vävt i mörkblått, purpur och scharlakan och tvinnat fint linne, upphängt på fyra stolpar."],n:"Här står mittpartiet öppet så att du kan gå in. Dess höjd, liksom omhängenas, räknas som fem alnar (38:18)."},
+ court:{at:[[24,50],[-24,50],[0,1],[24,88],[-24,88],[24,12],[-24,12]],r:7,t:"Förgården",f:"2 Mos 27:9–19; 38:9–20",b:["Förgården var hundra alnar lång och femtio bred — omkring 45 × 22,5 meter — omgiven av omhängen av tvinnat fint linne, fem alnar höga.","Sextio stolpar stod på fotstycken av koppar, med hakar och band av silver och toppar överdragna med silver. Pluggar av koppar och linor höll omhängena på plats (27:19; 35:18)."],n:"Andra Mosebok säger inte exakt var varje stolpe stod. Här står de med fem alnars mellanrum, en vanlig rekonstruktion."},
+ altar:{at:[[0,72]],r:6.5,t:"Brännofferaltaret",f:"2 Mos 27:1–8; 29:38–42; 38:1–7",b:["En ihålig låda av akacieträ överdragen med koppar, fem alnar i kvadrat och tre hög, med ett horn i varje hörn och ett galler av kopparnät halvvägs ned. Ringar och stänger gjorde att den kunde bäras.","Ett lamm offrades här varje morgon och varje kväll, ett ständigt brännoffer vid tältets ingång (29:38–42)."]},
+ laver:{at:[[0,60]],r:4,t:"Tvättfatet",f:"2 Mos 30:17–21; 38:8; 40:30–32",b:["Ett bäcken av koppar på en fotställning av koppar, placerat mellan tältet och altaret. Aron och hans söner tvådde händer och fötter i det innan de gick in i tältet eller trädde fram till altaret, ”på det att de icke må dö” (30:21)."],n:"Det gjordes av kopparspeglarna som tillhörde kvinnorna som tjänade vid tältets ingång (38:8). Dess storlek och form anges inte."},
+ door:{at:[[0,52.8]],r:3.4,t:"Tältets dörr",f:"2 Mos 26:36–37; 36:37–38",b:["Ett förhänge i mörkblått, purpur och scharlakan och tvinnat fint linne, på fem stolpar av akacieträ överdragna med guld, i fotstycken av koppar."],n:"Här är det fördraget så att du kan gå in. Bara prästerna gick in i tältet."},
+ holy:{at:[[0,46]],r:4.5,t:"Det heliga",f:"2 Mos 26:1, 15–30, 33; 40:22–27",b:["Tältet byggdes av upprättstående bräder av akacieträ överdragna med guld, tio alnar höga och en och en halv aln breda, som stod i fotstycken av silver och hölls samman av tvärstänger. Det yttre rummet, det heliga, var tjugo alnar långt och tio brett.","Överst bildade den innersta tältduken av fint linne i mörkblått, purpur och scharlakan, med invävda keruber, taket."],n:"Rummens mått följer den vanliga tolkningen av 26:15–25: 30 × 10 × 10 alnar för hela tältet."},
+ lamp:{at:[[-3,40]],r:3,t:"Ljusstaken",f:"2 Mos 25:31–40; 27:20–21; 40:24–25",b:["Drivet ur en enda talent rent guld: ett mittskaft och sex armar, smyckade med kalkar formade som mandelblommor, kulor och blommor. Den stod på södra sidan, mittemot bordet.","Dess sju lampor brann med olivolja från kväll till morgon, skötta av Aron och hans söner (27:20–21)."],n:"Dess höjd anges inte. Omkring tre alnar är en vanlig uppskattning."},
+ table:{at:[[3,40]],r:3,t:"Skådebrödsbordet",f:"2 Mos 25:23–30; 40:22–23; 3 Mos 24:5–9",b:["Ett bord av akacieträ överdraget med guld, två alnar långt, en brett och en och en halv högt, med en guldlist och ringar för stängerna. Det stod på norra sidan av det heliga.","Tolv bröd lades på det i två rader och byttes ut varje sabbat (3 Mos 24:5–8)."]},
+ incense:{at:[[0,32.6]],r:2.2,t:"Det gyllene altaret",f:"2 Mos 30:1–10; 40:26–27",b:["Ett litet altare av akacieträ överdraget med guld, en aln i kvadrat och två alnar högt, med horn och en guldlist. Det stod framför förlåten.","Aron brände välluktande rökelse på det varje morgon och kväll (30:7–8)."]},
+ veil:{at:[[0,30.3]],r:1.8,t:"Förlåten",f:"2 Mos 26:31–33; 36:35–36; 3 Mos 16",b:["En förlåt av mörkblått, purpur och scharlakan och tvinnat fint linne med invävda keruber, upphängd på fyra stolpar av akacieträ överdragna med guld, i fotstycken av silver. Den skilde det heliga från det allra heligaste."],n:"Här är den fördragen så att du kan se in. Bara översteprästen gick förbi den, en gång om året på försoningsdagen (3 Mos 16)."},
+ ark:{at:[[0,25]],r:5,t:"Arken och nådastolen",f:"2 Mos 25:10–22; 40:20–21",b:["En kista av akacieträ överdragen med rent guld, två och en halv aln lång och en och en halv bred och hög. På den låg nådastolen av rent guld, med två keruber av drivet guld vid ändarna, vända mot varandra, med vingarna utbredda över den.","Inuti låg vittnesbördet, lagens tavlor. ”Och där skall jag uppenbara mig för dig; från nådastolen, från platsen mellan de två keruberna … skall jag tala med dig” (25:22)."],n:"Ett kärl med manna och Arons stav förvarades senare också framför den (2 Mos 16:33–34; 4 Mos 17:10)."},
+ frames:{at:[[-8.5,35],[8.5,35],[0,15.5]],r:4.2,t:"Bräder och täcken",f:"2 Mos 26:1–30; 36:8–34; 38:27",b:["Fyrtioåtta förgyllda bräder stod i nittiosex fotstycken av silver — tjugo i söder, tjugo i norr och åtta i västra änden, inklusive två hörnbräder. Fem tvärstänger på varje sida höll ihop dem, och den mellersta gick från ände till ände.","Fyra lager täckte dem: kerubtältduken av fint linne, ett tält av gethår, rödfärgade vädurskinn och ett yttre täcke av tachash-skinn."],n:"Den gamla svenska översättningen kallar tachash ”tahasskinn”; olika översättningar gissar på getskinn, fint läder eller delfinskinn. Använd knappen Täcken för att lyfta bort lagren och se bräderna."},
+ camp:{at:[[0,128],[0,-30],[52,50],[-52,50]],r:24,t:"Israels läger",f:"2 Mos 40:34–38; 4 Mos 2–3",b:["Tältet stod mitt i lägret. 4 Mos 2 placerar tre stammar på varje sida under sina baner, med leviterna närmast och Mose, Aron och prästerna vid östra ingången.","”Ty HERRENS molnsky vilade om dagen över tabernaklet, och om natten var eld i den; så var det inför alla Israels barns ögon” (40:38). När molnet lyfte bröt folket upp; när det vilade stannade de."],n:"Lägrets utformning kommer från 4 Mosebok, inte 2 Mosebok. Tälten är illustrationer. Pröva knappen Natt."},
+};
+{const X={"gate": [["nt", "Jesus sade: ”Jag är dörren; den som går in genom mig, han skall bliva frälst” (Joh 10:9), och ”ingen kommer till Fadern utom genom mig” (Joh 14:6). Förgården hade en enda väg in."], ["tr", "Mörkblått, purpur och scharlakan läses ofta som himlen, kungavärdighet och offer. Ett vanligt schema kopplar de fyra färgerna till de fyra evangelierna: purpur för Konungen (Matteus), scharlakan för den lidande Tjänaren (Markus), vitt linne för den fullkomlige Människan (Lukas), mörkblått för Sonen från himlen (Johannes)."], ["tr", "Det scharlakansröda garnet heter på hebreiska <i>tolaʿat shani</i>, ”scharlakansmask”: färgen kom från en sköldlus på ekar. Psalm 22 använder samma ord — ”Men jag är en mask, och icke en människa” (Ps 22:7) — i den psalm vars första rad Jesus ropade från korset (Matt 27:46). En populär andaktsberättelse lägger till att honan dör fastsittande på trädet och färgar det rött för sina ungar, och senare bleknar till vitt; biologin är förenklad, men många läser in Jes 1:18: ”Om edra synder än äro blodröda, så kunna de bliva snövita.”"]], "court": [["tr", "Upp 19:8 säger: ”Det fina linnet är de heligas rättfärdighet.” Många läser den vita muren som den helighet som stängde syndare ute — och som Kristus ger dem som han för in."]], "altar": [["nt", "Johannes döparen kallade Jesus ”Guds Lamm, som borttager världens synd” (Joh 1:29) — lammet som offrades här morgon och kväll. Hebreerbrevet säger: ”Vi hava ett altare”, och att Jesus led ”utanför stadsporten” (Hebr 13:10–12)."], ["tr", "Kopparen, metallen som tålde elden, läses som domen som bars. Jesus jämförde sig själv med kopparormen som Mose upphöjde (4 Mos 21:9; Joh 3:14)."]], "laver": [["tr", "Prästerna tvådde sig innan de tjänade. Kristna kopplar det till ”ett bad till ny födelse” (Tit 3:5), ”vattnets bad, i kraft av ordet” (Ef 5:26) och Jesus som tvättade lärjungarnas fötter (Joh 13:8–10)."]], "door": [["nt", "Hebreerbrevet talar om ”en ny och levande väg” in i det allra heligaste, öppnad av Jesus (Hebr 10:19–20), och Jesus kallade sig själv dörren (Joh 10:9)."], ["tr", "Det scharlakansröda garnet heter på hebreiska <i>tolaʿat shani</i>, ”scharlakansmask”: färgen kom från en sköldlus på ekar. Psalm 22 använder samma ord — ”Men jag är en mask, och icke en människa” (Ps 22:7) — i den psalm vars första rad Jesus ropade från korset (Matt 27:46). En populär andaktsberättelse lägger till att honan dör fastsittande på trädet och färgar det rött för sina ungar, och senare bleknar till vitt; biologin är förenklad, men många läser in Jes 1:18: ”Om edra synder än äro blodröda, så kunna de bliva snövita.”"]], "holy": [["nt", "”Och Ordet vart kött och tog sin boning ibland oss” (Joh 1:14) — det grekiska verbet betyder ”slog upp sitt tält”. Hebreerbrevet kallar det här tältet ”en avbild och en skugga av den himmelska” (Hebr 8:5; 9:11)."], ["tr", "Akacieträ täckt med guld läses ofta som Kristi mänsklighet och gudom i en enda person."]], "frames": [["tr", "Fotstyckena av silver göts av den halva sikel i försoningspengar som varje israelit betalade (2 Mos 30:11–16; 38:25–27): huset stod på återlösning — ”det icke är med förgängliga ting, med silver eller guld … utan med Kristi dyra blod” (1 Petr 1:18–19)."], ["tr", "Enkla skinn utanpå, guld inuti: ”Han hade ingen gestalt eller fägring” (Jes 53:2). De rödfärgade vädurskinnen påminner om väduren som dog i Isaks ställe (1 Mos 22:13)."]], "lamp": [["nt", "Jesus sade: ”Jag är världens ljus” (Joh 8:12). I Uppenbarelseboken går den uppståndne Kristus omkring bland sju gyllene ljusstakar, hans församlingar (Upp 1:12–20)."], ["tr", "Olivoljan läses ofta som den helige Ande (jämför Sak 4:2–6)."]], "table": [["tr", "”Jag är livets bröd” (Joh 6:35). Tolv bröd för de tolv stammarna, alltid inför Gud, läses som Kristus som uppehåller hela sitt folk, och kopplas ofta till Herrens bord."]], "incense": [["nt", "I Uppenbarelseboken offrar en ängel rökelse vid det gyllene altaret ”med de heligas böner” (Upp 8:3–4), och Kristus ”lever alltid för att mana gott för dem” (Hebr 7:25)."]], "veil": [["nt", "Hebreerbrevet säger att Jesus har öppnat ”en ny och levande väg ditin genom förlåten — det är genom sitt kött” (Hebr 10:19–20). När han dog ”rämnade förlåten i templet i två stycken, uppifrån och ända ned” (Matt 27:51)."], ["tr", "Det scharlakansröda garnet heter på hebreiska <i>tolaʿat shani</i>, ”scharlakansmask”: färgen kom från en sköldlus på ekar. Psalm 22 använder samma ord — ”Men jag är en mask, och icke en människa” (Ps 22:7) — i den psalm vars första rad Jesus ropade från korset (Matt 27:46). En populär andaktsberättelse lägger till att honan dör fastsittande på trädet och färgar det rött för sina ungar, och senare bleknar till vitt; biologin är förenklad, men många läser in Jes 1:18: ”Om edra synder än äro blodröda, så kunna de bliva snövita.”"], ["tr", "Under rättegången satte soldaterna på Jesus ”en röd mantel” och ”en purpurfärgad mantel” (Matt 27:28; Mark 15:17) — förlåtens färger."]], "ark": [["nt", "Paulus kallar Kristus ett <i>hilastērion</i>, ett ”försoningsmedel” (Rom 3:25), det ord som den grekiska Bibeln använder för nådastolen, som också Hebr 9:5 gör: Gud möter syndare där blodet stänks (3 Mos 16:14–15)."], ["nt", "Hebr 9:4 räknar upp tavlorna, mannat och Arons stav. Jesus kallade sig ”det rätta brödet från himmelen” (Joh 6:32–35)."], ["tr", "Arons döda stav som grönskade (4 Mos 17:8) läses som en bild av uppståndelsen. En del påpekar att två änglar vid den tomma graven satt ”där Jesu kropp hade legat, den ene vid huvudets plats, den andre vid fötternas” (Joh 20:12), som de två keruberna över nådastolen."]], "camp": [["nt", "Kristus kom som överstepräst ”genom det större och fullkomligare tabernakel som icke är gjort med händer” (Hebr 9:11–12). Vid slutet: ”Se, nu står Guds tabernakel bland människorna, och han skall bo ibland dem” (Upp 21:3)."]]};for(const k in X)pois[k].c=X[k];}
+const stations=[
+ {poi:'gate',p:[0,110],t:[0,4,70]},{poi:'court',p:[19,90],t:[25,2.5,78]},{poi:'altar',p:[7,80],t:[0,2,72]},{poi:'laver',p:[5,64],t:[0,2.5,60]},
+ {poi:'door',p:[0,56],t:[0,5,50]},{poi:'holy',p:[1.2,48.5],t:[0,4,30]},{poi:'lamp',p:[0,43],t:[-3,2.6,40]},{poi:'table',p:[0,43],t:[3,1.4,40]},
+ {poi:'incense',p:[0,35.5],t:[0,1.6,32]},{poi:'veil',p:[1,34],t:[0,5,30]},{poi:'ark',p:[0,29],t:[0,1.4,25]},{poi:'frames',p:[-16,40],t:[-5.6,5,32]},
+ {poi:'camp',p:[0,132],y:24,t:[0,4,50]},
+];
+const sel=$('#sel');sel.innerHTML=stations.map((s,i)=>`<option value="${i}">${i+1}. ${pois[s.poi].t}</option>`).join('');
+const steps=[
+ {t:"Första dagen i första månaden",f:"2 Mos 40:1–2, 17",dur:10,cam:[34,14,88,0,4,40],mo:[0,62,0,40],b:["I andra året efter uttåget ur Egypten, på första dagen i första månaden, restes tabernaklet. HERREN sade åt Mose att resa det och sätta varje del på sin plats."]},
+ {t:"Fotstycken, bräder och tvärstänger",f:"2 Mos 40:18",dur:11,cam:[26,12,62,0,4,35],mo:[-9,44,-5,38],b:["Mose reste tabernaklet: han lade ut dess fotstycken, ställde upp dess bräder, satte in dess tvärstänger och reste dess stolpar."],n:"Alla delar hade redan gjorts av Besalel, Oholiab och hantverkarna och förts fram till Mose (39:32–43)."},
+ {t:"Tältet bres ut",f:"2 Mos 40:19",dur:10,cam:[24,9,72,0,6,36],mo:[8,56,0,45],b:["Han bredde ut tältet över tabernaklet och lade tältets täcke ovanpå, så som HERREN hade befallt Mose."]},
+ {t:"Arken och förlåten",f:"2 Mos 40:20–21",dur:12,cam:[0,4.2,46,0,2.5,25],mo:[1.8,33,0,25],b:["Han tog vittnesbördet och lade det i arken, satte stängerna på arken och lade nådastolen ovanpå.","Han bar in arken i tabernaklet, hängde upp förlåten och skylde vittnesbördets ark."]},
+ {t:"Bordet",f:"2 Mos 40:22–23",dur:9,cam:[-1.5,3.9,46,3,1.5,40],mo:[1.4,42.5,3,40],b:["Han ställde bordet i tältet på norra sidan, utanför förlåten, och lade upp bröden på det inför HERREN."]},
+ {t:"Ljusstaken",f:"2 Mos 40:24–25",dur:9,cam:[1.5,3.9,46,-3,2.8,40],mo:[-1.3,42.5,-3,40],b:["Han ställde ljusstaken i tältet mittemot bordet, på södra sidan, och tände lamporna inför HERREN."]},
+ {t:"Det gyllene altaret",f:"2 Mos 40:26–27",dur:9,cam:[0,3.9,40,0,1.8,32],mo:[1.3,34,0,32],b:["Han ställde det gyllene altaret i tältet framför förlåten och brände välluktande rökelse på det."]},
+ {t:"Dörren och altaret",f:"2 Mos 40:28–29",dur:11,cam:[12,6,84,0,3,62],mo:[3.6,66,0,72],b:["Han hängde upp förhänget vid tabernaklets dörr. Han ställde brännofferaltaret vid dörren och offrade brännoffret och spisoffret på det."]},
+ {t:"Tvättfatet",f:"2 Mos 40:30–32",dur:9,cam:[8,4.5,66,0,2,60],mo:[2.6,61,0,60],b:["Han ställde tvättfatet mellan tältet och altaret och hällde vatten i det för tvagning. Mose, Aron och hans söner tvådde händer och fötter där varje gång de gick in i tältet eller trädde fram till altaret."]},
+ {t:"Förgården",f:"2 Mos 40:33",dur:11,cam:[46,18,126,0,3,50],mo:[0,94,0,50],b:["Han satte upp förgården runt tabernaklet och altaret och hängde upp förhänget vid förgårdens port.","”Så fullbordade Mose allt arbetet.”"]},
+ {t:"HERRENS härlighet",f:"2 Mos 40:34–38",dur:20,cam:[36,9,108,0,24,32],mo:[0,57,0,50],b:["Då övertäckte molnskyn uppenbarelsetältet, och HERRENS härlighet uppfyllde tabernaklet. Mose kunde inte gå in, eftersom molnskyn vilade över det.","Så ofta molnskyn höjde sig bröt Israel upp på sina vandringar; om den inte höjde sig stannade de. Molnskyn var över tabernaklet om dagen och eld om natten, inför hela Israels ögon."]},
+];
+{const X={"10": [["nt", "”Och Ordet vart kött och tog sin boning ibland oss, och vi sågo hans härlighet” (Joh 1:14). Grekiskans ”tog sin boning” betyder ordagrant ”slog upp sitt tält”."]]};for(const k in X)steps[+k].c=X[k];}
+const ssel=$('#ssel');ssel.innerHTML=steps.map((s,i)=>`<option value="${i}">${i+1}. ${s.t}</option>`).join('');
+
+/* ---------- player ---------- */
+const P={x:0,y:3.7,z:110,yaw:0,pitch:.05},EYE=3.7,keys={};
+let started=false,flight=null,cur=-1,forced=null,shown=null,walkPh=0;
+const seq={on:false,step:10,play:true,follow:true,t:0,drop:-1,dropT:0,glory:0,descend:0};
+function blocked(x,z){const r=.6;for(const c of colliders){if(seq.on&&c[4]>seq.step)continue;if(x>c[0]-r&&x<c[1]+r&&z>c[2]-r&&z<c[3]+r)return true;}return Math.abs(x)>320||z<-280||z>380;}
+function move(dx,dz){if(!blocked(P.x+dx,P.z))P.x+=dx;if(!blocked(P.x,P.z+dz))P.z+=dz;}
+function look(dx,dy,s){P.yaw-=dx*s;P.pitch=Math.max(-1.35,Math.min(1.35,P.pitch-dy*s));flight=null;userMoved();}
+const wrap=a=>((a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+function flyTo(px,py,pz,qx,qy,qz){const tx=qx-px,ty=qy-py,tz=qz-pz;const yaw=Math.atan2(-tx,-tz),pitch=Math.atan2(ty,Math.hypot(tx,tz));
+  flight={a:{x:P.x,y:P.y,z:P.z,yaw:P.yaw,pitch:P.pitch},b:{x:px,y:py,z:pz,yaw:P.yaw+wrap(yaw-P.yaw),pitch},t:0,d:Math.min(3.4,1.2+Math.hypot(px-P.x,pz-P.z,py-P.y)/40)};}
+function go(i){cur=(i+stations.length)%stations.length;const st=stations[cur];sel.value=cur;flyTo(st.p[0],st.y||EYE,st.p[1],st.t[0],st.t[1],st.t[2]);forced={id:st.poi,x:st.p[0],z:st.p[1]};}
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||!started)return;keys[e.code]=true;
+  if(e.code==='KeyN')seq.on?setStep(seq.step+1,true):go(cur+1);if(e.code==='KeyB')seq.on?setStep(seq.step-1,true):go(cur-1);if(e.code==='KeyP'&&seq.on)togglePlay();if(e.code.startsWith('Arrow'))e.preventDefault();});
+addEventListener('keyup',e=>{keys[e.code]=false;});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
+let locked=false,drag=null;
+canvas.addEventListener('click',()=>{if(isTouch||!started||locked)return;try{const r=canvas.requestPointerLock&&canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(err){}});
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;document.body.classList.toggle('locked',locked);});
+document.addEventListener('mousemove',e=>{if(locked)look(e.movementX,e.movementY,.0022);});
+canvas.addEventListener('pointerdown',e=>{if(locked||!started)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};try{canvas.setPointerCapture(e.pointerId);}catch(err){}});
+canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;look(e.clientX-drag.x,e.clientY-drag.y,isTouch?.006:.004);drag.x=e.clientX;drag.y=e.clientY;});
+const endDrag=e=>{if(drag&&e.pointerId===drag.id)drag=null;};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+const joy=$('#joy'),knob=$('#knob');let jv={x:0,y:0},jid=null;
+function jmove(e){const r=joy.getBoundingClientRect(),R=r.width/2;let dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R);const l=Math.hypot(dx,dy);if(l>R){dx*=R/l;dy*=R/l;}knob.style.transform=`translate(${dx}px,${dy}px)`;jv={x:dx/R,y:dy/R};}
+joy.addEventListener('pointerdown',e=>{jid=e.pointerId;try{joy.setPointerCapture(jid);}catch(err){}jmove(e);e.stopPropagation();});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e);});
+const jend=e=>{if(e.pointerId===jid){jid=null;jv={x:0,y:0};knob.style.transform='';}};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
+
+/* ---------- UI ---------- */
+const card=$('#card');
+if(innerWidth<600)card.classList.add('collapsed');
+$('#tog').textContent=card.classList.contains('collapsed')?"Mer":"Mindre";
+$('#tog').addEventListener('click',()=>{card.classList.toggle('collapsed');$('#tog').textContent=card.classList.contains('collapsed')?"Mer":"Mindre";});
+const XKEY='christLayer';let xOn=true,lastP=null;try{const v=localStorage.getItem(XKEY);if(v!==null)xOn=v==='1';}catch(e){}
+function xHTML(p){if(!xOn||!p.c||!p.c.length)return'';return"<div class=\"christ\"><h3>Pekar på Kristus</h3>"+p.c.map(([k,t])=>`<p><span class="tag">${k==='nt'?"I Nya testamentet":"En kristen läsning"}</span>${t}</p>`).join('')+'</div>';}
+function fillCard(p){$('#ct').textContent=p.t;$('#cr').textContent=p.f;$('#cb').innerHTML=p.b.map(x=>`<p>${x}</p>`).join('')+(p.n?`<p class="note">${p.n}</p>`:'')+xHTML(p);lastP=p;card.classList.remove('hide');card.scrollTop=0;}
+{const b=$('#btnChrist');const upd=()=>b.setAttribute('aria-pressed',xOn);upd();b.addEventListener('click',()=>{xOn=!xOn;try{localStorage.setItem(XKEY,xOn?'1':'0');}catch(e){}upd();if(lastP&&!card.classList.contains('hide'))fillCard(lastP);b.blur();});}
+function showCard(id){if(id===shown)return;shown=id;if(!id){card.classList.add('hide');return;}fillCard(pois[id]);}
+function nearest(){if(forced){if(flight||Math.hypot(P.x-forced.x,P.z-forced.z)<7)return forced.id;forced=null;}let best=null,bv=1;for(const id in pois){const p=pois[id];for(const [x,z] of p.at){const v=Math.hypot(P.x-x,P.z-z)/p.r;if(v<bv){bv=v;best=id;}}}return best;}
+function region(x,z){if(Math.abs(x)<5){if(z>=20&&z<30)return"Det allra heligaste";if(z>=30&&z<50.5)return"Det heliga";}if(Math.abs(x)<25&&z>0&&z<100)return"Förgården";return"Lägret";}
+function start(tour){started=true;document.body.classList.add('started');$('#intro').hidden=true;P.x=0;P.z=110;P.y=EYE;P.yaw=0;P.pitch=.05;if(tour)go(0);else{cur=-1;sel.selectedIndex=-1;}onResize();}
+$('#goTour').addEventListener('click',()=>start(true));$('#goFree').addEventListener('click',()=>start(false));$('#goSeq').addEventListener('click',()=>{start(false);setSeq(true);});
+$('#prev').addEventListener('click',()=>go(cur<0?0:cur-1));$('#next').addEventListener('click',()=>go(cur+1));
+sel.addEventListener('change',()=>{go(+sel.value);sel.blur();});
+$('#btnHelp').addEventListener('click',()=>{$('#help').hidden=false;if(document.exitPointerLock)document.exitPointerLock();});
+$('#closeHelp').addEventListener('click',()=>{$('#help').hidden=true;});
+// coverings
+let covState=0;const covLabels=["Täcken: alla fyra","Täcken: bara linnet","Täcken: bara bräderna"];
+function applyCov(){covOuter.visible=covState===0;covLinen.visible=covState<2;$('#btnCov').textContent=covLabels[covState];}
+$('#btnCov').addEventListener('click',()=>{covState=(covState+1)%3;applyCov();});
+// night
+let night=false;
+function setNight(on){night=on;$('#btnNight').setAttribute('aria-pressed',on);$('#btnNight').textContent=on?'Day':"Natt";
+  sky.material.map=on?nightSky:daySky;sky.material.needsUpdate=true;scene.environment=on?envNight:envDay;
+  scene.fog.color.set(on?0x10141f:0xe6d8bd);sun.intensity=on?.3:2.1;sun.color.set(on?0x9db4e8:0xfff0d6);hemi.intensity=on?.12:.42;
+  renderer.toneMappingExposure=on?1.1:.95;pillarDay.visible=!on;pillarNight.visible=on;pillarLight.intensity=on?3:0;campfires.visible=on;}
+$('#btnNight').addEventListener('click',()=>{setNight(!night);$('#btnNight').blur();});
+
+/* ---------- raising the tabernacle (Exodus 40) ---------- */
+function setFollow(v){seq.follow=v;$('#follow').setAttribute('aria-pressed',v);$('#follow').textContent=v?"Kameran följer":"Fri kamera";if(v)stepCam();}
+function userMoved(){if(seq.on&&seq.follow)setFollow(false);}
+function stepCam(){if(seq.follow)flyTo(...steps[seq.step].cam);}
+function updPlay(){const b=$('#splay');b.textContent=seq.play?'❚❚':'▶';b.setAttribute('aria-label',seq.play?"Paus":"Spela");}
+function togglePlay(){seq.play=!seq.play;updPlay();}
+function setStep(i,user){i=Math.max(0,Math.min(steps.length-1,i));seq.step=i;seq.t=0;ssel.value=i;
+  pieces.forEach((g,k)=>{g.visible=k<=i;g.position.y=0;});seq.drop=i>0&&i<10?i:-1;seq.dropT=0;
+  if(i===10){seq.descend=0;pillar.visible=true;}else pillar.visible=false;
+  fillCard(steps[i]);shown='seq';stepCam();}
+function setSeq(on){seq.on=on;document.body.classList.toggle('raising',on);$('#btnSeq').setAttribute('aria-pressed',on);moses.visible=on;
+  if(on){forced=null;seq.play=true;updPlay();seq.follow=true;$('#follow').setAttribute('aria-pressed',true);$('#follow').textContent="Kameran följer";const m=steps[0].mo;moses.position.set(m[0],0,m[1]);setStep(0,true);}
+  else{pieces.forEach(g=>{g.visible=true;g.position.y=0;});pillar.visible=true;pillar.position.y=0;seq.glory=0;glory.visible=false;seq.step=10;shown=null;card.classList.add('hide');}}
+function seqUpdate(dt,t){
+  if(seq.play){seq.t+=dt;if(seq.t>=steps[seq.step].dur){if(seq.step<steps.length-1)setStep(seq.step+1);else{seq.play=false;updPlay();}}}
+  if(seq.drop>0){seq.dropT=Math.min(1,seq.dropT+dt/1.8);const e=1-(1-seq.dropT)**3,g=pieces[seq.drop];g.position.y=seq.drop===2?7*(1-e):-12*(1-e);if(seq.dropT>=1)seq.drop=-1;}
+  if(seq.step===10){seq.descend=Math.min(1,seq.descend+dt/6);const e=1-(1-seq.descend)**2;pillar.position.y=150*(1-e)-4*e;}
+  seq.glory+=((seq.step===10&&seq.descend>.6?1:0)-seq.glory)*Math.min(1,dt*.5);
+  const m=steps[seq.step].mo,dx=m[0]-moses.position.x,dz=m[1]-moses.position.z,d=Math.hypot(dx,dz);
+  if(d>.05){const s=Math.min(d,dt*5);moses.position.x+=dx/d*s;moses.position.z+=dz/d*s;moses.rotation.y=Math.atan2(dx,dz);moses.position.y=Math.abs(Math.sin(t*6))*.06;}
+  else{moses.position.y=0;moses.rotation.y+=wrap(Math.atan2(m[2]-moses.position.x,m[3]-moses.position.z)-moses.rotation.y)*Math.min(1,dt*4);}
+}
+$('#btnSeq').addEventListener('click',()=>{setSeq(!seq.on);$('#btnSeq').blur();});
+$('#splay').addEventListener('click',togglePlay);
+$('#sprev').addEventListener('click',()=>setStep(seq.step-1,true));$('#snext').addEventListener('click',()=>setStep(seq.step+1,true));
+ssel.addEventListener('change',()=>{setStep(+ssel.value,true);ssel.blur();});
+$('#follow').addEventListener('click',()=>setFollow(!seq.follow));
+
+/* ---------- plan ---------- */
+const mapC=$('#map'),mg=mapC.getContext('2d');let MW=200,MH=97;
+const Z0=-12,Z1=112,X0=-30,X1=30,mx=z=>(z-Z0)/(Z1-Z0)*MW,my=x=>(X1-x)/(X1-X0)*MH;
+function mrect(x0,x1,z0,z1,c){mg.fillStyle=c;mg.fillRect(mx(z0),my(x1),mx(z1)-mx(z0),my(x0)-my(x1));}
+function drawMap(){mg.clearRect(0,0,MW,MH);mrect(-30,30,-12,112,'#5e4b35');mrect(-25,25,0,100,'#e8dcc0');mrect(-5.5,5.5,19.5,50,'#3a3029');mrect(-5,5,30,50,'#d8b25a');mrect(-5,5,20,30,'#f2d27a');
+  mrect(-2.5,2.5,69.5,74.5,'#8a5527');mg.fillStyle='#8a5527';mg.beginPath();mg.arc(mx(60),my(0),2.5,0,7);mg.fill();mrect(-10,10,99.4,100.6,'#5b2a7a');
+  const px=mx(P.z),py=my(P.x),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),sx=fz,sy=-fx;
+  mg.fillStyle='rgba(255,240,200,.28)';mg.beginPath();mg.moveTo(px,py);mg.lineTo(px+(sx*Math.cos(.5)-sy*Math.sin(.5))*22,py+(sx*Math.sin(.5)+sy*Math.cos(.5))*22);mg.lineTo(px+(sx*Math.cos(-.5)-sy*Math.sin(-.5))*22,py+(sx*Math.sin(-.5)+sy*Math.cos(-.5))*22);mg.fill();
+  mg.fillStyle='#e0334c';mg.strokeStyle='#fff';mg.lineWidth=1.5;mg.beginPath();mg.arc(Math.max(4,Math.min(MW-4,px)),Math.max(4,Math.min(MH-4,py)),4,0,7);mg.fill();mg.stroke();}
+function sizeMap(){const r=mapC.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio,2);mapC.width=Math.round(r.width*d);mapC.height=Math.round(r.height*d);mg.setTransform(d,0,0,d,0,0);MW=r.width;MH=r.height;}
+function onResize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();sizeMap();}
+addEventListener('resize',onResize);
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock();let frame=0,lastLoc='';
+function tick(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
+  if(!started){const a=t*.05;camera.position.set(Math.sin(a)*90,34,50+Math.cos(a)*90);camera.lookAt(0,6,48);}
+  else{
+    let f=0,s=0;if(keys.KeyW||keys.ArrowUp)f++;if(keys.KeyS||keys.ArrowDown)f--;if(keys.KeyA)s--;if(keys.KeyD)s++;
+    if(keys.ArrowLeft){P.yaw+=1.8*dt;flight=null;userMoved();}if(keys.ArrowRight){P.yaw-=1.8*dt;flight=null;userMoved();}
+    f-=jv.y;s+=jv.x;
+    if(Math.abs(f)>.05||Math.abs(s)>.05){flight=null;const l=Math.max(1,Math.hypot(f,s));f/=l;s/=l;const sp=(keys.ShiftLeft||keys.ShiftRight?14:6)*dt,sn=Math.sin(P.yaw),cs=Math.cos(P.yaw);move((-sn*f+cs*s)*sp,(-cs*f-sn*s)*sp);walkPh+=dt*9*Math.hypot(f,s);P.y+=(EYE-P.y)*Math.min(1,dt*2.5);userMoved();}
+    if(seq.on)seqUpdate(dt,t);
+    if(flight){flight.t+=dt/flight.d;const k=Math.min(1,flight.t),q=k<.5?2*k*k:1-(-2*k+2)**2/2,A=flight.a,B=flight.b;P.x=A.x+(B.x-A.x)*q;P.y=A.y+(B.y-A.y)*q;P.z=A.z+(B.z-A.z)*q;P.yaw=A.yaw+(B.yaw-A.yaw)*q;P.pitch=A.pitch+(B.pitch-A.pitch)*q;if(k>=1)flight=null;}
+    camera.position.set(P.x,P.y+Math.sin(walkPh)*.05,P.z);camera.rotation.set(P.pitch,P.yaw,0);
+    if(frame%8===0){if(!seq.on)showCard(nearest());const loc=region(P.x,P.z);if(loc!==lastLoc){$('#loc').textContent=loc;lastLoc=loc;}}
+    drawMap();
+  }
+  for(const fl of flames)fl.m.scale.y=1+.2*Math.sin(t*14+fl.ph)+.08*Math.sin(t*31+fl.ph*2);
+  fireLight.intensity=1.5+.35*Math.sin(t*9)+.2*Math.sin(t*23);
+  if(pillar.visible)pPuffs.forEach(p=>{p.y+=dt*1.6;if(p.y>140)p.y=9;const a=p.a+t*.08,x=Math.cos(a)*p.r,z=30+Math.sin(a)*p.r;p.d.position.set(x,p.y,z);p.f.position.set(x,p.y,z);});
+  if(night)pillarLight.intensity=2.6+.5*Math.sin(t*3)+.3*Math.sin(t*7.3);
+  smoke.forEach(o=>{o.k=(o.k+dt*.07)%1;o.s.position.set(o.x+o.k*6,3.6+o.k*22,o.z-o.k*3);const sc=1.5+o.k*7;o.s.scale.set(sc,sc,1);o.s.material.opacity=.5*Math.sin(o.k*Math.PI);});
+  incense.forEach(o=>{o.k=(o.k+dt*.09)%1;o.s.position.set(Math.sin(t+o.k*9)*.3,2.2+o.k*7,32);const sc=.4+o.k*2.6;o.s.scale.set(sc,sc,1);o.s.material.opacity=.35*Math.sin(o.k*Math.PI);});
+  glory.visible=seq.glory>.01;gloryMat.opacity=seq.glory*.5;if(glory.visible)gPuffs.forEach(p=>p.s.position.set(p.x+Math.sin(t*.2+p.ph)*.8,p.y+Math.sin(t*.13+p.ph)*.5,p.z+Math.cos(t*.17+p.ph)*1.2));
+  renderer.render(scene,camera);frame++;requestAnimationFrame(tick);}
+applyCov();onResize();tick();
+const nav=t=>{try{if(window.parent!==window){window.parent.postMessage({site:t},'*');return;}}catch(err){}location.href='index.html#'+t;};
+$('#swap').addEventListener('click',()=>{if(document.exitPointerLock)document.exitPointerLock();nav('home');});
+$('#goHome').addEventListener('click',()=>nav('home'));
+}
+</script>
+<script>
+{document.querySelectorAll('.langBtn').forEach(b=>b.addEventListener('click',()=>{const l=b.lang;try{localStorage.setItem('gwu-lang',l);}catch(e){}try{if(parent!==window)parent.postMessage({lang:l},'*');}catch(e){}location.href=b.dataset.href;}));}
+</script>
+</body>
+</html>

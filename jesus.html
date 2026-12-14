@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Life of Jesus</title>
+<meta name="claude:search" content="An illustrated guide to the life of Jesus, from His birth in Bethlehem through His ministry in Galilee and Judea to the road up to Jerusalem. A map of the land and a station-by-station reading show each event, how Jesus lived as the Son with His Father, and how He fulfilled the temple, the tabernacle and the exodus. Scripture is quoted from the King James Version.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div id="bar">
+      <button id="home" type="button">⇄ All sites</button>
+      <button id="christ" type="button" aria-pressed="true">Shadow and fulfilment</button>
+    </div>
+    <h1>The Life of Jesus</h1>
+    <p class="sub">“The Word was made flesh, and dwelt among us” — the One the tabernacle and the temples were pointing to.</p>
+    <div class="intro">
+      <p>Follow Jesus from Bethlehem to the road up to Jerusalem, eighteen stations from the four Gospels. Each one has what happened, how Jesus lived as the Son with His Father, and how the event answers the tabernacle, the temple and the exodus you can explore elsewhere on this site.</p>
+    </div>
+    <div class="two">
+      <section class="road a">
+        <h2>The true Son</h2>
+        <p>God called Israel “my son, even my firstborn” (Exodus 4:22), but in the wilderness they acted like slaves. Jesus walks the same road as the Son who trusts: “I do always those things that please him” (John 8:29). He comes to make others sons too: “If the Son therefore shall make you free, ye shall be free indeed” (John 8:36).</p>
+      </section>
+      <section class="road b">
+        <h2>The true temple</h2>
+        <p>The tabernacle was where God dwelt among His people. John says the Word “dwelt among us” — literally pitched His tent — “and we beheld his glory” (John 1:14). Jesus spoke of “the temple of his body” (John 2:21). Wherever He went, God was present with His people.</p>
+      </section>
+    </div>
+  </div>
+  <hr class="rule">
+</header>
+
+<section id="journey">
+  <div class="wrap grid">
+    <div class="left">
+      <div class="map">
+        <svg id="map" viewBox="0 0 400 560" role="img" aria-label="Map of Galilee, Samaria and Judea, showing the places of Jesus' life">
+          <defs>
+            <pattern id="hills" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 11 q5 -6 11 0 t11 0" fill="none" stroke="#a8875a" stroke-width="1" opacity=".4"/></pattern>
+            <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#23476a"/><stop offset="1" stop-color="#2f5a80"/></linearGradient>
+          </defs>
+          <rect width="400" height="560" fill="#c9a874"/>
+          <rect width="400" height="560" fill="url(#hills)"/>
+          <path d="M120 60 C170 90 240 80 260 160 C250 200 230 220 240 260 L120 260 C110 200 100 140 120 60Z" fill="#8b9a55" opacity=".35"/>
+          <path d="M0 0H175L168 33L140 100L132 118L101 143L95 160L81 225L42 338L10 410L0 425Z" fill="url(#sea)"/>
+          <path d="M282 112 C292 112 296 128 294 146 C292 166 286 176 278 176 C268 176 264 160 265 142 C266 124 272 112 282 112Z" fill="#2f5a80"/>
+          <path d="M296 30 C292 60 288 84 284 112 M279 176 C284 200 270 222 278 248 C286 276 266 300 274 330 C280 356 264 380 268 404" fill="none" stroke="#3a6d93" stroke-width="3"/>
+          <path d="M268 404 C278 410 282 440 278 480 C276 520 266 548 256 552 C244 548 240 520 242 480 C244 440 252 410 268 404Z" fill="#2f5a80"/>
+          <g fill="#5b4126" font-style="italic" text-anchor="middle" font-size="16">
+            <text x="200" y="88" font-size="19" letter-spacing="2">GALILEE</text>
+            <text x="150" y="300" font-size="18" letter-spacing="2">SAMARIA</text>
+            <text x="120" y="455" font-size="18" letter-spacing="2">JUDEA</text>
+            <text x="350" y="220">Decapolis</text>
+            <text x="330" y="340">Perea</text>
+            <text x="205" y="470" font-size="13">Wilderness of Judea</text>
+          </g>
+          <g fill="#cfe0ee" font-style="italic" text-anchor="middle" font-size="14">
+            <text x="40" y="250" transform="rotate(-70 40 250)">The Great Sea</text>
+            <text x="318" y="160" font-size="12">Sea of Galilee</text>
+            <text x="300" y="520" font-size="12">Dead Sea</text>
+            <text x="300" y="285" font-size="12">Jordan</text>
+          </g>
+          <path d="M60 520 l-30 30" stroke="#6b4a2a" stroke-width="2" stroke-dasharray="4 4"/>
+          <path id="trail" d="" fill="none" stroke="#9b1c30" stroke-width="2" stroke-linejoin="round" opacity=".38"/>
+          <path id="leg" d="" fill="none" stroke="#9b1c30" stroke-width="4" stroke-linecap="round"/>
+          <g id="places"></g>
+        </svg>
+      </div>
+      <p class="cap">Places are shown where they are generally located; some, like the site of the baptism and the mount of transfiguration, are traditions. The order of events follows a common harmony of the Gospels; its details are debated.</p>
+      <div class="strip" id="strip" aria-label="The stations by period"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <article class="right" id="station" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:26px">
+    <h2>Shadow and substance</h2>
+    <p class="lead">Again and again Jesus took what the tabernacle, the temple and the exodus had shown in pictures and said that it was about Him.</p>
+    <div class="vs" id="vs"></div>
+    <div class="close">
+      <p>After His resurrection Jesus walked with two disciples to Emmaus, and “beginning at Moses and all the prophets, he expounded unto them in all the scriptures the things concerning himself” (Luke 24:27). The whole of this site follows that walk.</p>
+    </div>
+    <p class="about">Scripture quotations are from the King James Version. “In the New Testament” marks links the New Testament itself makes; “A Christian reading” marks traditional interpretations, which Christians hold with differing confidence. Jewish tradition reads these texts differently. Dates are approximate: Jesus was probably born a little before 4 BC, when Herod the Great died, and His ministry lasted between one and three years, depending on how John’s Passovers are counted.</p>
+  </div>
+</section>
+
+<script>
+{
+const NT='In the New Testament',CR='A Christian reading';
+const PL=[
+ {n:'Bethlehem',x:168,y:425,lx:-10,a:'end'},
+ {n:'Egypt',x:30,y:548,lx:12,ly:0},
+ {n:'Nazareth',x:196,y:175,lx:-10,ly:18,a:'end'},
+ {n:'Jerusalem',x:176,y:405,lx:-10,ly:-6,a:'end'},
+ {n:'The Jordan',x:268,y:390,lx:10,ly:2},
+ {n:'Wilderness',x:228,y:428,lx:10,ly:14},
+ {n:'Cana',x:208,y:156,lx:-10,ly:10,a:'end'},
+ {n:'Sychar',x:190,y:297,lx:10,ly:4},
+ {n:'Capernaum',x:271,y:118,lx:-10,ly:0,a:'end'},
+ {n:'Mount of Beatitudes',x:263,y:124,lx:-10,ly:22,a:'end',fs:13},
+ {n:'Gergesa',x:298,y:146,lx:10,ly:4},
+ {n:'Bethsaida',x:290,y:106,lx:8,ly:-6},
+ {n:'Caesarea Philippi',x:305,y:38,lx:-10,ly:4,a:'end'},
+ {n:'Mount Tabor',x:221,y:180,lx:10,ly:10},
+ {n:'Bethany',x:186,y:410,lx:10,ly:14},
+ {n:'Jericho',x:235,y:385,lx:-6,ly:-10,a:'end'}
+];
+const S=[
+{t:'Born in Bethlehem',p:0,w:'About 6–4 BC',f:'Luke 2:1–20 · Matthew 1:18–2:12 · John 1:14',
+ h:['A census brought Joseph and Mary from Nazareth to Bethlehem, the town of David. There Mary “brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn” (Luke 2:7).','Angels told shepherds in the fields, and wise men from the east followed a star to worship Him (Matthew 2:1–11).'],
+ son:'The angel told Mary, “that holy thing which shall be born of thee shall be called the Son of God” (Luke 1:35). He was named Jesus, “for he shall save his people from their sins” (Matthew 1:21), and Emmanuel, “God with us” (1:23).',
+ x:[[NT,'“The Word was made flesh, and dwelt among us” (John 1:14). The Greek word for “dwelt” means “pitched his tent”: God tabernacling among His people again.'],[NT,'Matthew quotes Micah: out of Bethlehem “shall come a Governor, that shall rule my people Israel” (Matthew 2:6; Micah 5:2).'],[CR,'Bethlehem means “house of bread”. Christians have long noted that the bread of life was laid in a feeding trough in the house of bread.']]},
+{t:'Out of Egypt',p:1,w:'Infancy',f:'Matthew 2:13–23',
+ h:['Warned in a dream, Joseph took the child and His mother by night into Egypt, escaping Herod, who killed the boys of Bethlehem.','After Herod died they returned, and settled in Nazareth in Galilee (2:19–23).'],
+ son:'The Father protects His Son through an earthly father who listens and obeys at once, by night.',
+ x:[[NT,'Matthew says this fulfilled Hosea: “Out of Egypt have I called my son” (Matthew 2:15; Hosea 11:1). Hosea was speaking of Israel’s exodus. Jesus relives Israel’s story — into Egypt and out again — as the true Son.'],[CR,'A tyrant killing Hebrew boys, and one child saved, echoes Pharaoh and Moses (Exodus 1–2). Jesus is the new Moses who will lead a greater exodus.']]},
+{t:'In His Father’s house',p:3,w:'Age twelve',f:'Luke 2:41–52',
+ h:['At twelve, Jesus went with His family to Jerusalem for Passover. On the way home they found He was missing, and after three days found Him in the temple, “sitting in the midst of the doctors, both hearing them, and asking them questions” (2:46).','He went home with them “and was subject unto them”, and “increased in wisdom and stature, and in favour with God and man” (2:51–52).'],
+ son:'His first recorded words: “How is it that ye sought me? wist ye not that I must be about my Father’s business?” (2:49) — or, as many translate it, “in my Father’s house”. At twelve He already knew the temple as His Father’s house and Himself as the Son.',
+ x:[[CR,'Lost for three days and found in the Father’s house, at Passover: many have seen here a first hint of the three days between the cross and the resurrection.'],[CR,'This was Herod’s temple — the same courts you can walk in the Herod’s temple walkthrough.']],
+ go:[['herod','Walk through Herod’s temple']]},
+{t:'Baptism in the Jordan',p:4,w:'About AD 27–29',f:'Matthew 3:13–17 · John 1:28–34',
+ h:['John the Baptist was baptising at the Jordan, calling Israel to repent. Jesus came to be baptised; John protested, but Jesus said, “thus it becometh us to fulfil all righteousness” (Matthew 3:15).','As He came up out of the water, the heavens opened, the Spirit came down like a dove, and a voice said, “This is my beloved Son, in whom I am well pleased” (3:17).'],
+ son:'Before He had preached a sermon or done a miracle, the Father declared His delight in Him. Sonship comes before service — the opposite of the slave’s world, where worth is earned by work.',
+ x:[[NT,'John pointed to Him: “Behold the Lamb of God, which taketh away the sin of the world” (John 1:29) — the Passover lamb and the altar’s daily lamb in one person.'],[CR,'Israel passed through the Red Sea and later the Jordan to enter the land. Jesus begins His mission by going down into the Jordan — the new exodus begins in the water, as Paul pictured the sea crossing as a baptism (1 Corinthians 10:2).']]},
+{t:'Forty days in the wilderness',p:5,w:'After the baptism',f:'Matthew 4:1–11 · Luke 4:1–13',
+ h:['The Spirit led Jesus into the wilderness, where He fasted forty days and was tempted by the devil: to turn stones into bread, to throw Himself from the temple, and to worship Satan for the kingdoms of the world.','He answered each time from Deuteronomy, the book of Israel’s wilderness years, and the devil left Him.'],
+ son:'Each temptation began, “If thou be the Son of God” (4:3, 6). Satan attacked the very word the Father had just spoken at the baptism. Jesus did not need to prove it; He trusted the Father to feed and protect Him.',
+ x:[[NT,'His three answers all come from Israel’s wilderness: “Man shall not live by bread alone” (Deuteronomy 8:3), “Thou shalt not tempt the Lord thy God” (6:16, remembering Massah), and “Thou shalt worship the Lord thy God, and him only shalt thou serve” (6:13).'],[CR,'Israel was tested forty years and grumbled; Jesus was tested forty days and trusted. Where God’s son Israel failed, the Son succeeded — for them.']],
+ go:[['wilderness','Follow Israel’s wilderness journey']]},
+{t:'Water into wine at Cana',p:6,w:'The first sign',f:'John 2:1–11',
+ h:['At a wedding in Cana the wine ran out. Jesus had six stone water pots, “after the manner of the purifying of the Jews”, filled to the brim with water, and it became wine — the best wine, kept until last (2:6–10).','“This beginning of miracles did Jesus in Cana of Galilee, and manifested forth his glory; and his disciples believed on him” (2:11).'],
+ son:'“Mine hour is not yet come” (2:4). Even in a small kindness Jesus kept time with the Father’s plan.',
+ x:[[CR,'The water was for ritual washing, like the laver in the court of the tabernacle. Jesus fills the vessels of purification with the wine of a wedding feast: the old washings give way to joy.'],[NT,'“Manifested forth his glory” (2:11): the glory that filled the tabernacle (Exodus 40:34) is now seen in Jesus.']]},
+{t:'“Destroy this temple”',p:3,w:'First Passover of the ministry',f:'John 2:13–3:21',
+ h:['At Passover Jesus found traders and money-changers in the temple courts. He made a whip of cords and drove them out: “make not my Father’s house an house of merchandise” (2:16).','Asked for a sign, He said, “Destroy this temple, and in three days I will raise it up” (2:19). By night a Pharisee named Nicodemus came to Him and heard, “Ye must be born again” (3:7).'],
+ son:'“My Father’s house” again (2:16). And to Nicodemus: “God so loved the world, that he gave his only begotten Son” (3:16).',
+ x:[[NT,'“He spake of the temple of his body. When therefore he was risen from the dead, his disciples remembered that he had said this” (John 2:21–22).'],[NT,'“As Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up” (John 3:14; Numbers 21:8–9) — a wilderness sign pointing to the cross.']],
+ go:[['herod','Walk through Herod’s temple']]},
+{t:'The woman at the well',p:7,w:'Passing through Samaria',f:'John 4:1–42',
+ h:['Tired at midday by Jacob’s well near Sychar, Jesus asked a Samaritan woman for a drink. He offered her “living water … a well of water springing up into everlasting life” (4:10, 14).','She asked where God should be worshipped, on this mountain (Gerizim) or in Jerusalem. Jesus told her He was the Messiah, and many in her town believed (4:20–26, 39–42).'],
+ son:'“The hour cometh … when the true worshippers shall worship the Father in spirit and in truth: for the Father seeketh such to worship him” (4:23). The Father is not a distant master but One who seeks worshippers.',
+ x:[[NT,'“Neither in this mountain, nor yet at Jerusalem, worship the Father” (4:21). The holy place is no longer one mountain or building, because the true temple is standing at the well.'],[CR,'The living water recalls the rock in the wilderness and the river flowing from Ezekiel’s temple (Ezekiel 47:1–12).']]},
+{t:'Liberty to the captives',p:2,w:'Return to Galilee',f:'Luke 4:16–30',
+ h:['In the synagogue of His home town Jesus read from Isaiah: “The Spirit of the Lord is upon me, because he hath anointed me to preach the gospel to the poor … to preach deliverance to the captives … to set at liberty them that are bruised” (4:18). Then He said, “This day is this scripture fulfilled in your ears” (4:21).','The people grew angry and tried to throw Him off a cliff, but He passed through them and went on His way (4:28–30).'],
+ son:'“Is not this Joseph’s son?” (4:22) they asked. They saw a carpenter’s son; He knew whose Son He was.',
+ x:[[NT,'Jesus announces His mission as a new exodus: freedom for captives. He would bring people out not of Egypt but out of every bondage — sin, fear, sickness, shame.'],[CR,'“The acceptable year of the Lord” (4:19) recalls the Jubilee (Leviticus 25), when slaves went free and land returned home.']]},
+{t:'Fishers of men at Capernaum',p:8,w:'The Galilean ministry',f:'Mark 1:16–39 · Luke 5:1–11',
+ h:['By the Sea of Galilee Jesus called Simon, Andrew, James and John: “Come ye after me, and I will make you to become fishers of men” (Mark 1:17). They left their nets.','Capernaum became His home. He taught in its synagogue, cast out an unclean spirit, healed Peter’s mother-in-law, and that evening healed many at the door (1:21–34).'],
+ son:'“In the morning, rising up a great while before day, he went out, and departed into a solitary place, and there prayed” (1:35). The busiest days began alone with the Father.',
+ x:[[CR,'At the tabernacle only priests could come near. Jesus calls ordinary fishermen to follow Him closely — the start of the “royal priesthood” Peter would later write about (1 Peter 2:9).']]},
+{t:'The Sermon on the Mount',p:9,w:'The Galilean ministry',f:'Matthew 5–7',
+ h:['Seeing the crowds, Jesus went up on a mountain and taught: the Beatitudes, salt and light, the deeper meaning of the law, giving, prayer and fasting in secret, treasures in heaven, and the house built on the rock.'],
+ son:'The sermon is full of the Father: “your Father which seeth in secret” (6:4); “After this manner therefore pray ye: Our Father which art in heaven” (6:9); “your heavenly Father knoweth that ye have need of all these things” (6:32); “how much more shall your Father which is in heaven give good things to them that ask him?” (7:11). This is the cure for the slave mind of the wilderness.',
+ x:[[CR,'Moses received the law on a mountain; Jesus gives His teaching on a mountain, with authority: “Ye have heard that it was said … But I say unto you” (5:21–22). Many read Him as the new Moses.'],[CR,'“Give us this day our daily bread” (6:11) is the manna lesson turned into a prayer, and “Take therefore no thought for the morrow” (6:34) is the cure for hoarding.']]},
+{t:'Storm and the Gadarene',p:10,w:'The Galilean ministry',f:'Mark 4:35–5:20',
+ h:['Crossing the lake by night, a great storm arose while Jesus slept. The disciples woke Him: “carest thou not that we perish?” He rebuked the wind and said to the sea, “Peace, be still” (4:38–39).','On the eastern shore He freed a man possessed by a legion of demons, who had lived among the tombs, bound with chains he kept breaking (5:1–15).'],
+ son:'Asleep in a storm, Jesus shows a Son’s rest in the Father’s care. His question goes to the heart of the slave mind: “Why are ye so fearful? how is it that ye have no faith?” (4:40).',
+ x:[[CR,'The disciples’ cry, “carest thou not that we perish?”, echoes Israel at the Red Sea and at Massah. Again the One who commands the waters answers fear with deliverance.'],[CR,'The man in chains, freed and sent home “to thy friends” (5:19), is a picture of the exodus in one life: from bondage to belonging.']]},
+{t:'Bread in the wilderness',p:11,w:'Near the third Passover',f:'Mark 6:30–44 · John 6',
+ h:['In a desert place near Bethsaida Jesus fed five thousand men, besides women and children, with five loaves and two fish. Twelve baskets of fragments were left over.','The next day in Capernaum the crowd asked for a sign like the manna. Jesus told them, “I am the bread of life” (John 6:35).'],
+ son:'“Moses gave you not that bread from heaven; but my Father giveth you the true bread from heaven” (John 6:32). And: “I came down from heaven, not to do mine own will, but the will of him that sent me” (6:38).',
+ x:[[NT,'“Your fathers did eat manna in the wilderness, and are dead … I am the living bread which came down from heaven” (John 6:49–51). The manna of the wilderness pointed to Him.'],[CR,'The twelve loaves of showbread stood before God in the holy place every sabbath (Leviticus 24:5–8). The twelve baskets left over are often read as bread enough for all Israel, and more.']]},
+{t:'“Thou art the Christ”',p:12,w:'Toward the end of the Galilean ministry',f:'Matthew 16:13–28',
+ h:['Far north, at Caesarea Philippi, Jesus asked His disciples, “Whom say ye that I am?” Peter answered, “Thou art the Christ, the Son of the living God” (16:15–16).','From then on Jesus began to tell them that He must go to Jerusalem, suffer, be killed, and be raised on the third day (16:21).'],
+ son:'“Flesh and blood hath not revealed it unto thee, but my Father which is in heaven” (16:17). The Father shows who the Son is.',
+ x:[[NT,'“Upon this rock I will build my church” (16:18). Jesus speaks of building a new house: a people in whom God dwells. Paul calls them “an holy temple in the Lord … an habitation of God through the Spirit” (Ephesians 2:21–22).']]},
+{t:'The transfiguration',p:13,w:'About a week later',f:'Luke 9:28–36 · 2 Peter 1:16–18',
+ h:['Jesus took Peter, James and John up a mountain to pray. His face shone and His clothing became white and glistering. Moses and Elijah appeared and “spake of his decease which he should accomplish at Jerusalem” (9:31).','Peter offered to make three tabernacles. A cloud overshadowed them, and a voice said, “This is my beloved Son: hear him” (9:35).'],
+ son:'For the second time the Father speaks from heaven, now adding: “hear him”. The Son is the one to listen to, above even Moses and Elijah.',
+ x:[[NT,'The Greek word for His “decease” in 9:31 is exodos. Jesus’ death and resurrection in Jerusalem is the new exodus.'],[NT,'The cloud that overshadowed them is the cloud of glory that covered the tabernacle and led Israel (Exodus 40:34–38). Peter wanted to build tabernacles; the glory was already dwelling in Jesus (2 Peter 1:16–18).'],[CR,'Moses’ face shone after speaking with God (Exodus 34:29); Jesus’ face shines with His own glory.']]},
+{t:'Living water at the Feast of Tabernacles',p:3,w:'Autumn, about six months before the cross',f:'John 7–8',
+ h:['At the Feast of Tabernacles, when Israel lived in booths to remember the wilderness, water was poured out at the temple altar each day and great lamps were lit in the Court of the Women, according to later Jewish writings (Mishnah Sukkah 4–5).','“In the last day, that great day of the feast, Jesus stood and cried, saying, If any man thirst, let him come unto me, and drink” (John 7:37). Then He said, “I am the light of the world” (8:12).'],
+ son:'“I do nothing of myself; but as my Father hath taught me, I speak these things … for I do always those things that please him” (8:28–29). And to those who said they had never been slaves: “Whosoever committeth sin is the servant of sin … If the Son therefore shall make you free, ye shall be free indeed” (8:34–36).',
+ x:[[NT,'At the feast remembering the rock that gave water and the pillar that gave light, Jesus says He is both: the living water (7:37–39) and the light of the world (8:12).'],[NT,'“Before Abraham was, I am” (8:58) — the name God gave Moses at the bush (Exodus 3:14).']],
+ go:[['herod','See the Court of the Women']]},
+{t:'Lazarus raised at Bethany',p:14,w:'Shortly before the last Passover',f:'John 11',
+ h:['Jesus’ friend Lazarus fell sick and died. Jesus came to Bethany four days later. He told Martha, “I am the resurrection, and the life” (11:25). He wept at the grave.','Standing at the tomb He cried, “Lazarus, come forth”, and the dead man came out, bound in grave clothes. “Loose him, and let him go” (11:43–44).'],
+ son:'Before calling Lazarus, Jesus prayed: “Father, I thank thee that thou hast heard me. And I knew that thou hearest me always” (11:41–42). This is the Son’s confidence that the slave never had.',
+ x:[[CR,'“Loose him, and let him go” sounds like the exodus command, “Let my people go”, carried all the way to the last enemy, death.'],[NT,'After this the council plotted His death; Caiaphas said, “it is expedient for us, that one man should die for the people” (11:50). John says he prophesied without knowing it (11:51–52).']]},
+{t:'Jericho: seeking the lost',p:15,w:'The last journey up to Jerusalem',f:'Luke 18:35–19:10',
+ h:['On the road up to Jerusalem, blind Bartimaeus cried, “Jesus, thou son of David, have mercy on me”, and received his sight (Luke 18:38–43; Mark 10:46–52).','In Jericho the tax collector Zacchaeus climbed a sycamore tree to see Him. Jesus called him down and stayed at his house, and Zacchaeus gave half his goods to the poor (19:1–8).'],
+ son:'“This day is salvation come to this house, forasmuch as he also is a son of Abraham. For the Son of man is come to seek and to save that which was lost” (19:9–10). The Son goes looking for lost sons.',
+ x:[[CR,'Joshua began the conquest of the land at Jericho. Jesus — Yeshua, the same name — comes to Jericho not to destroy but to save, and from here He goes up to Jerusalem.']],
+ go:[['passion','Continue to the last week']]}
+];
+const G=[['Birth and hidden years',0,2],['Beginnings',3,7],['In Galilee',8,13],['Toward Jerusalem',14,17]];
+const V=[
+ ['The tabernacle','God dwelt in a tent among Israel','Exodus 25:8; 40:34','The Word “dwelt among us”, full of grace and truth','John 1:14'],
+ ['The temple','Solomon’s and Herod’s houses of stone','1 Kings 8; John 2:20','“The temple of his body”','John 2:19–21'],
+ ['The Passover lamb','A lamb without blemish, no bone broken','Exodus 12:5, 46','“Behold the Lamb of God”','John 1:29; 19:36'],
+ ['The manna','Bread from heaven in the wilderness','Exodus 16:4','“I am the bread of life”','John 6:35, 51'],
+ ['The rock','Water from the struck rock','Exodus 17:6','“If any man thirst, let him come unto me”','John 7:37; 1 Corinthians 10:4'],
+ ['The pillar of fire','Light for the camp by night','Exodus 13:21','“I am the light of the world”','John 8:12'],
+ ['The bronze serpent','Lifted up so the dying could live','Numbers 21:8–9','“So must the Son of man be lifted up”','John 3:14–15'],
+ ['The exodus','Israel brought out of Egypt','Exodus 12–14','His exodos accomplished at Jerusalem','Luke 9:31'],
+ ['The son','“Israel is my son” — but slave-minded','Exodus 4:22','“This is my beloved Son, in whom I am well pleased”','Matthew 3:17']
+];
+window.STORY={S,PL,G,V,VH:['Shadow','Fulfilment'],sonTitle:'The Son and the Father',xTitle:'Shadow and fulfilment'};
+}
+</script>
+<script src="i18n.js"></script>
+<script src="jesus.sv.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Into the Land</title>
+<meta name="claude:search" content="An illustrated overview of the Old Testament from Joshua to the birth of Jesus: the conquest, the judges, Ruth, Samuel, David, Solomon's temple, the divided kingdom, Elijah, the exiles to Assyria and Babylon, the return, the second temple and the silent centuries. A map of the land of Israel and a station-by-station reading follow God as Father to a wandering son, and how Christians read each part as pointing to Christ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div id="bar">
+      <button id="home" type="button">⇄ All sites</button>
+      <button id="christ" type="button" aria-pressed="true">Pointing to Christ</button>
+    </div>
+    <h1>Into the Land</h1>
+    <p class="sub">From the walls of Jericho to “the fulness of the time”: Joshua to the eve of Jesus’ birth.</p>
+    <div class="intro">
+      <p>Sixteen stations across about fourteen centuries: the conquest, the judges, the kings and the temple, the fall of both kingdoms, the exile, the return and the centuries of waiting. It is the story of a son who received his inheritance and kept wandering from his Father. The Father kept sending prophets, and kept promising a King and a new exodus.</p>
+    </div>
+    <div class="two">
+      <section class="road a">
+        <h2>A wandering son</h2>
+        <p>“When Israel was a child, then I loved him, and called my son out of Egypt … I taught Ephraim also to go, taking them by their arms … I drew them with cords of a man, with bands of love” (Hosea 11:1–4). Again and again Israel turned to other gods, and again and again the Father called them back.</p>
+      </section>
+      <section class="road b">
+        <h2>From tent to temple — and beyond</h2>
+        <p>The tabernacle stood at Shiloh, the ark came to Jerusalem, and Solomon built the temple. It was burned by Babylon, rebuilt more humbly, and later enlarged by Herod. Yet Solomon himself prayed, “the heaven and heaven of heavens cannot contain thee; how much less this house that I have builded?” (1 Kings 8:27).</p>
+      </section>
+    </div>
+  </div>
+  <hr class="rule">
+</header>
+
+<section id="journey">
+  <div class="wrap grid">
+    <div class="left">
+      <div class="map">
+        <svg id="map" viewBox="0 0 400 560" role="img" aria-label="Map of the land of Israel, with arrows toward Assyria, Babylon and Egypt">
+          <defs>
+            <pattern id="hills" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 11 q5 -6 11 0 t11 0" fill="none" stroke="#a8875a" stroke-width="1" opacity=".4"/></pattern>
+            <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#23476a"/><stop offset="1" stop-color="#2f5a80"/></linearGradient>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b4a2a"/></marker>
+          </defs>
+          <rect width="400" height="560" fill="#c9a874"/>
+          <rect width="400" height="560" fill="url(#hills)"/>
+          <path d="M0 0H175L168 33L140 100L132 118L101 143L95 160L81 225L42 338L10 410L0 425Z" fill="url(#sea)"/>
+          <path d="M282 112 C292 112 296 128 294 146 C292 166 286 176 278 176 C268 176 264 160 265 142 C266 124 272 112 282 112Z" fill="#2f5a80"/>
+          <path d="M296 30 C292 60 288 84 284 112 M279 176 C284 200 270 222 278 248 C286 276 266 300 274 330 C280 356 264 380 268 404" fill="none" stroke="#3a6d93" stroke-width="3"/>
+          <path d="M268 404 C278 410 282 440 278 480 C276 520 266 548 256 552 C244 548 240 520 242 480 C244 440 252 410 268 404Z" fill="#2f5a80"/>
+          <path d="M60 300 C130 290 230 300 380 300" fill="none" stroke="#6b4a2a" stroke-width="1.5" stroke-dasharray="6 5" opacity=".6"/>
+          <g fill="#5b4126" font-style="italic" text-anchor="middle" font-size="16">
+            <text x="215" y="130" font-size="17" letter-spacing="2">ISRAEL</text>
+            <text x="215" y="148" font-size="12">(the northern kingdom)</text>
+            <text x="130" y="455" font-size="17" letter-spacing="2">JUDAH</text>
+            <text x="60" y="470" font-size="14">Philistia</text>
+            <text x="200" y="22" font-size="14">Phoenicia</text>
+            <text x="350" y="360">Ammon</text>
+            <text x="330" y="470">Moab</text>
+            <text x="340" y="545">Edom</text>
+            <text x="365" y="80">Aram</text>
+            <text x="320" y="310" font-size="11">after Solomon: north | south</text>
+          </g>
+          <g fill="#cfe0ee" font-style="italic" text-anchor="middle" font-size="14">
+            <text x="40" y="250" transform="rotate(-70 40 250)">The Great Sea</text>
+            <text x="318" y="160" font-size="12">Sea of Galilee</text>
+            <text x="300" y="520" font-size="12">Dead Sea</text>
+          </g>
+          <g stroke="#6b4a2a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)">
+            <path d="M330 120 L392 40"/><path d="M300 330 L392 250"/><path d="M110 470 L20 548"/>
+          </g>
+          <g fill="#3a2716" font-size="13" font-style="italic"><text x="392" y="30" text-anchor="end">to Nineveh, Assyria</text><text x="36" y="548">to Egypt</text></g>
+          <path id="trail" d="" fill="none" stroke="#9b1c30" stroke-width="2" stroke-linejoin="round" opacity=".38"/>
+          <path id="leg" d="" fill="none" stroke="#9b1c30" stroke-width="4" stroke-linecap="round"/>
+          <g id="places"></g>
+        </svg>
+      </div>
+      <p class="cap">Places are shown where they are generally located. Babylon lies about 900 km to the east, and is placed at the map’s edge. Dates are approximate; the date of the conquest in particular is debated (about 1400 or 1200 BC).</p>
+      <div class="strip" id="strip" aria-label="The stations by period"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <article class="right" id="station" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:26px">
+    <h2>Promises waiting for a King</h2>
+    <p class="lead">Through these centuries God made promises that no judge, king or priest of Israel fulfilled. The New Testament says they come together in Jesus.</p>
+    <div class="vs" id="vs"></div>
+    <div class="close">
+      <p>“But when the fulness of the time was come, God sent forth his Son, made of a woman, made under the law, to redeem them that were under the law, that we might receive the adoption of sons” (Galatians 4:4–5).</p>
+    </div>
+    <p class="about">Scripture quotations are from the King James Version. “In the New Testament” marks links the New Testament itself makes; “A Christian reading” marks traditional interpretations, which Christians hold with differing confidence. Jewish tradition reads these texts differently. The events between Malachi and the Gospels come from 1 Maccabees and the historian Josephus.</p>
+  </div>
+</section>
+
+<script>
+{
+const NT='In the New Testament',CR='A Christian reading';
+const PL=[
+ {n:'Jericho',x:235,y:385,lx:10,ly:-6},
+ {n:'Shechem',x:190,y:297,lx:-10,ly:4,a:'end'},
+ {n:'Jezreel valley',x:218,y:212,lx:10,ly:4},
+ {n:'Bethlehem',x:168,y:425,lx:-10,ly:4,a:'end'},
+ {n:'Shiloh',x:193,y:335,lx:10,ly:4},
+ {n:'Jerusalem',x:176,y:405,lx:10,ly:6},
+ {n:'Bethel and Dan',x:174,y:368,lx:-10,ly:4,a:'end'},
+ {n:'Mount Carmel',x:122,y:168,lx:10,ly:-6},
+ {n:'Samaria',x:165,y:280,lx:-10,ly:4,a:'end'},
+ {n:'Babylon',x:386,y:252,lx:-10,ly:-10,a:'end'}
+];
+const S=[
+{t:'Jericho: entering the land',p:0,w:'About 1400 or 1200 BC',f:'Joshua 1–6 · Hebrews 11:30–31',
+ h:['After Moses died, God told Joshua, “Be strong and of a good courage … for the LORD thy God is with thee whithersoever thou goest” (1:9). The Jordan stood still and Israel crossed on dry ground, as their parents had crossed the sea (3:16–17). At Gilgal the manna stopped and they ate the produce of the land (5:12).','Rahab, a woman of Jericho, hid the spies and tied a scarlet cord in her window. Israel marched around the city for seven days, the walls fell, and Rahab’s household was saved (6:20–25).'],
+ son:'The new generation, raised in the wilderness on manna and the Father’s presence, did what their parents had refused to do at Kadesh. “This day have I rolled away the reproach of Egypt from off you” (Joshua 5:9).',
+ x:[[NT,'“By faith the walls of Jericho fell down … By faith the harlot Rahab perished not” (Hebrews 11:30–31). Rahab appears in Jesus’ family line (Matthew 1:5).'],[NT,'Joshua’s name is the Hebrew form of Jesus. Hebrews notes that Joshua did not give the final rest: “There remaineth therefore a rest to the people of God” (Hebrews 4:8–9).'],[CR,'The scarlet cord in Rahab’s window, like the blood on the doorposts in Egypt, has long been read as a sign of salvation through Christ’s blood.']],
+ go:[['wilderness','The wilderness journey that led here']]},
+{t:'“Choose you this day”',p:1,w:'End of Joshua’s life',f:'Joshua 21:43–45; 24',
+ h:['“There failed not ought of any good thing which the LORD had spoken unto the house of Israel; all came to pass” (21:45).','Gathering the tribes at Shechem, Joshua retold their story from Abraham to the exodus and said, “choose you this day whom ye will serve … but as for me and my house, we will serve the LORD” (24:15). The people answered, “God forbid that we should forsake the LORD” (24:16).'],
+ son:'The Father had kept every promise. Joshua told them to “put away the gods which your fathers served on the other side of the flood, and in Egypt” (24:14). Even in the land, Egypt’s gods were still in some hearts.',
+ x:[[NT,'“For all the promises of God in him are yea, and in him Amen” (2 Corinthians 1:20).'],[CR,'Joseph’s bones, carried out of Egypt, were finally buried at Shechem (Joshua 24:32) — the end of a journey that began with a promise in Genesis 50.']]},
+{t:'The judges',p:2,w:'About 1350–1050 BC',f:'Judges 2:11–19; 6–8; 21:25',
+ h:['A pattern repeats through the book of Judges: Israel turns to the Baals, enemies oppress them, they cry to the LORD, He raises up a judge to deliver them, and after the judge dies they turn away again (2:11–19).','Gideon was threshing wheat in hiding when the angel called him “thou mighty man of valour” (6:12). With three hundred men, pitchers and torches, he routed the Midianites in the valley of Jezreel (7:1–22).'],
+ son:'“In those days there was no king in Israel: every man did that which was right in his own eyes” (21:25). And yet the Father kept answering their cries: “it repented the LORD because of their groanings” (2:18).',
+ x:[[CR,'Each judge was a temporary saviour who could not change the people’s hearts. Christians read the book as a long cry for a deliverer who would — and for a king after God’s own heart.'],[CR,'God called fearful Gideon “mighty man of valour” before he had done anything (6:12). He names people by what He will make of them, as Jesus renamed Simon “Peter” (John 1:42).']]},
+{t:'Ruth and the redeemer',p:3,w:'In the days of the judges',f:'Ruth 1–4 · Matthew 1:5',
+ h:['In a famine, Naomi’s family left Bethlehem for Moab. Her husband and sons died, and she came home empty with her Moabite daughter-in-law Ruth, who said, “whither thou goest, I will go … thy people shall be my people, and thy God my God” (1:16).','Ruth gleaned in the fields of Boaz, a relative. As kinsman-redeemer, Boaz bought back the family land and married Ruth. Their son Obed was the grandfather of David (4:13–17).'],
+ son:'A foreigner from Moab is welcomed into Israel’s family and comes “under whose wings” — the wings of the God of Israel — “to trust” (2:12).',
+ x:[[NT,'Ruth the Moabitess is named in Jesus’ family line (Matthew 1:5).'],[CR,'Boaz, the near kinsman who freely pays to redeem and marries the outsider, is a classic picture of Christ the Redeemer, who became our kinsman by becoming human (Hebrews 2:11–14).']]},
+{t:'Shiloh: “Give us a king”',p:4,w:'About 1100–1050 BC',f:'1 Samuel 1–4; 8',
+ h:['The tabernacle stood at Shiloh. There Hannah prayed for a son, and gave Samuel to serve the LORD. The boy heard God call in the night and answered, “Speak; for thy servant heareth” (3:10).','Israel took the ark into battle like a charm, and the Philistines captured it. Eli’s daughter-in-law named her son Ichabod: “The glory is departed from Israel” (4:21). Years later the people demanded, “make us a king to judge us like all the nations” (8:5).'],
+ son:'God told Samuel, “they have not rejected thee, but they have rejected me, that I should not reign over them” (8:7). Like the golden calf, they wanted a ruler they could see — someone like the nations had.',
+ x:[[CR,'The departure of the glory from Shiloh is the first of several. It will return to the temple, depart again in Ezekiel’s day, and finally be seen in Jesus: “we beheld his glory” (John 1:14).'],[NT,'Samuel is the first of the prophets who “have likewise foretold of these days” (Acts 3:24).']]},
+{t:'David anointed',p:3,w:'About 1025 BC',f:'1 Samuel 16 · Psalm 23',
+ h:['God sent Samuel to Jesse in Bethlehem to anoint one of his sons. Seeing the eldest, Samuel was sure — but God said, “man looketh on the outward appearance, but the LORD looketh on the heart” (16:7).','The youngest, David, was out keeping the sheep. Samuel anointed him, “and the Spirit of the LORD came upon David from that day forward” (16:13). Soon after he faced Goliath with a sling and five stones.'],
+ son:'The shepherd boy who would sing, “The LORD is my shepherd; I shall not want” (Psalm 23:1) — the opposite of the wilderness cry, “Would to God we had died in Egypt”.',
+ x:[[NT,'Jesus is “the son of David” (Matthew 1:1), born in David’s town of Bethlehem, and He calls Himself “the good shepherd” (John 10:11).'],[CR,'Christ means “anointed”. David was anointed king long before he reigned, as Jesus was proclaimed King long before every knee bows (Philippians 2:10).']]},
+{t:'“He shall be my son”',p:5,w:'About 1000 BC',f:'2 Samuel 5–7 · Psalm 2',
+ h:['David captured Jerusalem and brought the ark there with dancing (6:14–15). Living in a house of cedar, he wanted to build a house for God.','God answered through Nathan that David would not build Him a house; instead God would build David a “house” — a dynasty: “I will set up thy seed after thee … I will stablish the throne of his kingdom for ever. I will be his father, and he shall be my son” (7:12–14).'],
+ son:'This is the great Father-and-Son promise of the Old Testament: a king from David’s line whom God will call His son, with a throne that lasts for ever. Psalm 2 says it again: “Thou art my Son; this day have I begotten thee” (Psalm 2:7).',
+ x:[[NT,'Hebrews applies both verses to Jesus: “Thou art my Son, this day have I begotten thee … I will be to him a Father, and he shall be to me a Son” (Hebrews 1:5).'],[NT,'The angel told Mary, “the Lord God shall give unto him the throne of his father David: And he shall reign over the house of Jacob for ever” (Luke 1:32–33).']]},
+{t:'Solomon’s temple',p:5,w:'Dedicated about 960 BC',f:'1 Kings 6–8 · 2 Chronicles 5–7',
+ h:['In the fourth year of his reign Solomon began the temple on Mount Moriah, and finished it in seven years. At its dedication the priests brought the ark into the most holy place, and “the cloud filled the house of the LORD” (1 Kings 8:10).','Solomon prayed, “But will God indeed dwell on the earth? behold, the heaven and heaven of heavens cannot contain thee; how much less this house that I have builded?” (8:27). Fire came down from heaven on the sacrifices (2 Chronicles 7:1).'],
+ son:'Solomon prayed that God would hear every prayer made toward this house, even from a foreigner, “that all people of the earth may know thy name” (8:43). The Father’s house was meant for the nations.',
+ x:[[NT,'“A greater than Solomon is here” (Matthew 12:42). And Jesus said of Himself, “in this place is one greater than the temple” (Matthew 12:6).'],[CR,'Solomon’s question — will God really dwell on earth? — is answered in Jesus: “the Word was made flesh, and dwelt among us” (John 1:14).']],
+ go:[['temple','Walk through Solomon’s temple']]},
+{t:'The kingdom divided',p:6,w:'About 930 BC',f:'1 Kings 11–12',
+ h:['Solomon turned to the gods of his many wives (11:4). After his death the ten northern tribes broke away under Jeroboam, leaving Judah and Benjamin to David’s line in Jerusalem.','To keep his people from going up to the temple, Jeroboam made two golden calves, at Bethel and at Dan, and said, “behold thy gods, O Israel, which brought thee up out of the land of Egypt” (12:28).'],
+ son:'These are almost exactly the words spoken at the golden calf in the wilderness (Exodus 32:4). Five hundred years later, Egypt was still in Israel’s heart: a god they could see and control, set up for political convenience.',
+ x:[[CR,'Bethel, “the house of God” where Jacob saw the ladder to heaven, became a shrine of a calf. The house of God needed to be rebuilt from within — which Jesus said He would do (John 2:19).']]},
+{t:'Elijah on Carmel',p:7,w:'About 860 BC',f:'1 Kings 17–19',
+ h:['Under King Ahab and Jezebel, Israel worshipped Baal. Elijah challenged the prophets of Baal on Mount Carmel: “How long halt ye between two opinions? if the LORD be God, follow him: but if Baal, then follow him” (18:21).','Baal’s prophets cried all day with no answer. Elijah soaked his altar with water and prayed; “the fire of the LORD fell” (18:38). Later, exhausted and afraid, he fled to Horeb, where God came to him not in wind, earthquake or fire, but in “a still small voice” (19:12).'],
+ son:'At Horeb God fed His worn-out prophet, let him sleep, and spoke gently — a Father’s care at the very mountain where Israel had once stood afar off in fear.',
+ x:[[NT,'John the Baptist came “in the spirit and power of Elias, to turn the hearts of the fathers to the children” (Luke 1:17), and Elijah stood with Jesus at the transfiguration (Luke 9:30).']]},
+{t:'Samaria falls to Assyria',p:8,w:'722 BC',f:'2 Kings 17 · Hosea 11',
+ h:['The Assyrians besieged Samaria for three years, took it, and carried the people of the northern kingdom away into exile (17:5–6).','The writer gives the reason: “the children of Israel had sinned against the LORD their God, which had brought them up out of the land of Egypt … and had feared other gods” (17:7).'],
+ son:'The prophet Hosea, in these last years, spoke God’s heart: “When Israel was a child, then I loved him, and called my son out of Egypt … How shall I give thee up, Ephraim? … mine heart is turned within me” (Hosea 11:1, 8).',
+ x:[[NT,'Matthew applies “Out of Egypt have I called my son” to Jesus (Matthew 2:15). Where Israel the son failed, Jesus the Son would succeed.'],[CR,'In the same years Isaiah promised Judah a child: “his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace” (Isaiah 9:6).']]},
+{t:'Jerusalem falls',p:5,w:'586 BC',f:'2 Kings 25 · Ezekiel 10 · Lamentations 3',
+ h:['Judah followed the same path. Nebuchadnezzar of Babylon besieged Jerusalem, burned “the house of the LORD”, broke down the walls and took the people into exile (25:9–11).','Before the fall, the prophet Ezekiel saw in a vision the glory of the LORD leave the temple and stand on the mountain east of the city (Ezekiel 10:18; 11:23).'],
+ son:'It was a reverse exodus: back into slavery in a foreign land. Yet even in the ruins the writer of Lamentations could say, “It is of the LORD’S mercies that we are not consumed, because his compassions fail not. They are new every morning” (Lamentations 3:22–23).',
+ x:[[NT,'Jeremiah promised a new covenant: “I will put my law in their inward parts, and write it in their hearts; and will be their God” (Jeremiah 31:33). Hebrews quotes it in full as fulfilled in Christ (Hebrews 8:8–12).'],[CR,'The glory left by the east, over the Mount of Olives. Six centuries later Jesus wept over Jerusalem from the same mountain and ascended from it (Luke 19:41; Acts 1:12).']]},
+{t:'By the rivers of Babylon',p:9,w:'586–538 BC',f:'Psalm 137 · Isaiah 40; 43 · Daniel 7 · Ezekiel 40–48',
+ h:['“By the rivers of Babylon, there we sat down, yea, we wept, when we remembered Zion” (Psalm 137:1). Daniel served in the Babylonian court and saw “one like the Son of man” come with the clouds of heaven to the Ancient of days and receive an everlasting kingdom (Daniel 7:13–14).','Ezekiel, among the exiles, saw a vision of a new temple with a river flowing from it (Ezekiel 40–48).'],
+ son:'Isaiah promised a new exodus: “Comfort ye, comfort ye my people” (40:1). “Remember ye not the former things … Behold, I will do a new thing … I will even make a way in the wilderness, and rivers in the desert” (43:18–19). “He shall feed his flock like a shepherd: he shall gather the lambs with his arm” (40:11).',
+ x:[[NT,'“The voice of him that crieth in the wilderness, Prepare ye the way of the LORD” (Isaiah 40:3) is applied to John the Baptist (Matthew 3:3).'],[NT,'Jesus called Himself “the Son of man” and told the high priest He would be seen “coming in the clouds of heaven” (Mark 14:62), the words of Daniel 7.'],[CR,'Isaiah 53, from these chapters, describes a servant “wounded for our transgressions” and led “as a lamb to the slaughter”. Philip explained it to the Ethiopian as being about Jesus (Acts 8:32–35).']],
+ go:[['ezekiel','Walk through Ezekiel’s temple']]},
+{t:'The return and the second temple',p:5,w:'538–516 BC',f:'Ezra 1; 3; 6 · Haggai 2',
+ h:['Cyrus of Persia conquered Babylon and let the Jews go home to rebuild the house of God (Ezra 1:1–4). When the foundation was laid, the people shouted for joy, but the old men who had seen the first temple wept (3:12).','The temple was finished in 516 BC. It had no ark, and no cloud of glory is recorded filling it.'],
+ son:'God sent Haggai to encourage the discouraged builders: “The glory of this latter house shall be greater than of the former, saith the LORD of hosts: and in this place will I give peace” (Haggai 2:9).',
+ x:[[CR,'How could the smaller second temple have greater glory? Christians answer that it was the house Jesus Himself entered: the glory came in person.'],[NT,'Malachi, the last of these prophets, promised: “the Lord, whom ye seek, shall suddenly come to his temple” (Malachi 3:1). Mark opens his Gospel with these words (Mark 1:2).']],
+ go:[['herod','See the second temple as Herod rebuilt it']]},
+{t:'Malachi: “If I be a father”',p:5,w:'About 450–430 BC',f:'Nehemiah 1–8 · Malachi 1–4',
+ h:['Nehemiah rebuilt Jerusalem’s walls in fifty-two days (Nehemiah 6:15), and Ezra read the law to the people, who wept and then celebrated (8:9–12).','But the old patterns returned: careless worship, broken marriages, withheld tithes. Malachi is the last prophet of the Old Testament.'],
+ son:'God’s complaint through Malachi is a Father’s: “A son honoureth his father … if then I be a father, where is mine honour?” (1:6). And His last promise: Elijah will come and “turn the heart of the fathers to the children, and the heart of the children to their fathers” (4:6).',
+ x:[[NT,'The angel told Zechariah that his son John would go “in the spirit and power of Elias, to turn the hearts of the fathers to the children” (Luke 1:17) — picking up the Old Testament’s last words.']]},
+{t:'The fulness of time',p:5,w:'About 430 BC to the birth of Jesus',f:'1 Maccabees 4 · John 10:22 · Galatians 4:4–5',
+ h:['Four centuries followed without a canonical prophet. Persia gave way to Alexander the Great and the Greek kingdoms. In 167 BC Antiochus IV set up a pagan altar in the temple; Judas Maccabeus retook it and rededicated it in 164 BC, remembered at the feast of dedication, Hanukkah (1 Maccabees 4:52–59).','In 63 BC Rome took Judea. Herod the Great, king under Rome, began rebuilding and enlarging the temple around 20 BC. Into this world, under Herod, Jesus was born.'],
+ son:'“But when the fulness of the time was come, God sent forth his Son … to redeem them that were under the law, that we might receive the adoption of sons” (Galatians 4:4–5). The promises to David — “he shall be my son” — and to the exiles — a new exodus — were about to come true.',
+ x:[[NT,'Jesus walked in Herod’s temple at the feast of dedication and said, “I and my Father are one” (John 10:22–30).']],
+ go:[['jesus','Continue to the life of Jesus'],['herod','Walk through Herod’s temple']]}
+];
+const G=[['Conquest',0,1],['Judges',2,4],['Kingdom',5,9],['Exile',10,12],['Return',13,15]];
+const V=[
+ ['The rest','Joshua gives Israel rest in the land','Joshua 21:44','“There remaineth therefore a rest to the people of God”','Hebrews 4:8–9'],
+ ['The redeemer','Boaz redeems Ruth and the family land','Ruth 4:9–10','“In whom we have redemption through his blood”','Ephesians 1:7'],
+ ['The king','David, the shepherd king from Bethlehem','1 Samuel 16','Jesus, the son of David, born in Bethlehem','Matthew 1:1; 2:1'],
+ ['The son','“I will be his father, and he shall be my son”','2 Samuel 7:14','“I will be to him a Father, and he shall be to me a Son”','Hebrews 1:5'],
+ ['The temple','Solomon’s house filled with the cloud','1 Kings 8:10','“In this place is one greater than the temple”','Matthew 12:6'],
+ ['The new covenant','The law written on the heart','Jeremiah 31:31–34','“This cup is the new testament in my blood”','Luke 22:20; Hebrews 8'],
+ ['The new exodus','“I will even make a way in the wilderness”','Isaiah 43:19','The voice in the wilderness prepares His way','Matthew 3:3'],
+ ['The servant','“Wounded for our transgressions … as a lamb to the slaughter”','Isaiah 53:5–7','Philip “preached unto him Jesus”','Acts 8:32–35'],
+ ['The Son of man','Given an everlasting kingdom','Daniel 7:13–14','“Ye shall see the Son of man … coming in the clouds”','Mark 14:62'],
+ ['The Lord to His temple','“The Lord … shall suddenly come to his temple”','Malachi 3:1','Jesus in His Father’s house','Luke 2:49; Mark 1:2']
+];
+window.STORY={S,PL,G,V,VH:['The promise','Fulfilled in Christ'],sonTitle:'The Father and His children',xTitle:'Pointing to Christ'};
+}
+</script>
+<script src="i18n.js"></script>
+<script src="kings.sv.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

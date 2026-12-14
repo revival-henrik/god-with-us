@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To the Ends of the Earth</title>
+<meta name="claude:search" content="An illustrated guide to the New Testament after the resurrection of Jesus: the ascension, Pentecost, Stephen, Paul's conversion and journeys, the letters to the churches, Paul's voyage to Rome and the fall of the temple in AD 70. A map of the Mediterranean and a station-by-station reading show how the Spirit made slaves into sons and daughters of God and made the church into God's temple.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div id="bar">
+      <button id="home" type="button">⇄ All sites</button>
+      <button id="christ" type="button" aria-pressed="true">Shadow and fulfilment</button>
+    </div>
+    <h1>To the Ends of the Earth</h1>
+    <p class="sub">From the Mount of Olives to Rome: Acts, the letters, and the end of the temple.</p>
+    <div class="intro">
+      <p>Nineteen stations, following the risen Jesus’ last words: “ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth” (Acts 1:8). Along the way the letters written to the new churches explain what had happened: slaves had become sons and daughters, and God’s temple was now made of people.</p>
+    </div>
+    <div class="two">
+      <section class="road a">
+        <h2>Sons, not slaves</h2>
+        <p>“Because ye are sons, God hath sent forth the Spirit of his Son into your hearts, crying, Abba, Father. Wherefore thou art no more a servant, but a son” (Galatians 4:6–7). The second exodus — getting Egypt out of the heart — is now the Spirit’s work: “be ye transformed by the renewing of your mind” (Romans 12:2).</p>
+      </section>
+      <section class="road b">
+        <h2>A temple made of people</h2>
+        <p>The Spirit fell on the disciples in tongues of fire, as fire once fell on the altar. “Know ye not that ye are the temple of God, and that the Spirit of God dwelleth in you?” (1 Corinthians 3:16). By AD 70 the stone temple in Jerusalem was gone; the living one was spreading across the empire.</p>
+      </section>
+    </div>
+  </div>
+  <hr class="rule">
+</header>
+
+<section id="journey">
+  <div class="wrap grid">
+    <div class="left">
+      <div class="map">
+        <svg id="map" viewBox="0 0 640 372" role="img" aria-label="Map of the eastern Mediterranean, from Rome to Jerusalem, with the places of Acts">
+          <rect width="640" height="372" fill="#2f5a80"/>
+          <g id="base"></g>
+          <path id="trail" d="" fill="none" stroke="#9b1c30" stroke-width="2" stroke-linejoin="round" opacity=".45"/>
+          <path id="leg" d="" fill="none" stroke="#9b1c30" stroke-width="4" stroke-linecap="round"/>
+          <g id="places"></g>
+        </svg>
+      </div>
+      <p class="cap">The red line follows the stations in order, not every road travelled; Paul’s journeys took him through many more towns. Dates are approximate. Some stations are letters, placed where they were sent.</p>
+      <div class="strip" id="strip" aria-label="The stations by stage"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <article class="right" id="station" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:26px">
+    <h2>The temple becomes a people</h2>
+    <p class="lead">Each part of the tabernacle you can walk through on this site reappears in the letters — no longer in gold and linen, but in the lives of believers.</p>
+    <div class="vs" id="vs"></div>
+    <div class="close">
+      <p>“Now therefore ye are no more strangers and foreigners, but fellowcitizens with the saints, and of the household of God … In whom all the building fitly framed together groweth unto an holy temple in the Lord” (Ephesians 2:19, 21).</p>
+    </div>
+    <p class="about">Scripture quotations are from the King James Version. “In the New Testament” marks links the New Testament itself makes; “A Christian reading” marks traditional interpretations, which Christians hold with differing confidence. The deaths of Peter and Paul in Rome come from early church tradition, not from Acts. The date of Hebrews is not known; many place it before AD 70.</p>
+  </div>
+</section>
+
+<script>
+{
+const NT='In the New Testament',CR='A Christian reading';
+const L='#c9a874',W='#2f5a80';
+const geo={proj:[11.2,43,24,27.5],shapes:[
+ {fill:L,stroke:'#8a6a43',pts:[[13.7,46],[14.5,45.2],[15.9,43.5],[17.5,43.0],[18.5,42.5],[19.4,41.9],[19.5,41.0],[19.3,40.4],[20.0,39.6],[20.7,38.8],[21.1,38.3],[21.6,37.6],[21.6,37.0],[22.0,36.8],[22.5,36.4],[23.0,36.5],[23.2,37.3],[22.9,37.6],[23.0,37.85],[24.0,37.65],[24.0,38.2],[23.0,38.9],[22.9,39.4],[22.6,40.0],[22.9,40.6],[23.8,40.3],[24.4,40.9],[26.0,40.8],[26.6,40.4],[26.2,39.9],[26.8,39.2],[26.8,38.6],[27.2,38.0],[27.3,37.4],[27.6,36.8],[28.4,36.7],[29.6,36.2],[30.6,36.8],[32.0,36.4],[33.5,36.2],[34.6,36.8],[36.2,36.6],[35.8,35.5],[35.5,33.9],[35.2,33.27],[34.9,32.5],[34.75,32.05],[34.45,31.5],[34.2,31.2],[33.0,31.1],[32.3,31.25],[31.0,31.6],[30.0,31.3],[29.0,30.9],[27.0,31.3],[25.0,31.6],[23.0,32.6],[21.5,32.9],[20.1,32.1],[19.6,30.6],[18.5,30.4],[16.0,31.2],[15.2,32.3],[13.0,32.9],[11.1,33.2],[10.5,33.7],[10.0,34],[10.0,29],[38,29],[38,46]]},
+ {fill:W,pts:[[27.5,41.2],[29.0,41.1],[31.0,41.2],[33.0,42.0],[35.0,42.0],[36.5,41.3],[38.5,41.0],[38.5,44],[27.5,44]]},
+ {fill:L,stroke:'#8a6a43',pts:[[10.0,44.0],[10.5,44.0],[11.0,42.4],[12.4,41.6],[13.7,41.2],[15.0,40.3],[15.7,39.9],[15.8,38.9],[15.65,38.0],[16.1,38.0],[16.6,38.4],[17.1,39.0],[16.5,39.7],[17.0,40.5],[18.5,40.1],[18.0,40.65],[16.0,41.4],[15.0,42.0],[14.2,42.4],[13.6,43.5],[12.4,44.2],[12.3,45.5],[10.0,45.5]]},
+ {fill:L,stroke:'#8a6a43',pts:[[12.4,38.1],[13.4,38.2],[15.6,38.3],[15.1,37.3],[15.2,36.7],[14.3,37.0],[12.5,37.6]]},
+ {fill:L,stroke:'#8a6a43',pts:[[23.5,35.6],[24.5,35.4],[26.3,35.2],[25.5,35.0],[24.0,35.2]]},
+ {fill:L,stroke:'#8a6a43',pts:[[32.3,35.0],[33.0,35.4],[34.6,35.7],[34.0,35.0],[33.0,34.6]]},
+ {fill:L,stroke:'#8a6a43',pts:[[27.8,36.45],[28.2,36.4],[28.1,36.05]]},
+ {fill:L,stroke:'#8a6a43',pts:[[14.3,35.95],[14.55,35.85],[14.45,35.8]]}
+],labels:[
+ {t:'ITALY',at:[15.2,41.2],fs:14,ls:2},{t:'MACEDONIA',at:[22.6,41.6],fs:13,ls:2},{t:'ACHAIA',at:[21.8,38.6],fs:12,ls:1},
+ {t:'ASIA',at:[28.6,38.9],fs:14,ls:2},{t:'GALATIA',at:[32.4,39.4],fs:14,ls:2},{t:'CILICIA',at:[34.6,37.4],fs:12},
+ {t:'SYRIA',at:[37.2,34.6],fs:13,ls:2},{t:'EGYPT',at:[29.5,29.8],fs:14,ls:2},{t:'Cyprus',at:[33.3,34.4],fs:12,c:'#cfe0ee'},{t:'Crete',at:[24.8,34.7],fs:12,c:'#cfe0ee'},
+ {t:'The Great Sea',at:[19.5,34.8],fs:15,c:'#cfe0ee'},{t:'Sicily',at:[14.0,37.3],fs:11}
+]};
+const PL=[
+ {n:'Jerusalem',lon:35.23,lat:31.78,lx:0,ly:22,a:'middle'},
+ {n:'Gaza road',lon:34.6,lat:31.45,lx:-10,ly:-2,a:'end',fs:13},
+ {n:'Damascus',lon:36.3,lat:33.5,lx:-10,ly:-8,a:'end',fs:13},
+ {n:'Caesarea',lon:34.9,lat:32.5,lx:-10,ly:-2,a:'end',fs:13},
+ {n:'Antioch',lon:36.2,lat:36.2,lx:-10,ly:-6,a:'end'},
+ {n:'Pisidian Antioch, Lystra',lon:31.6,lat:38.0,lx:0,ly:-12,a:'middle',fs:13},
+ {n:'Philippi',lon:24.3,lat:41.0,lx:10,ly:4},
+ {n:'Athens',lon:23.7,lat:37.97,lx:10,ly:6,fs:14},
+ {n:'Corinth',lon:22.9,lat:37.9,lx:-10,ly:-6,a:'end',fs:14},
+ {n:'Ephesus',lon:27.35,lat:37.94,lx:10,ly:4},
+ {n:'Rome',lon:12.5,lat:41.9,lx:10,ly:4},
+ {n:'Malta',lon:14.4,lat:35.9,lx:10,ly:4}
+];
+const S=[
+{t:'The ascension',p:0,w:'Forty days after the resurrection, about AD 30–33',f:'Acts 1:1–11 · Luke 24:50–53',
+ h:['For forty days the risen Jesus appeared to His disciples, “speaking of the things pertaining to the kingdom of God” (1:3). He told them to wait in Jerusalem “for the promise of the Father” (1:4), and gave them their task: “ye shall be witnesses unto me … unto the uttermost part of the earth” (1:8).','On the Mount of Olives “he was taken up; and a cloud received him out of their sight” (1:9). Two men in white said, “this same Jesus … shall so come in like manner as ye have seen him go into heaven” (1:11).'],
+ son:'The Spirit is “the promise of the Father” (1:4). The Son goes up to the Father so that the Father can send the Spirit to His children.',
+ x:[[NT,'“Christ is not entered into the holy places made with hands, which are the figures of the true; but into heaven itself, now to appear in the presence of God for us” (Hebrews 9:24). As the high priest went behind the veil, Jesus went into the true most holy place.'],[CR,'He was taken up in a cloud, like the cloud of glory over the tabernacle, from the mountain where Ezekiel saw the glory pause as it left the temple (Ezekiel 11:23).']]},
+{t:'Pentecost',p:0,w:'Fifty days after Passover',f:'Acts 2',
+ h:['On the Feast of Weeks (Pentecost) the disciples were together when a sound like a rushing mighty wind filled the house, and “there appeared unto them cloven tongues like as of fire, and it sat upon each of them. And they were all filled with the Holy Ghost” (2:2–4). Pilgrims from many nations heard them in their own languages.','Peter preached that God had raised Jesus and “made that same Jesus, whom ye have crucified, both Lord and Christ” (2:36). About three thousand were baptised (2:41), and they met “daily with one accord in the temple” (2:46).'],
+ son:'“The promise is unto you, and to your children, and to all that are afar off” (2:39). The Spirit who comes is “the Spirit of adoption, whereby we cry, Abba, Father” (Romans 8:15).',
+ x:[[CR,'Fire fell on the altar when the tabernacle began (Leviticus 9:24) and when Solomon’s temple was dedicated (2 Chronicles 7:1). At Pentecost the fire rests on people: the new temple is being dedicated.'],[CR,'At the golden calf about three thousand died (Exodus 32:28); at Pentecost about three thousand were given life. Later Jewish tradition linked the Feast of Weeks with the giving of the law at Sinai.'],[CR,'Babel scattered the nations by confusing their languages; at Pentecost every man heard “in his own language” (2:6).']],
+ go:[['herod','Walk through Herod’s temple']]},
+{t:'Stephen',p:0,w:'About AD 34',f:'Acts 6–7',
+ h:['Stephen, one of seven chosen to serve the church’s widows, was accused of speaking “against this holy place, and the law” (6:13). Before the council he retold Israel’s story — Abraham, Joseph, Moses, the wilderness and the tabernacle — and said that the fathers “in their hearts turned back again into Egypt” (7:39).','“Howbeit the most High dwelleth not in temples made with hands” (7:48). Looking up, he said, “I see the heavens opened, and the Son of man standing on the right hand of God” (7:56). They stoned him; he prayed, “Lord, lay not this sin to their charge” (7:60). A young man named Saul watched.'],
+ son:'Stephen died like his Lord: committing his spirit and forgiving his killers. A son had learned the Father’s ways.',
+ x:[[NT,'Stephen’s speech is the New Testament’s own summary of Genesis, Exodus and the wilderness. He calls the tabernacle “the tabernacle of witness in the wilderness … according to the fashion that he had seen” (7:44).']],
+ go:[['wilderness','The wilderness Stephen spoke of']]},
+{t:'Philip and the Ethiopian',p:1,w:'About AD 34–35',f:'Acts 8',
+ h:['Persecution scattered the believers, and Philip preached in Samaria. Then an angel sent him to the desert road from Jerusalem to Gaza, where an Ethiopian official was reading Isaiah in his chariot: “He was led as a sheep to the slaughter” (8:32).','Philip “began at the same scripture, and preached unto him Jesus” (8:35). At some water the man asked, “what doth hinder me to be baptized?” (8:36), and he “went on his way rejoicing” (8:39).'],
+ son:'As a eunuch, the man could not enter the temple’s inner courts (Deuteronomy 23:1). But Isaiah had promised such men “in mine house and within my walls a place and a name better than of sons and of daughters” (Isaiah 56:5). He received that place the same day.',
+ x:[[NT,'The lamb of Isaiah 53 is Jesus (8:32–35).'],[CR,'Samaria and Ethiopia: the gospel crosses the old boundaries of the temple courts, exactly as Acts 1:8 said.']]},
+{t:'The Damascus road',p:2,w:'About AD 34–36',f:'Acts 9 · Galatians 1:13–16',
+ h:['Saul, “breathing out threatenings and slaughter” (9:1), was on his way to Damascus to arrest believers when a light from heaven flashed around him. “Saul, Saul, why persecutest thou me? … I am Jesus whom thou persecutest” (9:4–5).','Blind for three days, he was visited by Ananias, who called him “Brother Saul” (9:17). He was baptised, “and straightway he preached Christ in the synagogues, that he is the Son of God” (9:20).'],
+ son:'Paul later wrote that it pleased God “to reveal his Son in me” (Galatians 1:16), and spoke of “the Son of God, who loved me, and gave himself for me” (Galatians 2:20). The persecutor was greeted as a brother.',
+ x:[[NT,'Jesus asked, “why persecutest thou me?” — not “my followers”. Christ and His people are one body, one temple (1 Corinthians 12:27).']]},
+{t:'Cornelius',p:3,w:'About AD 37–40',f:'Acts 10–11',
+ h:['In Caesarea, a Roman centurion named Cornelius prayed, and an angel told him to send for Peter. At Joppa, Peter saw a vision of a sheet full of animals and heard, “What God hath cleansed, that call not thou common” (10:15).','In Cornelius’s house Peter said, “God hath shewed me that I should not call any man common or unclean” (10:28) and “God is no respecter of persons” (10:34). While he was still speaking the Holy Spirit fell on the Gentiles who heard.'],
+ son:'The Father’s family is opened to every nation: “in every nation he that feareth him, and worketh righteousness, is accepted with him” (10:35).',
+ x:[[NT,'“He is our peace, who hath made both one, and hath broken down the middle wall of partition between us” (Ephesians 2:14). In Herod’s temple a stone barrier kept Gentiles out on pain of death; one of its warning inscriptions has been found.']],
+ go:[['herod','See the barrier in Herod’s temple']]},
+{t:'Antioch: called Christians',p:4,w:'About AD 40–47',f:'Acts 11:19–30; 13:1–3',
+ h:['Scattered believers reached Antioch in Syria and spoke to Greeks too, “and a great number believed” (11:21). Barnabas brought Saul there, and “the disciples were called Christians first in Antioch” (11:26).','While they worshipped and fasted, the Holy Spirit said, “Separate me Barnabas and Saul for the work whereunto I have called them” (13:2).'],
+ son:'A mixed family of Jews and Gentiles sent money to the poor in Judea during famine (11:29–30): brothers and sisters caring for each other across old dividing lines.',
+ x:[[CR,'The church now gathers wherever believers worship. The Lord’s presence is no longer tied to one building — “where two or three are gathered together in my name, there am I” (Matthew 18:20).']]},
+{t:'The first journey',p:5,w:'About AD 46–48',f:'Acts 13–14',
+ h:['Barnabas and Saul (now called Paul) sailed to Cyprus and on to Pisidian Antioch, Iconium, Lystra and Derbe in Galatia. In the synagogue at Pisidian Antioch Paul retold the exodus: God “with an high arm brought he them out” and “about the time of forty years suffered he their manners in the wilderness” (13:17–18).','He proclaimed that God had raised Jesus, as it is written, “Thou art my Son, this day have I begotten thee” (13:33), and “by him all that believe are justified from all things, from which ye could not be justified by the law of Moses” (13:39). At Lystra Paul was stoned and left for dead, but got up and went on.'],
+ son:'Paul encouraged the new believers that “we must through much tribulation enter into the kingdom of God” (14:22): the wilderness is still the road for God’s children, but now with the Father’s promise sure.',
+ x:[[NT,'Paul applies Psalm 2, “Thou art my Son”, to the resurrection of Jesus (13:33).']]},
+{t:'The council at Jerusalem',p:0,w:'About AD 49',f:'Acts 15',
+ h:['Some taught that Gentile believers had to be circumcised and keep the law of Moses to be saved. The apostles and elders met in Jerusalem.','Peter asked, “why tempt ye God, to put a yoke upon the neck of the disciples, which neither our fathers nor we were able to bear? But we believe that through the grace of the Lord Jesus Christ we shall be saved, even as they” (15:10–11). The council agreed not to put that burden on the Gentiles.'],
+ son:'The question was whether God’s children must go back under a yoke. The answer was grace: sons and daughters by faith, not slaves by works.',
+ x:[[NT,'James quoted Amos: “I will build again the tabernacle of David, which is fallen down … That the residue of men might seek after the Lord, and all the Gentiles” (15:16–17). The rebuilt “tabernacle” is a people from every nation.']]},
+{t:'Letter to the Galatians: no more a slave',p:5,w:'About AD 48–55',f:'Galatians 3–5',
+ h:['When teachers in Galatia pressed the believers to live under the law, Paul wrote with passion: “O foolish Galatians, who hath bewitched you …?” (3:1). “Ye are all the children of God by faith in Christ Jesus … There is neither Jew nor Greek, there is neither bond nor free” (3:26, 28).','He retold the story of Hagar and Sarah: the slave woman’s son and the free woman’s son (4:21–31).'],
+ son:'This is the clearest statement of the whole site’s theme: “because ye are sons, God hath sent forth the Spirit of his Son into your hearts, crying, Abba, Father. Wherefore thou art no more a servant, but a son” (4:6–7). And the danger is the wilderness danger: “how turn ye again … whereunto ye desire again to be in bondage?” (4:9). “Stand fast therefore in the liberty wherewith Christ hath made us free” (5:1).',
+ x:[[NT,'Hagar stands for “mount Sinai in Arabia … which gendereth to bondage”, Sarah for “Jerusalem which is above … which is the mother of us all” (4:24–26).']],
+ go:[['genesis','Hagar and Isaac in Genesis']]},
+{t:'Philippi: songs at midnight',p:6,w:'About AD 49–50',f:'Acts 16 · Philippians',
+ h:['Paul crossed into Europe. At Philippi, Lydia, a seller of purple, believed. Paul freed a slave girl from a spirit of divination; her owners, seeing “the hope of their gains was gone” (16:19), had Paul and Silas beaten and put in the stocks.','“At midnight Paul and Silas prayed, and sang praises unto God” (16:25). An earthquake opened the doors. The jailer asked, “Sirs, what must I do to be saved?” — “Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house” (16:30–31).'],
+ son:'Chained in body, free in heart: Paul and Silas sang instead of murmuring. Later Paul wrote to this church, “Do all things without murmurings and disputings: That ye may be blameless and harmless, the sons of God” (Philippians 2:14–15) — the cure for the wilderness complaint. And: “I have learned, in whatsoever state I am, therewith to be content” (4:11).',
+ x:[[NT,'Christ “took upon him the form of a servant … and became obedient unto death, even the death of the cross” (Philippians 2:7–8). The Son became a slave so that slaves could become sons.']]},
+{t:'Athens: “we are his offspring”',p:7,w:'About AD 50',f:'Acts 17:16–34',
+ h:['In Athens, a city full of idols, Paul found an altar inscribed “TO THE UNKNOWN GOD” (17:23). On the Areopagus he spoke of the God who made the world and who “dwelleth not in temples made with hands” (17:24).','He quoted their own poets: “For in him we live, and move, and have our being … For we are also his offspring” (17:28), and spoke of the resurrection. Some mocked; some believed.'],
+ son:'Paul tells pagan Greeks that God is “not far from every one of us” (17:27). Every person is God’s offspring, called to come home.',
+ x:[[CR,'The splendid temples of the Acropolis stood above Paul as he spoke. The God he proclaimed needs no house built by hands; He is building a house of people.']]},
+{t:'Corinth: “ye are the temple of God”',p:8,w:'About AD 50–52; letters about 54–56',f:'Acts 18 · 1 Corinthians 3; 10 · 2 Corinthians 6',
+ h:['Paul stayed a year and a half in Corinth, working as a tentmaker with Aquila and Priscilla. The Lord told him in a vision, “I have much people in this city” (18:10).','Later he wrote the Corinthians two letters, reminding them of the wilderness: “all these things happened unto them for ensamples: and they are written for our admonition” (1 Corinthians 10:11).'],
+ son:'“I will dwell in them, and walk in them; and I will be their God, and they shall be my people … And will be a Father unto you, and ye shall be my sons and daughters, saith the Lord Almighty” (2 Corinthians 6:16–18). The temple and the family are the same thing.',
+ x:[[NT,'“Know ye not that ye are the temple of God, and that the Spirit of God dwelleth in you?” (1 Corinthians 3:16). “Your body is the temple of the Holy Ghost” (6:19).'],[NT,'“They drank of that spiritual Rock that followed them: and that Rock was Christ” (1 Corinthians 10:4).']],
+ go:[['wilderness','The wilderness ensamples']]},
+{t:'Ephesus: the household of God',p:9,w:'About AD 52–55; letter about 60–62',f:'Acts 19 · Ephesians 1–3',
+ h:['Paul taught in Ephesus for two years, “so that all they which dwelt in Asia heard the word” (19:10). Believers burned their books of magic. The silversmiths, whose trade in shrines of the goddess Diana (Artemis) was threatened, filled the theatre shouting, “Great is Diana of the Ephesians” (19:28). Her temple there was one of the wonders of the ancient world.','Later Paul wrote to the Ephesians about God’s own temple.'],
+ son:'God “predestinated us unto the adoption of children by Jesus Christ to himself” (Ephesians 1:5). “I bow my knees unto the Father of our Lord Jesus Christ, of whom the whole family in heaven and earth is named” (3:14–15).',
+ x:[[NT,'“Ye are … of the household of God; and are built upon the foundation of the apostles and prophets, Jesus Christ himself being the chief corner stone; in whom all the building fitly framed together groweth unto an holy temple in the Lord” (Ephesians 2:19–21).']]},
+{t:'Letter to the Romans: the renewed mind',p:10,w:'Written from Corinth, about AD 57',f:'Romans 3; 6; 8; 12',
+ h:['Before he had ever visited Rome, Paul wrote the believers there his fullest letter: all have sinned, and all are “justified freely by his grace through the redemption that is in Christ Jesus” (3:24).','He described the change: “ye were the servants of sin … Being then made free from sin, ye became the servants of righteousness” (6:17–18).'],
+ son:'“For as many as are led by the Spirit of God, they are the sons of God. For ye have not received the spirit of bondage again to fear; but ye have received the Spirit of adoption, whereby we cry, Abba, Father … and if children, then heirs; heirs of God, and joint-heirs with Christ” (8:14–17). And the way out of the old mindset: “be not conformed to this world: but be ye transformed by the renewing of your mind” (12:2).',
+ x:[[NT,'God “set forth” Christ “to be a propitiation through faith in his blood” (3:25). The Greek word is the one used in Hebrews 9:5 for the mercy seat.'],[NT,'Even creation “shall be delivered from the bondage of corruption into the glorious liberty of the children of God” (8:21) — an exodus for the whole world.']],
+ go:[['tabernacle','See the mercy seat']]},
+{t:'Arrested in the temple',p:0,w:'About AD 57–59',f:'Acts 21–26',
+ h:['Back in Jerusalem, Paul was in the temple when a crowd cried that he had “brought Greeks also into the temple, and hath polluted this holy place” (21:28). They dragged him out and the doors were shut. Roman soldiers rescued him.','He was held for two years in Caesarea and spoke before the governors Felix and Festus and King Agrippa. As a Roman citizen he appealed to Caesar (25:11).'],
+ son:'The night after his arrest “the Lord stood by him, and said, Be of good cheer, Paul: for as thou hast testified of me in Jerusalem, so must thou bear witness also at Rome” (23:11).',
+ x:[[CR,'The rumour was that Paul had taken a Gentile past the barrier of Herod’s temple. The very wall that Ephesians says Christ broke down (Ephesians 2:14) nearly cost him his life.']],
+ go:[['herod','Walk through Herod’s temple']]},
+{t:'Shipwreck on Malta',p:11,w:'About AD 59–60',f:'Acts 27–28:10',
+ h:['Sailing to Rome as a prisoner, Paul’s ship was caught in a storm for fourteen days. When all hope was gone, Paul stood up: “there shall be no loss of any man’s life among you … Wherefore, sirs, be of good cheer: for I believe God” (27:22, 25).','The ship ran aground on Malta and all 276 on board reached land (27:37, 44). A viper fastened on Paul’s hand and did him no harm; he healed many on the island.'],
+ son:'“I believe God, that it shall be even as it was told me” (27:25). A child’s trust in a storm, like Jesus asleep in the boat on Galilee.',
+ x:[[CR,'Like Jonah and like the disciples on the lake, Paul is carried through the sea. The God who brought Israel through the waters keeps every person on board.']]},
+{t:'Rome',p:10,w:'About AD 60–62, and after',f:'Acts 28:11–31 · Philemon · Philippians 1',
+ h:['Paul lived in Rome for two years under guard “in his own hired house … preaching the kingdom of God, and teaching those things which concern the Lord Jesus Christ, with all confidence, no man forbidding him” (28:30–31). Acts ends there.','From prison he sent letters. One went to Philemon about his runaway slave Onesimus, who had become a believer: “Not now as a servant, but above a servant, a brother beloved” (Philemon 16). Early tradition says Peter and Paul were later put to death in Rome under Nero.'],
+ son:'A runaway slave sent back not as property but as a brother: the gospel changing how one household saw a slave.',
+ x:[[NT,'The witness reached Rome, the centre of the empire. The words of Acts 1:8 — “unto the uttermost part of the earth” — are on their way to being fulfilled.']]},
+{t:'The temple falls',p:0,w:'AD 70',f:'Hebrews 8–10; 13 · Mark 13:2',
+ h:['In AD 70 the Roman army under Titus captured Jerusalem and burned the temple, as Jesus had said: “There shall not be left one stone upon another” (Mark 13:2). The Arch of Titus in Rome still shows the lampstand being carried away.','The letter to the Hebrews, probably written shortly before, explained to Jewish believers why they need not grieve the loss: the tabernacle and its sacrifices were “the example and shadow of heavenly things” (8:5).'],
+ son:'“It became him … in bringing many sons unto glory, to make the captain of their salvation perfect through sufferings … he is not ashamed to call them brethren” (Hebrews 2:10–11).',
+ x:[[NT,'“Christ being come an high priest … by his own blood he entered in once into the holy place, having obtained eternal redemption for us” (9:11–12). “Having therefore, brethren, boldness to enter into the holiest by the blood of Jesus … let us draw near” (10:19, 22).'],[NT,'“For here have we no continuing city, but we seek one to come” (13:14). That city is the subject of the last book of the Bible.']],
+ go:[['revelation','Continue to Revelation'],['herod','See the lampstand in Herod’s temple']]}
+];
+const G=[['Jerusalem',0,2],['Judea and Samaria',3,5],['Antioch and Galatia',6,9],['Greece and Asia',10,13],['To Rome',14,18]];
+const V=[
+ ['Where God dwells','The tabernacle and the temple','Exodus 25:8; 1 Kings 8','“Ye are the temple of God”','1 Corinthians 3:16'],
+ ['The fire','Fire from heaven on the altar','Leviticus 9:24; 2 Chronicles 7:1','Tongues of fire on each believer','Acts 2:3'],
+ ['The priests','Only the sons of Aaron could serve','Exodus 28:1','“A royal priesthood”','1 Peter 2:9'],
+ ['The sacrifices','Animals on the bronze altar','Leviticus 1','“Present your bodies a living sacrifice”; “the sacrifice of praise”','Romans 12:1; Hebrews 13:15'],
+ ['The laver','Priests washed before serving','Exodus 30:18–21','“The washing of regeneration, and renewing of the Holy Ghost”','Titus 3:5'],
+ ['The bread','Twelve loaves on the table','Leviticus 24:5–8','“We being many are one bread”','1 Corinthians 10:17'],
+ ['The lampstand','Seven lamps in the holy place','Exodus 25:31–37','“Ye are the light of the world”; the churches as lampstands','Matthew 5:14; Revelation 1:20'],
+ ['The incense','Sweet incense morning and evening','Exodus 30:7–8','The prayers of the saints','Revelation 5:8'],
+ ['The veil','Only the high priest passed it','Leviticus 16','“Boldness to enter into the holiest”','Hebrews 10:19–20'],
+ ['The barrier','Gentiles kept out of the inner courts','Acts 21:28','“The middle wall of partition” broken down','Ephesians 2:14']
+];
+window.STORY={S,PL,G,V,geo,VH:['The old house','The new house'],sonTitle:'Sons and daughters',xTitle:'Shadow and fulfilment'};
+}
+</script>
+<script src="i18n.js"></script>
+<script src="acts.sv.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

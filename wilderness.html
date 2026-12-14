@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wilderness Journey</title>
+<meta name="claude:search" content="An illustrated guide to Israel's journey through the wilderness in Exodus, from the Passover night to Sinai and on to the Jordan. A map of the route and a station-by-station reading follow two processes: getting Israel out of Egypt, and getting the slave mindset out of Israel as they learn to trust God as Father. Each station can show how Christians read it as pointing to Christ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: reverent and unhurried, the same guidebook as the tabernacle and temples
+   IDEA: two roads drawn over one map — out of Egypt in a night, Egypt out of the heart in forty years
+   COLOUR and TYPE: cedar-brown ground, linen text, gold for the road out, scarlet for the heart, blue for the Father; Cormorant Garamond + EB Garamond */
+:root{color-scheme:dark;--bg:#1e150d;--panel:#2b1e13;--ink:#f3e7c9;--mute:#cdb98f;--gold:#d8b25a;--crim:#b52a40;--blue:#5f86d6;--purple:#5b2a7a;--line:rgba(216,178,90,.32)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;color:#f8ecd0;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:var(--ink);background:rgba(255,240,200,.08);border:1px solid rgba(216,178,90,.45);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:rgba(255,240,200,.16)}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.rule{height:3px;border:0;margin:0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--crim),transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap}
+#bar button{min-height:40px;font-size:15px}
+#christ[aria-pressed=true]{background:#9b1c30;border-color:#c9475a}
+.barR{display:flex;gap:8px;flex-wrap:wrap}#lang{min-height:40px;font-size:15px}
+header{background:radial-gradient(ellipse at 50% 0%,#3a2716,var(--bg) 70%)}
+header h1{font-weight:700;font-size:clamp(40px,6.5vw,56px);margin:14px 0 8px}
+.sub{font-style:italic;color:var(--gold);font-size:19px;margin:0 0 18px;max-width:62ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 26px}
+.road{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.road h2{font-size:27px;margin:0 0 4px;font-weight:600}
+.road p{margin:0 0 8px}.road p:last-child{margin:0}
+.road.a{border-top:4px solid var(--gold)}.road.b{border-top:4px solid var(--crim)}
+.road .q{font-style:italic;color:var(--mute)}
+.intro{max-width:72ch;margin:0 0 22px}
+.intro p{margin:0 0 12px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+  <div class="wrap">
+    <div id="bar">
+      <button id="home" type="button">⇄ All sites</button>
+      <button id="christ" type="button" aria-pressed="true">Pointing to Christ</button>
+    </div>
+    <h1>The Wilderness Journey</h1>
+    <p class="sub">It took one night to get Israel out of Egypt. It took forty years to get Egypt out of Israel.</p>
+    <div class="intro">
+      <p>God’s first message to Pharaoh named who Israel really was: “Israel is my son, even my firstborn … Let my son go, that he may serve me” (Exodus 4:22–23). The exodus was not only slaves being released; it was a Father bringing His children home. Two things had to happen on the way.</p>
+    </div>
+    <div class="two">
+      <section class="road a">
+        <h2>1 · Out of Egypt</h2>
+        <p>The physical rescue: from the house of bondage, through the sea, away from Pharaoh’s whips and quotas. This was finished quickly, by God’s power, at the Red Sea: “the Egyptians whom ye have seen to day, ye shall see them again no more for ever” (14:13).</p>
+      </section>
+      <section class="road b">
+        <h2>2 · Egypt out of the heart</h2>
+        <p>The slave mindset: fear, grumbling, hoarding, looking back, keeping God at a distance, wanting a god it can see. God used the wilderness “to humble thee, and to prove thee, to know what was in thine heart … as a man chasteneth his son” (Deuteronomy 8:2, 5).</p>
+        <p class="q">Stephen says of the generation at Sinai that “in their hearts turned back again into Egypt” (Acts 7:39).</p>
+      </section>
+    </div>
+  </div>
+  <hr class="rule">
+</header>
+
+<style>
+#journey{padding:28px 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.left{position:sticky;top:12px}
+.map{background:#c3a26f;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map .pl{cursor:pointer}
+.map .pl circle.d{transition:r .2s}
+.map text{font-family:'EB Garamond',Georgia,serif}
+.cap{font-size:14px;color:var(--mute);margin:8px 2px 14px}
+.lanes{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lane{display:grid;grid-template-columns:9.5em repeat(13,minmax(0,1fr));align-items:center;gap:0}
+.lane+.lane{margin-top:6px}
+.lane .lab{font-size:14.5px;line-height:1.2;padding-right:8px}
+.lane.a .lab{color:var(--gold)}.lane.b .lab{color:#e46a7e}
+.cell{position:relative;height:30px;display:grid;place-items:center;border:0;padding:0;min-height:0;background:none;border-radius:4px}
+.cell:hover{background:rgba(255,240,200,.08)}
+.cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px}
+.lane.a .cell::before{background:var(--gold)}
+.lane.a .cell.done::before{background:repeating-linear-gradient(90deg,rgba(216,178,90,.45) 0 3px,transparent 3px 7px);height:2px}
+.lane.b .cell::before{background:var(--crim)}
+.cell:first-of-type::before{left:50%}.cell:last-child::before{right:50%}
+.lane.a .cell.end::before{right:50%}
+.dot{position:relative;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid currentColor}
+.lane.a .dot{color:var(--gold)}.lane.b .dot{color:var(--crim)}
+.cell.done .dot{display:none}
+.cell.seen .dot{background:currentColor}
+.cell.cur .dot{width:17px;height:17px;background:currentColor;box-shadow:0 0 0 3px rgba(255,240,200,.35)}
+.lanes .keys{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips button{min-height:36px;font-size:14px;padding:0 10px}
+.chips button[aria-current=true]{background:#9b1c30;border-color:#c9475a}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static}}
+@media(max-width:520px){.lane{grid-template-columns:repeat(13,minmax(0,1fr))}.lane .lab{grid-column:1/-1;padding:0 0 2px}}
+</style>
+<section id="journey">
+  <div class="wrap grid">
+    <div class="left">
+      <div class="map">
+        <svg id="map" viewBox="0 0 650 500" role="img" aria-label="Map of the route from Rameses in Egypt through the Red Sea to Mount Sinai, then to Kadesh and across the Jordan at Gilgal">
+          <defs>
+            <pattern id="dunes" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 9 q6 -5 12 0 t12 0" fill="none" stroke="#a8875a" stroke-width="1" opacity=".45"/></pattern>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5a80"/><stop offset="1" stop-color="#23476a"/></linearGradient>
+          </defs>
+          <rect width="650" height="500" fill="#c9a874"/>
+          <rect width="650" height="500" fill="url(#dunes)"/>
+          <path d="M175 215 L88 64 L232 58Z" fill="#7f8f4e" opacity=".55"/>
+          <path d="M150 500 C165 420 178 320 175 215" fill="none" stroke="#9fae62" stroke-width="16" opacity=".55"/>
+          <path d="M0 0H528L495 55L430 96L380 92L330 86L280 82L232 58L150 50L90 62L40 88L0 96Z" fill="url(#sea)"/>
+          <path d="M150 500 C165 420 178 320 175 215 M175 215 C150 150 112 100 90 62 M175 215 C200 150 220 100 232 58" fill="none" stroke="#3a6d93" stroke-width="3"/>
+          <path d="M302 204 C306 198 312 198 314 205 L318 226 L345 300 L395 380 L450 440 L475 470 L500 440 L522 370 L545 268 L556 272 L548 360 L540 440 L548 500 L425 500 L410 460 L370 390 L330 320 L306 262Z" fill="url(#sea)"/>
+          <ellipse cx="298" cy="182" rx="5" ry="13" fill="#2f5a80"/><ellipse cx="292" cy="158" rx="4" ry="4" fill="#2f5a80"/>
+          <path d="M600 0 L600 58" stroke="#3a6d93" stroke-width="2.5"/>
+          <ellipse cx="602" cy="85" rx="8" ry="28" fill="#2f5a80"/>
+          <g fill="#8d6440" stroke="#6e4b2e" stroke-width="1">
+            <path d="M410 395l14-26 14 26z"/><path d="M432 392l17-32 17 32z"/><path d="M455 402l13-24 13 24z"/><path d="M420 418l12-22 12 22z"/><path d="M445 420l12-20 12 20z"/><path d="M470 425l11-20 11 20z"/><path d="M392 372l11-20 11 20z"/><path d="M488 400l10-18 10 18z"/><path d="M402 342l9-16 9 16z"/>
+          </g>
+          <g fill="#5b4126" font-size="15" font-style="italic" text-anchor="middle">
+            <text x="100" y="330" font-size="22" letter-spacing="3">EGYPT</text>
+            <text x="198" y="100" font-size="13">Goshen</text>
+            <text x="385" y="170">Wilderness of Shur</text>
+            <text x="440" y="262">Wilderness of Paran</text>
+            <text x="560" y="140" font-size="17">Canaan</text>
+            <text x="600" y="330" font-size="15">Midian</text>
+            <text x="398" y="470" font-size="13">Sinai peninsula</text>
+          </g>
+          <g fill="#cfe0ee" font-size="14" font-style="italic" text-anchor="middle">
+            <text x="250" y="30">The Great Sea</text>
+            <text x="487" y="492">Red Sea · Yam Suph</text>
+          </g>
+          <path id="routeAll" d="" fill="none" stroke="#6b4a2a" stroke-width="2.5" stroke-dasharray="1 0" opacity=".55"/>
+          <path id="routeEpi" d="" fill="none" stroke="#6b4a2a" stroke-width="2.5" stroke-dasharray="6 6" opacity=".55"/>
+          <path id="routeNow" d="" fill="none" stroke="#9b1c30" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="places"></g>
+        </svg>
+      </div>
+      <p class="cap">Traditional route to Jebel Musa; dashed is the road after Exodus, through Numbers and Joshua. Where Israel crossed the sea, and which mountain was Sinai, are debated, and many other places have been proposed.</p>
+      <div class="lanes" aria-label="The two exoduses, station by station">
+        <div class="lane a" id="laneA"><span class="lab">1 · Out of Egypt</span></div>
+        <div class="lane b" id="laneB"><span class="lab">2 · Egypt out of the heart</span></div>
+        <div class="keys"><span>Gold: finished at the sea, in a night and a day</span><span>Scarlet: forty years, to Gilgal</span></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <article class="right" id="station" aria-live="polite"></article>
+  </div>
+</section>
+
+<style>
+.right .top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.right .num{font-size:15px;color:var(--mute)}
+.right .beyond{font-size:14px;font-style:italic;color:var(--bg);background:var(--gold);border-radius:20px;padding:1px 10px;margin-left:6px}
+.nav{display:flex;gap:8px}
+.right h2{font-size:clamp(32px,4vw,44px);font-weight:700;margin:8px 0 4px}
+.refs{color:var(--gold);font-style:italic;margin:0 0 14px;font-size:16px}
+.right p{margin:0 0 12px}
+.part{margin:16px 0 0;padding:12px 16px 4px;border-radius:0 10px 10px 0;border-left:3px solid}
+.part h3{font-size:22px;font-weight:600;margin:0 0 6px}
+.part.a{border-color:var(--gold);background:rgba(216,178,90,.10)}
+.part.b{border-color:var(--crim);background:rgba(181,42,64,.14)}
+.part.f{border-color:var(--blue);background:rgba(95,134,214,.13)}
+.part.c{border-color:#e9d6a6;background:rgba(255,240,200,.07)}
+.part.c .tag{display:block;font-size:13.5px;color:var(--gold);font-style:italic}
+.part.c p{font-size:16.5px}
+body.noc .part.c{display:none}
+.go{background:#9b1c30;border-color:#c9475a;margin:14px 0 4px}
+.foot{display:flex;justify-content:space-between;gap:8px;margin:20px 0 8px;flex-wrap:wrap}
+</style>
+
+<style>
+#son{padding:30px 0 10px}
+#son h2{font-size:clamp(32px,4.5vw,44px);font-weight:700;margin:0 0 6px}
+#son .lead{max-width:70ch;color:var(--mute);margin:0 0 18px}
+.vs{display:grid;gap:0;border-top:2px solid var(--gold)}
+.vs .row{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.vs .row.h{font:600 21px/1.2 'Cormorant Garamond',serif;padding:10px 0}
+.vs .row.h span:nth-child(2){color:#e46a7e}.vs .row.h span:nth-child(3){color:#8fb0ef}
+.vs .k{color:var(--gold);font-weight:500}
+.vs small{display:block;color:var(--mute);font-style:italic;font-size:14.5px}
+.close{max-width:72ch;margin:26px 0 10px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.close p{margin:0 0 10px}.close p:last-child{margin:0}
+.about{font-size:15px;color:var(--mute);max-width:80ch;margin:20px 0 40px}
+@media(max-width:700px){.vs .row{grid-template-columns:minmax(0,1fr)}.vs .row{gap:4px}.vs .row.h{display:none}.vs .s::before{content:attr(data-a) ": ";color:#e46a7e}.vs .n::before{content:attr(data-a) ": ";color:#8fb0ef}}
+</style>
+<section id="son">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:26px">
+    <h2>Slave or son</h2>
+    <p class="lead">The same people, the same desert, two ways of seeing. Each row sets what the wilderness exposed beside what God was teaching His children.</p>
+    <div class="vs" id="vs"></div>
+    <div class="close">
+      <p>Jesus told of a son who came home planning to say, “make me as one of thy hired servants”; his father would not let him finish, and said, “this my son was dead, and is alive again” (Luke 15:19–24). The wilderness is that same conversation stretched over forty years.</p>
+      <p>Paul sums up the second exodus for believers: “Ye have not received the spirit of bondage again to fear; but ye have received the Spirit of adoption, whereby we cry, Abba, Father” (Romans 8:15).</p>
+    </div>
+    <p class="about">Scripture quotations are from the King James Version. “In the New Testament” marks links the New Testament itself makes; “A Christian reading” marks traditional interpretations, which Christians hold with differing confidence. Jewish tradition reads these texts differently. Stations 12 and 13 come from Numbers and Joshua, to show where the journey led.</p>
+  </div>
+</section>
+
+<script src="i18n.js"></script>
+<script src="wilderness.sv.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const NT='In the New Testament',CR='A Christian reading';
+const S=[
+{t:'The Passover night',p:'Rameses',f:'Exodus 12–13',
+ h:['On the night of the tenth plague each household killed a lamb, put its blood on the doorposts and ate it in haste, dressed to leave: “with your loins girded, your shoes on your feet, and your staff in your hand” (12:11). “When I see the blood, I will pass over you” (12:13).','At midnight the firstborn of Egypt died, and Pharaoh sent Israel out. About six hundred thousand men on foot, besides children, set out from Rameses (12:37).'],
+ a:'Four hundred and thirty years of Egypt ended in a single night (12:40–41). They walked out of the house of bondage carrying silver and gold the Egyptians gave them (12:35–36) — slaves leaving with wages.',
+ b:'Their chains were off, but their habits were not. A people who had built Pharaoh’s cities “with rigour” (1:13–14) knew how to obey taskmasters, not how to trust a Father. So God begins with their calendar: “This month shall be unto you the beginning of months” (12:2). From now on their life is counted from the day they were set free, not from the years they were owned.',
+ c:'God had already told Pharaoh who they were: “Israel is my son, even my firstborn” (4:22). The Passover is a Father covering His children with blood. From that night the firstborn of Israel belong to Him (13:2, 13).',
+ x:[[NT,'“Christ our passover is sacrificed for us” (1 Corinthians 5:7). No bone of the Passover lamb was to be broken (12:46); John sees this fulfilled at the cross: “A bone of him shall not be broken” (John 19:36).'],[NT,'At the Last Supper, a Passover meal, Jesus took the bread and the cup: “This is my body … This cup is the new testament in my blood” (Luke 22:19–20). At the transfiguration He had spoken of “his decease which he should accomplish at Jerusalem” (Luke 9:31) — in Greek, His exodos.'],[CR,'Christians read the blood on the doorposts as Christ’s blood: judgment passes over those it covers, and they walk out free that same night.']]},
+{t:'The long way round',p:'Succoth and Etham',f:'Exodus 13:17–22',
+ h:['God did not lead them by the short coastal road through Philistine country, though that was near. He led them round by the wilderness toward the Red Sea. Moses took the bones of Joseph with them, keeping an old promise (13:19; Genesis 50:25).','“The LORD went before them by day in a pillar of a cloud, to lead them the way; and by night in a pillar of fire, to give them light” (13:21). It never left them (13:22).'],
+ a:'Every step took them further from Egypt — but not by the quickest road.',
+ b:'God gives His reason plainly: “Lest peradventure the people repent when they see war, and they return to Egypt” (13:17). He knew they were free in body but not yet in heart. One battle and they would run back to the only security they had ever known. The longer road is not a punishment; it is a Father pacing His children.',
+ c:'He does not send them off with a map; He goes in front Himself, day and night. A slave is told where to go. A child is led.',
+ x:[[NT,'Paul says “all our fathers were under the cloud”, and that these things “happened unto them for ensamples: and they are written for our admonition” (1 Corinthians 10:1, 11).'],[CR,'The light that went before Israel by night is often read beside Jesus’ words, “I am the light of the world: he that followeth me shall not walk in darkness” (John 8:12), spoken around the Feast of Tabernacles, which remembered the wilderness journey (John 7:2).']]},
+{t:'The Red Sea',p:'Pi-hahiroth, by the sea',f:'Exodus 14–15',
+ h:['God turned Israel back to camp by the sea. Pharaoh changed his mind and chased them with six hundred chariots (14:5–9). Moses stretched out his hand; the LORD drove the sea back with a strong east wind all night, and Israel walked through on dry ground. The waters returned on the Egyptian army (14:21–28).','On the far shore Moses and Israel sang, “The LORD is my strength and song, and he is become my salvation” (15:2), and Miriam led the women with timbrels (15:20–21).'],
+ a:'Here the first exodus was finished. “The Egyptians whom ye have seen to day, ye shall see them again no more for ever” (14:13). Their old masters lay dead on the shore (14:30). From this day no one owned Israel but God.',
+ b:'Yet the moment the chariots appeared, the slave mind spoke: “Because there were no graves in Egypt, hast thou taken us away to die in the wilderness? … It had been better for us to serve the Egyptians” (14:11–12). Known bondage felt safer than unknown freedom. This voice will follow them all through the desert.',
+ c:'“Fear ye not, stand still, and see the salvation of the LORD … The LORD shall fight for you, and ye shall hold your peace” (14:13–14). Slaves had to make every brick themselves; sons are told to stand still while their Father fights. That day “the people feared the LORD, and believed the LORD” (14:31) — a first taste of trust.',
+ x:[[NT,'“All our fathers … were all baptized unto Moses in the cloud and in the sea” (1 Corinthians 10:1–2). The crossing is a picture of baptism: passing through the water out of the old life.'],[NT,'Those who overcome stand by a sea of glass and “sing the song of Moses the servant of God, and the song of the Lamb” (Revelation 15:3).'],[CR,'Christians read the drowned army as the old masters of sin defeated by Christ’s death and resurrection: “our old man is crucified with him … that henceforth we should not serve sin” (Romans 6:6). Like Israel, believers are freed at once — and then have to learn to live free.']]},
+{t:'Marah: the bitter water',p:'Marah',f:'Exodus 15:22–26',
+ h:['Three days into the wilderness of Shur they found no water, and at Marah the water was bitter. “The people murmured against Moses, saying, What shall we drink?” (15:24).','The LORD showed Moses a tree; he cast it into the waters, “and the waters were made sweet” (15:25).'],
+ a:'Three days after the song of victory came the first ordinary hardship of free life: thirst.',
+ b:'Only three days. The people who had sung of God’s right hand now assumed He had led them out to let them die. Egypt had “made their lives bitter with hard bondage” (1:14), and bitterness had become a reflex. Murmuring is how slaves talk about a master they do not trust.',
+ c:'God did not answer complaint with punishment but with a tree and sweet water, and then told them His name: “I am the LORD that healeth thee” (15:26). “There he proved them” (15:25): the test was not to shame them but to show what was in their hearts — and who He is.',
+ x:[[CR,'From the early church on, many have seen in the tree that made the bitter water sweet a picture of the cross. Peter writes that Christ “his own self bare our sins in his own body on the tree” (1 Peter 2:24). The cross takes what is bitter in us and makes it sweet.'],[CR,'The LORD who heals at Marah is seen at work in Jesus, who “healed all that were sick” (Matthew 8:16).']]},
+{t:'Elim: wells and palms',p:'Elim',f:'Exodus 15:27',
+ h:['From Marah they came to Elim, “where were twelve wells of water, and threescore and ten palm trees: and they encamped there by the waters” (15:27).'],
+ a:'A place to stop. The road out of Egypt was not all hardship.',
+ b:'Slaves are used to being driven; they do not expect rest. Right after the bitter water God brought them to an oasis, with a well, it has often been noted, for each of the twelve tribes. What the slave mind most needs to learn is that the Father who tests is also the Father who refreshes.',
+ c:'Marah and Elim lie only a short way apart, and the same Father chose both camps. Israel would later sing of Him: “he leadeth me beside the still waters” (Psalm 23:2).',
+ x:[[CR,'Jesus’ invitation answers the weariness of the slave: “Come unto me, all ye that labour and are heavy laden, and I will give you rest” (Matthew 11:28).'],[CR,'Some old allegories link the twelve wells and seventy palms to the twelve apostles and the seventy Jesus sent out (Luke 10:1). The text itself makes no such claim.']]},
+{t:'Manna and the sabbath',p:'Wilderness of Sin',f:'Exodus 16 · Numbers 11:4–6 · Deuteronomy 8:3',
+ h:['A month after leaving Egypt, in the wilderness of Sin, the whole congregation murmured. God sent quails in the evening, and in the morning “a small round thing, as small as the hoar frost” lay on the ground (16:14). They called it manna — “What is it?”','Each person gathered an omer a day. On the sixth day they gathered twice as much, and on the seventh none fell (16:22–26). God fed them this way for forty years (16:35).'],
+ a:'In open desert, with no fields and no granaries, food now came only from heaven. Staying alive depended entirely on God.',
+ b:'“Would to God we had died … in the land of Egypt, when we sat by the flesh pots, and when we did eat bread to the full” (16:3). Memory had already rewritten slavery as a feast; later they would even say, “We remember the fish, which we did eat in Egypt freely” (Numbers 11:5). Two more habits of the slave mind show here. Some kept manna overnight, and “it bred worms, and stank” (16:20): the scarcity mind hoards because it cannot trust tomorrow. And some went out to gather on the sabbath (16:27): people who had never been allowed a day off did not know how to stop.',
+ c:'Manna was a daily lesson in trust: “that I may prove them” (16:4). “He that gathered much had nothing over, and he that gathered little had no lack” (16:18). The sabbath was not a new quota but a gift: “See, for that the LORD hath given you the sabbath” (16:29). In Egypt they made bricks without rest (5:7–8); with their Father they rested one day in seven. Moses later gave the reason: God “fed thee with manna … that he might make thee know that man doth not live by bread only” (Deuteronomy 8:3).',
+ x:[[NT,'“Moses gave you not that bread from heaven; but my Father giveth you the true bread from heaven … I am the bread of life” (John 6:32, 35).'],[NT,'Tempted for forty days in the wilderness, Jesus answered with the manna verse: “Man shall not live by bread alone” (Matthew 4:4). Where Israel, God’s son, grumbled in the wilderness, Jesus, the Son, trusted.'],[CR,'Jesus teaches His disciples to pray like manna-gatherers, “Give us this day our daily bread”, and not to worry, for “your heavenly Father knoweth that ye have need of all these things” (Matthew 6:11, 32). Paul applies the manna rule to sharing (2 Corinthians 8:15).']]},
+{t:'Water from the rock',p:'Rephidim',f:'Exodus 17:1–7',
+ h:['At Rephidim there was no water. The people quarrelled with Moses, and he cried to the LORD, “They be almost ready to stone me” (17:4).','God answered, “I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it” (17:6). Moses named the place Massah and Meribah: testing and quarrelling.'],
+ a:'Deeper into the wilderness, far from any river. The need was real; the question was what they would make of it.',
+ b:'The second thirst brought a worse question: “Is the LORD among us, or not?” (17:7). After the sea, the sweet water and manna every morning, they still doubted He was there. They even accused Him of the worst motive: “to kill us and our children and our cattle with thirst” (17:3). The slave mind reads every lack as proof that the master is cruel.',
+ c:'God answered the accusation by standing on the rock Himself and letting it be struck, so that His children could drink. Israel sang of it for generations: “He opened the rock, and the waters gushed out” (Psalm 105:41).',
+ x:[[NT,'“They drank of that spiritual Rock that followed them: and that Rock was Christ” (1 Corinthians 10:4).'],[NT,'On the last day of the Feast of Tabernacles Jesus cried, “If any man thirst, let him come unto me, and drink” (John 7:37). John adds that He spoke of the Spirit (7:39).'],[CR,'Christians see the struck rock as Christ struck on the cross, from whose side “came there out blood and water” (John 19:34). Later Moses was told only to speak to the rock (Numbers 20:8), which many read as pointing to a sacrifice made “once for all” (Hebrews 10:10).']]},
+{t:'Amalek and the raised hands',p:'Rephidim',f:'Exodus 17:8–16 · Deuteronomy 25:17–18',
+ h:['Amalek attacked Israel at Rephidim, striking, Moses later recalled, at the faint and weary stragglers at the rear (Deuteronomy 25:18). Joshua led the fighting while Moses stood on the hilltop with the rod of God.','“When Moses held up his hand … Israel prevailed: and when he let down his hand, Amalek prevailed” (17:11). Aaron and Hur held his hands up until sunset. Moses built an altar and called it Jehovah-nissi, “the LORD is my banner” (17:15).'],
+ a:'For the first time the freed slaves had to fight. A people who had only ever been beaten now won a battle.',
+ b:'Slaves do not fight for themselves; someone else decides their fate. Here Israel learns a new way: they really fight, yet the victory plainly depends on hands lifted to God. Not the slave’s helplessness, and not the proud man’s self-reliance, but sons working alongside their Father.',
+ c:'The LORD is their banner, the standard an army rallies to. The weak at the back are not left to defend themselves.',
+ x:[[NT,'Joshua’s name is the Hebrew form of Jesus (Yeshua). Following the Greek, the King James Version even calls Joshua “Jesus” in Acts 7:45 and Hebrews 4:8.'],[CR,'Moses praying on the hill while the battle goes on below is read as a picture of Christ, who “ever liveth to make intercession” for His people (Hebrews 7:25) — and whose own hands were stretched out on a hill until evening.']]},
+{t:'Sinai: from slaves to priests',p:'Mount Sinai',f:'Exodus 19–24',
+ h:['In the third month they reached Sinai and camped before the mountain. God called to Moses: “Ye have seen what I did unto the Egyptians, and how I bare you on eagles’ wings, and brought you unto myself” (19:4).','With thunder, fire and a trumpet God spoke the Ten Commandments. Moses sprinkled “the blood of the covenant” on the people, and the elders went up and “saw the God of Israel … and did eat and drink” (24:8–11).'],
+ a:'The journey reached its first goal. The aim was never only to leave Egypt; it was, as God says, “brought you unto myself.”',
+ b:'Here God names their new identity: “a peculiar treasure unto me above all people … a kingdom of priests, and an holy nation” (19:5–6). Brick-makers are told they are priests. Even the law opens by reminding them they are free: “I am the LORD thy God, which have brought thee out of the land of Egypt, out of the house of bondage” (20:2). They obey because they have been freed, not to earn freedom. But fear still held them back: “let not God speak with us, lest we die … And the people stood afar off” (20:19, 21).',
+ c:'He carried them “on eagles’ wings”, like a parent bird bearing its young (Deuteronomy 32:11). He wanted them near: at the covenant meal the elders ate and drank in His presence.',
+ x:[[NT,'Peter gives Sinai’s titles to believers: “a chosen generation, a royal priesthood, an holy nation, a peculiar people” (1 Peter 2:9).'],[NT,'“Ye are not come unto the mount that might be touched, and that burned with fire … But ye are come unto mount Sion … and to Jesus the mediator of the new covenant” (Hebrews 12:18, 22–24). Where Israel stood afar off, believers are told to “draw near” (Hebrews 10:22).'],[NT,'Moses sprinkled “the blood of the covenant” (24:8); Jesus said, “this is my blood of the new testament” (Matthew 26:28), and Hebrews sets the two side by side (9:18–22). In the new covenant God writes His law “in their hearts” (Hebrews 8:10) — on the inside, where the slave mind lives.']]},
+{t:'The golden calf',p:'Mount Sinai',f:'Exodus 32–34 · Acts 7:39–41',
+ h:['Moses stayed on the mountain forty days. Below, the people crowded around Aaron: “Up, make us gods, which shall go before us; for as for this Moses … we wot not what is become of him” (32:1). Aaron made a golden calf, and they said, “These be thy gods, O Israel, which brought thee up out of the land of Egypt” (32:4).','Moses broke the tablets. He pleaded for the people, even asking to be blotted out of God’s book in their place (32:32). God renewed the covenant and passed by him, proclaiming His name (34:6–7).'],
+ a:'They were camped at the mountain of God itself. In body they had never been further from Egypt.',
+ b:'Stephen names what happened: they “in their hearts turned back again into Egypt, saying unto Aaron, Make us gods to go before us” (Acts 7:39–40). Faced with silence and waiting, they reached for a god they could see, shape and carry — the kind of god Egypt had. The slave mind would rather have a master it can manage than a Father it must trust. (Many scholars compare the calf to Egypt’s bull cults; the text does not say so.)',
+ c:'God did not give them up. When Moses said, “If thy presence go not with me, carry us not up hence”, God promised, “My presence shall go with thee, and I will give thee rest” (33:14–15). Then He showed His heart: “The LORD, The LORD God, merciful and gracious, longsuffering, and abundant in goodness and truth” (34:6). This is who the Father is — the very opposite of what the slaves feared.',
+ x:[[CR,'Moses offering himself for the people’s sin points beyond him. He could not be blotted out in their place; Christians believe Jesus did take His people’s place: “Christ also hath once suffered for sins, the just for the unjust, that he might bring us to God” (1 Peter 3:18).'],[CR,'Many hear Exodus 34 behind John’s words about the Word who dwelt among us, “full of grace and truth … For the law was given by Moses, but grace and truth came by Jesus Christ” (John 1:14, 17).'],[NT,'Moses’ face shone and he veiled it (34:29–35). Paul says that in Christ the veil is taken away, and “we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image” (2 Corinthians 3:14–18) — the change of heart the wilderness was working toward.']]},
+{t:'Building the tabernacle',p:'Mount Sinai',f:'Exodus 25:8 · 29:45–46 · 35–40',site:'tabernacle',
+ h:['Moses asked for offerings for the tabernacle, and the people brought gold, linen, wood and skins until the craftsmen reported, “The people bring much more than enough”, and Moses had to tell them to stop (36:5–7).','On the first day of the second year the tabernacle was raised. The cloud covered it, and the glory of the LORD filled it (40:17, 34).'],
+ a:'In Egypt they had built store cities for Pharaoh, Pithom and Raamses, under taskmasters (1:11). Now they built again — a house for God, in the middle of their own camp.',
+ b:'The difference was in the heart: “every one whose heart stirred him up, and every one whom his spirit made willing” (35:21). Forced labour became free giving, so generous it had to be held back. Something of Egypt was coming out of them.',
+ c:'This was why He had brought them out: “that I brought them forth out of the land of Egypt, that I may dwell among them” (29:46). The Father did not want only a freed people; He wanted to live with His children. From then on the cloud over the tent led them at every stage of the journey (40:36–38).',
+ x:[[NT,'“The Word was made flesh, and dwelt among us” (John 1:14). The Greek word means “pitched his tent”.'],[NT,'At the end of the Bible the promise is complete: “Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people” (Revelation 21:3).'],[CR,'The free-will offering is echoed in Paul’s words, “God loveth a cheerful giver” (2 Corinthians 9:7).']]},
+{t:'Kadesh: like grasshoppers',p:'Kadesh',f:'Numbers 13–14 · Deuteronomy 1 and 8 · Hebrews 3–4',beyond:1,
+ h:['From Sinai, Israel came to Kadesh, on the edge of Canaan. Twelve spies explored the land and brought back a cluster of grapes so large two men carried it on a pole. Ten said, “We be not able to go up against the people” (Numbers 13:31). Only Caleb and Joshua urged them on.','The people wept all night and said, “Let us make a captain, and let us return into Egypt” (14:4). God declared that this generation would wander forty years and die in the wilderness; their children would enter (14:29–33).'],
+ a:'They stood at the border of the promised land, barely two years after leaving Egypt.',
+ b:'Here the slave mind won. “We were in our own sight as grasshoppers, and so we were in their sight” (13:33). They saw themselves as small and defenceless and could not believe their Father would keep His word. Free in body, they chose Egypt in their hearts once more, and a new generation had to grow up in the wilderness to receive what they refused.',
+ c:'Even the forty years were a Father’s discipline, not abandonment. “Thy raiment waxed not old upon thee, neither did thy foot swell, these forty years … as a man chasteneth his son, so the LORD thy God chasteneth thee” (Deuteronomy 8:4–5). “The LORD thy God bare thee, as a man doth bear his son, in all the way that ye went” (Deuteronomy 1:31).',
+ x:[[NT,'“So we see that they could not enter in because of unbelief … There remaineth therefore a rest to the people of God” (Hebrews 3:19; 4:9). Hebrews warns believers, “Harden not your hearts, as in the provocation” (3:8).'],[CR,'Christians often note that Jesus’ forty days in the wilderness mirror Israel’s forty years. He was tested as they were and did not turn back (Matthew 4:1–11).']]},
+{t:'Gilgal: the reproach rolled away',p:'Gilgal',f:'Joshua 3–5',beyond:1,
+ h:['Forty years later Joshua led the new generation through the Jordan on dry ground, as their parents had crossed the sea. At Gilgal they were circumcised and kept the Passover in the land (Joshua 5:2–10).','The next day they ate the produce of the land, and the manna stopped (5:11–12).'],
+ a:'The road that began at Rameses ended across the Jordan.',
+ b:'“This day have I rolled away the reproach of Egypt from off you” (Joshua 5:9). Gilgal sounds like the Hebrew for “rolling”. A generation raised on manna and on the Father’s presence entered the land as sons and daughters, not slaves. The second exodus was complete.',
+ c:'He did not stop feeding them until they could eat from their own inheritance. The manna ended the day the harvest began — a Father’s timing.',
+ x:[[NT,'“Ye have not received the spirit of bondage again to fear; but ye have received the Spirit of adoption, whereby we cry, Abba, Father” (Romans 8:15). “Wherefore thou art no more a servant, but a son; and if a son, then an heir of God through Christ” (Galatians 4:7).'],[NT,'“If the Son therefore shall make you free, ye shall be free indeed” (John 8:36). “Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage” (Galatians 5:1).']]}
+];
+
+/* map: places, route */
+const PL=[
+ {n:'Rameses',x:233,y:132,s:[0],lx:-8,ly:-10,a:'end'},
+ {n:'Succoth',x:262,y:160,s:[1],lx:-8,ly:16,a:'end'},
+ {n:'The sea',x:309,y:214,s:[2],lx:-10,ly:12,a:'end'},
+ {n:'Marah',x:342,y:262,s:[3],lx:10,ly:4,a:'start'},
+ {n:'Elim',x:362,y:300,s:[4],lx:10,ly:4,a:'start'},
+ {n:'Wilderness of Sin',x:386,y:343,s:[5],lx:-10,ly:-6,a:'end'},
+ {n:'Rephidim',x:414,y:360,s:[6,7],lx:-10,ly:16,a:'end'},
+ {n:'Mount Sinai',x:448,y:384,s:[8,9,10],lx:14,ly:5,a:'start'},
+ {n:'Kadesh',x:492,y:154,s:[11],lx:-10,ly:4,a:'end'},
+ {n:'Gilgal',x:588,y:24,s:[12],lx:-10,ly:6,a:'end'}
+];
+const R=[[233,132,0],[262,160,1],[287,182,1],[297,206,2],[309,214,2],[324,230,2],[342,262,3],[362,300,4],[386,343,5],[414,360,6],[448,384,8],[478,322,11],[497,236,11],[492,154,11],[530,215,12],[548,262,12],[598,232,12],[625,150,12],[622,62,12],[602,28,12],[588,24,12]];
+const pts=a=>a.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('');
+$('#routeAll').setAttribute('d',pts(R.slice(0,11)));
+$('#routeEpi').setAttribute('d',pts(R.slice(10)));
+const VEN=[
+ ['Looking back','Remembers Egypt as a feast: “we sat by the flesh pots” — “the fish, which we did eat in Egypt freely”','Exodus 16:3; Numbers 11:5','Remembers what God has done: “thou shalt remember all the way which the LORD thy God led thee”','Deuteronomy 8:2'],
+ ['Provision','Hoards for fear of tomorrow; the extra manna breeds worms','Exodus 16:20','Gathers daily bread and trusts the Father who “knoweth that ye have need”','Exodus 16:18; Matthew 6:11, 32'],
+ ['Rest','Bricks without straw, quotas without end','Exodus 5:7–8','The sabbath given as a gift','Exodus 16:29'],
+ ['Hardship','“Is the LORD among us, or not?” Every lack proves the master is cruel','Exodus 17:3, 7','“I will never leave thee, nor forsake thee”','Hebrews 13:5'],
+ ['Approaching God','“Let not God speak with us, lest we die” — stands afar off','Exodus 20:19, 21','Draws near, eats and drinks in His presence','Exodus 24:11; Hebrews 10:22'],
+ ['Worship','Wants a god it can see and manage: “make us gods”','Exodus 32:1','Wants His presence: “if thy presence go not with me, carry us not up hence”','Exodus 33:15'],
+ ['Work and giving','Forced labour building Pharaoh’s cities','Exodus 1:11–14','Willing hearts giving “much more than enough” for God’s house','Exodus 35:21; 36:5'],
+ ['Identity','“We were in our own sight as grasshoppers”','Numbers 13:33','“My son, even my firstborn” — “a peculiar treasure … a kingdom of priests”','Exodus 4:22; 19:5–6']
+];
+/* language: English data above, Swedish in wilderness.sv.js */
+const SV=window.STORY_SV,I=window.I18N,ES=S;
+const UI={en:{st:(i,n)=>`Station ${i} of ${n}`,beyond:'Beyond Exodus',a:'1 · Out of Egypt',b:'2 · Egypt out of the heart',c:'The Father’s answer',x:'Pointing to Christ',go:'Walk through the tabernacle',prev:'Previous station',next:'Next station',vh:['The slave mind','The child of God']},
+ sv:{st:(i,n)=>`Station ${i} av ${n}`,beyond:'Efter 2 Mosebok',a:'1 · Ut ur Egypten',b:'2 · Egypten ut ur hjärtat',c:'Faderns svar',x:'Pekar på Kristus',go:'Gå genom tabernaklet',prev:'Föregående station',next:'Nästa station',vh:['Slavsinnet','Guds barn']}};
+const sv=()=>!!(SV&&I&&I.lang==='sv');
+function D(){
+ if(!sv())return {S:ES,V:VEN,pn:i=>PL[i].n,u:UI.en,L:x=>x,LL:x=>x,lab:t=>t};
+ return {S:ES.map((s,i)=>Object.assign({},s,SV.S[i],{site:s.site,beyond:s.beyond})),V:SV.V,pn:i=>(SV.pl&&SV.pl[i])||PL[i].n,u:UI.sv,L:I.links,LL:I.linksLine,lab:t=>(SV.labels&&SV.labels[t])||t};
+}
+const svgTexts=[...document.querySelectorAll('#map text')].map(t=>[t,t.textContent]);
+let dd,cur=-1;
+const art=$('#station');
+function drawPlaces(d){
+ $('#places').innerHTML=PL.map((p,i)=>`<g class="pl" data-i="${i}" tabindex="0" role="button" aria-label="${d.pn(i)}">
+ <circle cx="${p.x}" cy="${p.y}" r="14" fill="transparent"/>
+ <circle class="d" cx="${p.x}" cy="${p.y}" r="6" fill="#f3e7c9" stroke="#3a2716" stroke-width="2"/>
+ <text x="${p.x+p.lx}" y="${p.y+p.ly}" text-anchor="${p.a}" font-size="15" fill="#2b1e13" stroke="#e6cf9e" stroke-width="3" paint-order="stroke">${d.pn(i)}</text></g>`).join('');
+}
+function drawLanes(d){
+ const cells=(lane)=>d.S.map((s,i)=>`<button class="cell${lane==='a'&&i>2?' done':''}${lane==='a'&&i===2?' end':''}" type="button" data-s="${i}" aria-label="${i+1}. ${s.t}" title="${i+1}. ${s.t}"><span class="dot"></span></button>`).join('');
+ $('#laneA').innerHTML=`<span class="lab">${d.u.a}</span>`+cells('a');
+ $('#laneB').innerHTML=`<span class="lab">${d.u.b}</span>`+cells('b');
+ $('#chips').innerHTML=d.S.map((s,i)=>`<button type="button" data-s="${i}">${i+1}. ${s.t}</button>`).join('');
+}
+function drawTable(d){
+ $('#vs').innerHTML=`<div class="row h"><span></span><span>${d.u.vh[0]}</span><span>${d.u.vh[1]}</span></div>`+d.V.map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="s" data-a="${d.u.vh[0]}">${r[1]}<small>${d.LL(r[2])}</small></span><span class="n" data-a="${d.u.vh[1]}">${r[3]}<small>${d.LL(r[4])}</small></span></div>`).join('');
+}
+function show(i,scroll){
+ const d=dd,Sx=d.S,u=d.u;
+ i=Math.max(0,Math.min(Sx.length-1,i));cur=i;const s=Sx[i],pi=PL.findIndex(p=>p.s.includes(i)),bk=I&&I.firstBook(s.f),L=t=>d.L(t,bk);
+ art.innerHTML=`<div class="top"><span class="num">${u.st(i+1,Sx.length)} · ${s.p}${s.beyond?`<span class="beyond">${u.beyond}</span>`:''}</span>
+  <span class="nav"><button type="button" data-d="-1" aria-label="${u.prev}" ${i?'':'disabled'}>‹</button><button type="button" data-d="1" aria-label="${u.next}" ${i<Sx.length-1?'':'disabled'}>›</button></span></div>
+  <h2>${s.t}</h2><p class="refs">${d.LL(s.f)}</p>
+  ${s.h.map(t=>`<p>${L(t)}</p>`).join('')}
+  <div class="part a"><h3>${u.a}</h3><p>${L(s.a)}</p></div>
+  <div class="part b"><h3>${u.b}</h3><p>${L(s.b)}</p></div>
+  <div class="part f"><h3>${u.c}</h3><p>${L(s.c)}</p></div>
+  <div class="part c"><h3>${u.x}</h3>${s.x.map(([g,t])=>`<p><span class="tag">${g}</span>${L(t)}</p>`).join('')}</div>
+  ${s.site?`<button class="go" type="button" data-site="${s.site}">${u.go}</button>`:''}
+  <div class="foot">${i?`<button type="button" data-d="-1">‹ ${Sx[i-1].t}</button>`:'<span></span>'}${i<Sx.length-1?`<button type="button" data-d="1">${Sx[i+1].t} ›</button>`:''}</div>`;
+ document.querySelectorAll('.cell').forEach(c=>{const k=+c.dataset.s;c.classList.toggle('cur',k===i);c.classList.toggle('seen',k<i);});
+ document.querySelectorAll('#chips button').forEach(c=>c.setAttribute('aria-current',+c.dataset.s===i));
+ document.querySelectorAll('#places .pl').forEach((g,k)=>{const c=g.querySelector('.d');const on=k===pi,past=PL[k].s[0]<i;c.setAttribute('r',on?10:6);c.setAttribute('fill',on?'#9b1c30':past?'#d8b25a':'#f3e7c9');});
+ $('#routeNow').setAttribute('d',pts(R.filter(p=>p[2]<=i)));
+ try{history.replaceState(null,'',location.pathname+location.search+'#station-'+(i+1));}catch(e){}
+ if(scroll&&innerWidth<=900)art.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+const enTitle=document.title;
+function render(){
+ dd=D();
+ svgTexts.forEach(([t,en])=>{t.textContent=dd.lab(en);});
+ drawPlaces(dd);drawLanes(dd);drawTable(dd);
+ if(SV&&I){I.apply((SV.html||[]).map(([q,h])=>[q,q==='#home'||q==='#christ'?h:I.links(h)]));document.title=sv()?(SV.title||enTitle):enTitle;}
+ show(cur<0?0:cur,false);
+}
+function goHome(site){try{if(parent!==window){parent.postMessage({site:site||'home'},'*');return;}}catch(e){}location.href='index.html'+(site?'#'+site:'');}
+if(SV&&I){const b=document.createElement('button');b.type='button';b.id='lang';const chr=$('#christ'),w=document.createElement('span');w.className='barR';chr.replaceWith(w);w.append(b,chr);I.button(b);I.on(render);}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,.pl');if(!b)return;
+ if(b.id==='home')return goHome();
+ if(b.id==='lang')return;
+ if(b.id==='christ'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.body.classList.toggle('noc',!on);return;}
+ if(b.dataset.site)return goHome(b.dataset.site);
+ if(b.dataset.d)return show(cur+ +b.dataset.d,false);
+ if(b.dataset.s!==undefined)return show(+b.dataset.s,true);
+ if(b.classList.contains('pl')){const s=PL[+b.dataset.i].s;show(s.includes(cur)?s[(s.indexOf(cur)+1)%s.length]:s[0],true);}
+});
+$('#places').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.pl')){e.preventDefault();e.target.closest('.pl').dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.pl'))return;if(e.key==='ArrowRight')show(cur+1,false);if(e.key==='ArrowLeft')show(cur-1,false);});
+
+const hm=location.hash.match(/^#station-(\d+)$/);
+cur=hm?+hm[1]-1:0;
+render();
+}
+</script>
+</body>
+</html>
